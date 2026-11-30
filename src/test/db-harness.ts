@@ -6,7 +6,9 @@ import { PGlite } from "@electric-sql/pglite";
 
 export type Db = PGlite;
 
-export async function createDatabase(): Promise<PGlite> {
+// Applies every migration, or only those before `stopBefore` (for example "0013") so a test can
+// write rows that exist before a migration, then call applyRemaining().
+export async function createDatabase(options: { stopBefore?: string } = {}): Promise<PGlite> {
   const db = new PGlite();
   await db.exec(`
     CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS;
@@ -32,10 +34,21 @@ export async function createDatabase(): Promise<PGlite> {
   // migration 0008, with these settings. The harness creates it the same way before 0008 runs.
   await db.exec(`INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types) VALUES ('community-media', 'community-media', false, 5242880, ARRAY['image/jpeg', 'image/png', 'image/webp'])`);
   const dir = path.resolve(__dirname, "../../drizzle/migrations");
-  for (const file of readdirSync(dir).filter((name) => name.endsWith(".sql")).sort()) {
+  for (const file of migrationFiles()) {
+    if (options.stopBefore && file >= options.stopBefore) break;
     await db.exec(readFileSync(path.join(dir, file), "utf8"));
   }
   return db;
+}
+
+function migrationFiles(): string[] {
+  const dir = path.resolve(__dirname, "../../drizzle/migrations");
+  return readdirSync(dir).filter((name) => name.endsWith(".sql")).sort();
+}
+
+export async function applyRemaining(db: PGlite, from: string) {
+  const dir = path.resolve(__dirname, "../../drizzle/migrations");
+  for (const file of migrationFiles().filter((f) => f >= from)) await db.exec(readFileSync(path.join(dir, file), "utf8"));
 }
 
 export async function asRole(db: PGlite, role: "anon" | "authenticated", uid: string, sql: string) {

@@ -110,6 +110,10 @@ from auth.users
 where lower(email) = lower('editor-email@example.org') and email_confirmed_at is not null;
 ```
 
+### Enquiry origin (migration 0013, prepared, not applied)
+
+Adds `/invest` as a source for `partnership_enquiries` and an `origin_recorded` flag. Rows that existed before 0013 keep their data and read `origin_recorded = false`, because /invest and /funders both stored '/funders' until then. Their origin is never reassigned. New rows always record their origin. No new personal data is collected. Rollback is in the migration file and never deletes enquiries.
+
 ### Community moderation (migration 0011, prepared, not applied)
 
 Apply after a verified backup, then run `npm test`. It converts an 'open' community mode to 'pre_moderated', adds the 'checking' and 'restricted' states, and adds `moderation_assessments` (append only), `moderation_appeals` and `account_restrictions`. It does not publish, delete or rewrite any contribution. Items already waiting as 'submitted' stay with moderators.
