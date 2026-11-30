@@ -110,6 +110,18 @@ from auth.users
 where lower(email) = lower('editor-email@example.org') and email_confirmed_at is not null;
 ```
 
+### Enquiry origin (migration 0013, prepared, not applied)
+
+Adds `/invest` as a source for `partnership_enquiries` and an `origin_recorded` flag. Rows that existed before 0013 keep their data and read `origin_recorded = false`, because /invest and /funders both stored '/funders' until then. Their origin is never reassigned. New rows always record their origin. No new personal data is collected. Rollback is in the migration file and never deletes enquiries.
+
+### The Lexicon (migration 0014, prepared, not applied)
+
+Additive only. It creates `lexicon_concepts`, `lexicon_terms`, `lexicon_term_versions` and `lexicon_term_chapters`, adds the `lexicon_suggestion` content kind, the `lexicon_suggestions` setting (closed) and the `lexicon_changed` audit action, and seeds 14 draft terms. Visitors and members have no direct access to the tables. Editors read them under row level security and change them only through `lexicon_*` functions that check `can_edit_content()`. The public reads published versions through `lexicon_public_terms()`, `lexicon_public_history()` and `lexicon_public_credits()`, which never return editor identifiers, editorial notes, private suggestion references or drafts.
+
+No personal data is collected while the suggestion gate is closed. Opening it collects contribution text and the contributor's attribution choice under the existing contribution model, and requires the approved Privacy Notice and an appointed Information Officer first.
+
+Rollback disables rather than deletes: close the gate, return published terms to draft, and revert the application change. Dropping the tables requires a backup, an export, a restore test and separate approval.
+
 ### Community moderation (migration 0011, prepared, not applied)
 
 Apply after a verified backup, then run `npm test`. It converts an 'open' community mode to 'pre_moderated', adds the 'checking' and 'restricted' states, and adds `moderation_assessments` (append only), `moderation_appeals` and `account_restrictions`. It does not publish, delete or rewrite any contribution. Items already waiting as 'submitted' stay with moderators.

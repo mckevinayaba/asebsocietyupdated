@@ -26,7 +26,7 @@ export const getSecretariatOverview = createServerFn({ method: "GET" }).middlewa
     context.supabase.from("membership_applications").select(applicationColumns).order("created_at", { ascending: false }),
     context.supabase.rpc("secretariat_list_accounts"),
     context.supabase.from("circle_memberships").select("user_id,circle_key"),
-    context.supabase.from("partnership_enquiries").select("id,inquiry_type,source_page,contact_email,payload,status,submitted_at").order("submitted_at", { ascending: false }),
+    context.supabase.from("partnership_enquiries").select("*").order("submitted_at", { ascending: false }),
     context.supabase.from("programme_interests").select("id,inquiry_type,source_page,contact_email,payload,user_id,submitted_at").order("submitted_at", { ascending: false }),
     context.supabase.from("insight_pitches").select("id,contact_email,payload,status,submitted_at").order("submitted_at", { ascending: false }),
     context.supabase.from("registry_submissions").select("id,name,record_type,country,role,source_url,contact_name,contact_email,status,created_at").order("created_at", { ascending: false }),
@@ -46,6 +46,8 @@ export const getSecretariatOverview = createServerFn({ method: "GET" }).middlewa
       id: row.id,
       kind: row.inquiry_type,
       source: row.source_page,
+      // Present only once migration 0013 is applied. Earlier rows read as "origin not recorded".
+      originRecorded: (row as { origin_recorded?: boolean }).origin_recorded ?? null,
       email: row.contact_email,
       name: text(row.payload, "name") || text(row.payload, "contact"),
       organisation: text(row.payload, "organisation") || text(row.payload, "leadOrg"),

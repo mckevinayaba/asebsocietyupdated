@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "@/lib/router";
-import { getChapter, listChapters, listLive } from "@/lib/community-data";
+import { getChapter, listChapters, listLexicon, listLive } from "@/lib/community-data";
 import { playbookChapters, products, tagline } from "@/content/products";
 import { useCommunity, useEngagement, EngagementProvider } from "@/hooks/use-community";
 import { ContentCard } from "@/components/village/ContentCard";
@@ -59,6 +59,16 @@ export function PlaybookPage() {
         </div>
         {!community.available && community.ready && <div className="wrap mt-10"><NotYetLive what="Playbook contributions" /></div>}
       </section>
+      <section className="section-tight border-t border-hairline" aria-labelledby="lexicon-title">
+        <div className="wrap grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="lg:col-span-7">
+            <p className="eyebrow">Part of the Playbook</p>
+            <h2 id="lexicon-title" className="mt-4 text-display-sm">The Lexicon: a shared professional language.</h2>
+            <p className="mt-4 max-w-prose text-[1rem] leading-relaxed text-stone">Working definitions of the terms ecosystem builders use, from ecosystem building and communities of practice to the difference between an output, an outcome and impact. Evolving working references, not standards.</p>
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9"><Btn to="/playbook/lexicon" variant="line">Open the Lexicon</Btn></div>
+        </div>
+      </section>
       <section className="section border-t border-hairline bg-paper" aria-labelledby="calls-title">
         <div className="wrap">
           <p className="eyebrow">Open calls for knowledge</p>
@@ -76,6 +86,9 @@ export function PlaybookChapterPage() {
   const community = useCommunity();
   const fallback = playbookChapters.find((c) => c.slug === slug);
   const chapter = useQuery({ queryKey: ["village", "chapter", slug], queryFn: () => getChapter(slug), enabled: community.available });
+  // Published working references linked to this chapter. Unpublished terms are never returned.
+  const lexicon = useQuery({ queryKey: ["village", "lexicon", "en"], queryFn: () => listLexicon("en"), enabled: community.available, staleTime: 5 * 60_000 });
+  const chapterTerms = (lexicon.data ?? []).filter((t) => t.chapters.includes(slug));
   const contributions = useQuery({ queryKey: ["village", "chapter-contributions", chapter.data?.chapter.id], queryFn: () => listLive({ kinds: ["playbook_contribution"], chapterId: chapter.data!.chapter.id, limit: 50 }), enabled: !!chapter.data?.chapter.id });
   const engagement = useEngagement([]);
   const data = chapter.data?.chapter;
@@ -109,6 +122,12 @@ export function PlaybookChapterPage() {
           {version ? (<><p className="mt-2 text-[0.875rem] text-stone">Version {version.version}, published {timeAgo(version.created_at)}{version.note ? `. ${version.note}` : ""}</p><div className="mt-6 text-[1.0625rem] leading-relaxed"><Prose text={version.body} /></div></>)
             : <p className="mt-3 text-stone">No version of this chapter has been published yet. It is built from the contributions below as editors review them.</p>}
         </section>
+        {chapterTerms.length > 0 && (
+          <section className="mt-12" aria-labelledby="chapter-terms-title">
+            <h2 id="chapter-terms-title" className="font-display text-[1.375rem]">Terms used in this chapter</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">{chapterTerms.map((t) => <li key={t.slug}><Link to={`/playbook/lexicon/${t.slug}`} className="tag hover:border-ink">{t.term}</Link></li>)}</ul>
+          </section>
+        )}
         <section className="mt-14" aria-labelledby="contributions-title">
           <h2 id="contributions-title" className="font-display text-[1.75rem]">Published contributions</h2>
           {!community.available ? <div className="mt-4"><NotYetLive what="Playbook contributions" /></div>

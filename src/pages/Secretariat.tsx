@@ -1,3 +1,4 @@
+import { enquiryCategory } from "@/lib/enquiry-category";
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -14,7 +15,6 @@ const views: { id: View; label: string }[] = [
   { id: "interest", label: "Programme interest" },
   { id: "editorial", label: "Pitches and registry" },
 ];
-const enquiryLabel: Record<string, string> = { country_partner_eoi: "Country Partner", ambassador_eoi: "Ambassador", collaboration_eoi: "Programme collaboration", partner_enquiries: "Funding and partnership" };
 const fmt = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "");
 
 function download(name: string, csv: string) {
@@ -187,7 +187,7 @@ export function Workspace({ data, onRefresh, onStage, onExport, demo = false }: 
 
         {view === "enquiries" && (
           <ul className="mt-6 border-t border-ink" aria-label="Partnership enquiries">
-            {data.enquiries.map((e) => <li key={e.id} className="grid gap-2 border-b border-hairline py-4 lg:grid-cols-[12rem_1fr_9rem]"><p className="text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-teal">{enquiryLabel[e.kind] ?? e.kind}<span className="block font-normal normal-case tracking-normal text-stone">{e.source}</span></p><div><p className="font-semibold">{e.organisation || e.name || e.email}</p><p className="text-[0.875rem] text-stone">{[e.name, e.email, e.country].filter(Boolean).join(" · ")}</p>{e.summary && <p className="mt-2 line-clamp-3 text-[0.9375rem]">{e.summary}</p>}</div><p className="text-[0.875rem] text-stone">{fmt(e.submittedAt)} · {e.status}</p></li>)}
+            {data.enquiries.map((e) => <li key={e.id} className="grid gap-2 border-b border-hairline py-4 lg:grid-cols-[12rem_1fr_9rem]"><p className="text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-teal">{enquiryCategory(e.kind, e.source, e.originRecorded) ?? e.kind}<span className="block font-normal normal-case tracking-normal text-stone">{e.source}</span></p><div><p className="font-semibold">{e.organisation || e.name || e.email}</p><p className="text-[0.875rem] text-stone">{[e.name, e.email, e.country].filter(Boolean).join(" · ")}</p>{e.summary && <p className="mt-2 line-clamp-3 text-[0.9375rem]">{e.summary}</p>}</div><p className="text-[0.875rem] text-stone">{fmt(e.submittedAt)} · {e.status}</p></li>)}
             {!data.enquiries.length && <li className="py-10 text-stone">No enquiries yet.</li>}
           </ul>
         )}

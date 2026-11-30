@@ -17,6 +17,7 @@ export const enquirySources = {
   "/ambassadors": "ambassador_eoi",
   "/collaborate": "collaboration_eoi",
   "/funders": "partner_enquiries",
+  "/invest": "partner_enquiries",
   "/work-with-us": "partner_enquiries",
   "/insights": "insight_pitches",
   "/communities": "circle_preferences",

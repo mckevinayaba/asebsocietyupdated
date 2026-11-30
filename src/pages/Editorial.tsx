@@ -3,15 +3,16 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@/lib/router";
 import { asset } from "@/lib/asset";
-import { decideContent, getEditorialQueue, getModerationWorkspace, getReviewHistory, publishChapterVersion, resolveReport, saveCategory, saveChapter, setCommunityMode } from "@/lib/community.functions";
+import { decideContent, getEditorialQueue, getModerationWorkspace, getPublishingStatus, getReviewHistory, publishChapterVersion, resolveReport, saveCategory, saveChapter, setCommunityMode } from "@/lib/community.functions";
 import { communityKinds, evidenceLabel, kindLabel, kindProduct, needsEditor, permalink, statusLabel, type ContentRow } from "@/lib/community";
 import { products } from "@/content/products";
 import { Sheet } from "@/components/shell/Sheet";
 import { Media, Prose, timeAgo } from "@/components/village/Primitives";
+import { LexiconWorkspace } from "@/components/village/LexiconWorkspace";
 import { AccountStanding, AssessmentSummary, ModerationExceptions, type ModerationData } from "@/components/village/ModerationWorkspace";
 
 type Queue = Extract<Awaited<ReturnType<typeof getEditorialQueue>>, { state: "ready" }>;
-type View = "queue" | "exceptions" | "published" | "reports" | "accounts" | "chapters" | "categories" | "settings";
+type View = "queue" | "exceptions" | "published" | "reports" | "accounts" | "chapters" | "lexicon" | "categories" | "settings";
 
 function Frame({ children }: { children: React.ReactNode }) {
   return (
@@ -162,6 +163,9 @@ export default function Editorial() {
   const fetchModeration = useServerFn(getModerationWorkspace);
   const moderation = useQuery({ queryKey: ["moderation-workspace"], queryFn: () => fetchModeration(), refetchOnWindowFocus: true, retry: false });
   const modData = (moderation.data && moderation.data.available ? moderation.data : null) as ModerationData | null;
+  const fetchPublishing = useServerFn(getPublishingStatus);
+  const publishing = useQuery({ queryKey: ["publishing-status"], queryFn: () => fetchPublishing(), retry: false });
+  const pub = publishing.data && publishing.data.allowed ? publishing.data : null;
   const [product, setProduct] = useState<string>("all");
   const [selected, setSelected] = useState<string | null>(null);
   const [modeError, setModeError] = useState("");
@@ -180,7 +184,7 @@ export default function Editorial() {
   const item = data.items.find((i) => i.id === selected) ?? null;
   const openReports = data.reports.filter((r) => r.status === "open");
   const exceptionCount = data.items.filter((i) => i.status === "checking" || (i.status === "under_review" && communityKinds.includes(i.kind))).length + (modData?.appeals.filter((a) => a.status === "open").length ?? 0);
-  const views: [View, string][] = [["queue", `Review queue (${data.items.filter((i) => ["submitted", "under_review", "revision_requested", "accepted"].includes(i.status) && !(i.status === "under_review" && communityKinds.includes(i.kind))).length})`], ["exceptions", `Community exceptions (${exceptionCount})`], ["published", "Published"], ["reports", `Reports (${openReports.length})`], ["accounts", "Account standing"], ["chapters", "Playbook chapters"], ["categories", "Voices categories"], ["settings", "Community settings"]];
+  const views: [View, string][] = [["queue", `Review queue (${data.items.filter((i) => ["submitted", "under_review", "revision_requested", "accepted"].includes(i.status) && !(i.status === "under_review" && communityKinds.includes(i.kind))).length})`], ["exceptions", `Community exceptions (${exceptionCount})`], ["published", "Published"], ["reports", `Reports (${openReports.length})`], ["accounts", "Account standing"], ["chapters", "Playbook chapters"], ["lexicon", "Lexicon"], ["categories", "Voices categories"], ["settings", "Community settings"]];
 
   return (
     <Frame>
@@ -227,11 +231,22 @@ export default function Editorial() {
         )}
         {view === "exceptions" && (modData ? <ModerationExceptions items={data.items} submitters={data.submitters} data={modData} onOpen={setSelected} onChanged={refresh} /> : <p className="mt-6 text-stone">{moderation.isLoading ? "Loading…" : "Community moderation needs migration 0011 to be applied."}</p>)}
         {view === "accounts" && (modData ? <AccountStanding submitters={data.submitters} data={modData} onChanged={refresh} /> : <p className="mt-6 text-stone">{moderation.isLoading ? "Loading…" : "Account standing needs migration 0011 to be applied."}</p>)}
+        {view === "lexicon" && <LexiconWorkspace />}
         {view === "chapters" && <div className="mt-6"><Chapters data={data} onSaved={refresh} /></div>}
         {view === "categories" && <div className="mt-6"><Categories data={data} onSaved={refresh} /></div>}
         {view === "settings" && (
           <section className="mt-6 max-w-2xl">
             <h2 className="font-display text-[1.5rem]">Community publishing</h2>
+            {pub && (
+              <dl className="mt-4 grid gap-px border border-hairline bg-hairline text-[0.9375rem] sm:grid-cols-2" aria-label="Current publishing status">
+                <div className="bg-ivory p-4"><dt className="text-[0.8125rem] text-stone">Mode in force</dt><dd className="mt-1 font-semibold">{pub.mode === "automated" ? "Automated, with people handling exceptions" : "Pre-moderated"}</dd></div>
+                <div className="bg-ivory p-4"><dt className="text-[0.8125rem] text-stone">Moderation service key on the server</dt><dd className="mt-1 font-semibold">{pub.keyConfigured ? "Configured" : "Not configured"}</dd></div>
+                <div className="bg-ivory p-4"><dt className="text-[0.8125rem] text-stone">Waiting in checking now</dt><dd className="mt-1 font-semibold">{pub.checkingNow}</dd></div>
+                <div className="bg-ivory p-4"><dt className="text-[0.8125rem] text-stone">Last 7 days: published automatically / checks that failed</dt><dd className="mt-1 font-semibold">{pub.publishedLast7Days} / {pub.failedChecksLast7Days}</dd></div>
+              </dl>
+            )}
+            {pub && pub.mode === "automated" && !pub.keyConfigured && <p className="mt-3 border-l-2 border-ember pl-4 text-[0.9375rem] text-ember" role="alert">Automated mode is on but the moderation key is not configured. Community contributions cannot be checked, so they stay private. Switch to pre-moderated, or configure the key.</p>}
+            {pub && pub.mode === "automated" && pub.keyConfigured && pub.checkingNow > 0 && <p className="mt-3 border-l-2 border-signal pl-4 text-[0.9375rem]">{pub.checkingNow} contribution{pub.checkingNow === 1 ? " is" : "s are"} waiting in checking. See Community exceptions.</p>}
             <p className="mt-2 text-[0.9375rem] text-stone">Pre-moderated: every community post, article, question, answer and opportunity waits for a moderator. Automated: each is checked by the moderation engine and published immediately when safe. Clear violations are not published, and uncertain cases come to <em>Community exceptions</em>. Stories, Playbook contributions and research always go to editors in both modes.</p>
             <p className="mt-3 border-l-2 border-signal pl-4 text-[0.875rem]">Switch to automated only after the Society has approved the Community Guidelines, the Privacy Notice and the use of the external moderation service, and the moderation key is configured on the server. The switch is refused without the key.</p>
             <div className="mt-5 flex flex-wrap gap-3">

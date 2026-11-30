@@ -88,16 +88,29 @@ export const mandates: Mandate[] = [
   { key: "field-lab", name: "ASEB Field Lab", role: "Applied research and policy intelligence", challenge: "Structural barriers outlast any single institution, and research rarely reaches practice.", purpose: "Applied research, policy intelligence, systems experimentation and institutional development.", contribution: "Evidence and tools that support institutions and policymakers can use.", status: { tone: "developing", text: "Open for research and policy collaborations, each agreed with defined scope and partners." }, pathway: { label: "Propose a collaboration", to: "/field-lab" }, photo: pillarPhoto("field-lab").src, alt: pillarPhoto("field-lab").alt },
 ];
 
-export type InvestmentArea = { slug: string; name: string; purpose: string; outcome: string };
+export type InvestmentArea = {
+  // Names of Progress register rows that show what exists today for this area.
+  progress: string[]; slug: string; name: string; purpose: string; outcome: string };
 
 // No amounts, targets or commitments are published until approved.
 export const investmentAreas: InvestmentArea[] = [
-  { slug: "founding-support", name: "Founding institutional support", purpose: "Core coordination, governance, financial systems, Secretariat capacity and digital platform operations.", outcome: "A stable institution that lets every other area of work operate and report responsibly." },
-  { slug: "practitioner-development", name: "Professional practice development", purpose: "Practitioner learning, competencies, professional methods and facilitated communities of practice.", outcome: "More capable practitioners, and methods that travel between institutions." },
-  { slug: "playbook", name: "Collective knowledge", purpose: "The African Ecosystem Building Playbook, evidence resources and reviewed professional contributions.", outcome: "Shared, African-authored knowledge on how ecosystems are built." },
-  { slug: "voices-and-memory", name: "Institutional memory", purpose: "ASEB Voices, documented practitioner experience and the preservation of professional knowledge.", outcome: "A field that keeps its memory instead of starting from zero." },
-  { slug: "country-network", name: "Continental representation", purpose: "Country network development, local engagement and inclusive access to knowledge, beginning where demand and capacity exist.", outcome: "Locally rooted representation that reflects the whole continent." },
-  { slug: "ecosystem-intelligence", name: "Applied research", purpose: "Scoped Field Lab investigations, relevant evidence and practical learning about ecosystem development.", outcome: "Decisions informed by evidence rather than assumption." },
+  { slug: "institutional-foundations", name: "Institutional foundations", purpose: "The Secretariat, governance and coordination that let a small institution operate, account for funds and keep its commitments.", outcome: "Reliable operations, accountable records and a governance structure that does not depend on one person.", progress: ["Secretariat membership workspace", "Membership approval decisions"] },
+  { slug: "knowledge-infrastructure", name: "Professional knowledge infrastructure", purpose: "The African Ecosystem Building Playbook, a Lexicon of working definitions in preparation, and the Evidence Library.", outcome: "Shared, African-authored professional knowledge that the field keeps instead of relearning.", progress: ["The African Ecosystem Building Playbook", "Field Registry and Evidence Library"] },
+  { slug: "communities-of-practice", name: "Communities of practice", purpose: "Facilitated ASEB Circles where practitioners work on shared challenges across countries, languages and institutions.", outcome: "Sustained peer learning and collaboration, with named facilitators and documented follow up.", progress: ["Circle preferences", "Facilitated Circles and discussion"] },
+  { slug: "professional-development", name: "Professional development and ASEB Academy", purpose: "Practitioner learning, competencies and methods, built with existing education partners before any credential is considered.", outcome: "Practitioners who apply stronger methods in their work.", progress: ["Learning priorities intake", "Courses and professional credentials"] },
+  { slug: "applied-research", name: "Applied research, evidence and Field Lab", purpose: "Scoped Field Lab investigations, evidence on ecosystem conditions and State of the Field.", outcome: "Decisions informed by evidence rather than assumption.", progress: ["Research and policy collaboration intake", "Field Lab projects", "State of the Field"] },
+  { slug: "continental-participation", name: "Continental participation", purpose: "Country Partners, Ambassadors and professional engagement across the continent, beginning where demand and capacity exist.", outcome: "Locally rooted participation that reflects the whole continent.", progress: ["Country Partner and Ambassador applications"] },
+];
+
+// Ways institutional support could be provided. These are possible mechanisms, not existing
+// revenue streams or confirmed commitments.
+export const fundingMechanisms = [
+  { name: "Institutional partnerships", line: "Multi-year support for one or more investment areas, agreed in writing with scope and reporting." },
+  { name: "Commissioned research", line: "Field Lab studies commissioned on a defined question, with independence of findings agreed first." },
+  { name: "Professional services", line: "Work commissioned through Work With Us, where the Society has the capacity to deliver it." },
+  { name: "Learning programmes", line: "Learning designed and delivered with education partners once the Academy is resourced." },
+  { name: "Voluntary support", line: "Expertise, time, translation, technology and introductions from people and institutions." },
+  { name: "Net Summit income", line: "Where approved, unrestricted net income from the Summit & Awards may support the Society. No allocation model is in place." },
 ];
 
 export const accountability = [

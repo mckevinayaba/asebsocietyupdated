@@ -26,7 +26,7 @@ async function withoutMetadata(file: File): Promise<File> {
   } catch { return file; }
 }
 
-type Props = { kind: ContentKind; parentId?: string; chapterSlug?: string; category?: string; compact?: boolean; initial?: ContentRow; onDone?: (result: { slug: string; status: string }) => void };
+type Props = { kind: ContentKind; parentId?: string; chapterSlug?: string; category?: string; termSlug?: string; compact?: boolean; initial?: ContentRow; onDone?: (result: { slug: string; status: string }) => void };
 
 const guidance: Partial<Record<ContentKind, { title: string; body: string }>> = {
   post: { title: "", body: "What is happening in your ecosystem?" },
@@ -37,6 +37,7 @@ const guidance: Partial<Record<ContentKind, { title: string; body: string }>> = 
   answer: { title: "", body: "Share what you know from experience. Say what worked, what did not, and why." },
   research: { title: "Title of the evidence or publication", body: "Summarise the findings for practitioners." },
   opportunity: { title: "Name of the opportunity", body: "What is offered, who it is for and how to apply." },
+  lexicon_suggestion: { title: "The term", body: "Your suggested wording, correction or contextual variation, and why it would help practitioners." },
 };
 
 const playbookFields = [
@@ -47,7 +48,7 @@ const DRAFT_KEY = (kind: string, scope: string) => `aseb-draft-${kind}-${scope}`
 
 // One editor for every contribution type. Drafts are kept on the device while writing so an
 // interrupted session is not lost, and can be saved to the account as drafts at any time.
-export function ContributionEditor({ kind, parentId, chapterSlug, category, compact = false, initial, onDone }: Props) {
+export function ContributionEditor({ kind, parentId, chapterSlug, category, termSlug, compact = false, initial, onDone }: Props) {
   const { user, ready } = useMember();
   const community = useCommunity();
   const save = useServerFn(saveContribution);
@@ -69,7 +70,7 @@ export function ContributionEditor({ kind, parentId, chapterSlug, category, comp
   const [country, setCountry] = useState("");
   const [topics, setTopics] = useState("");
   const [evidence, setEvidence] = useState<EvidenceClass>(kind === "research" ? "research_evidence" : "practitioner_experience");
-  const [details, setDetails] = useState<Record<string, string>>({});
+  const [details, setDetails] = useState<Record<string, string>>(kind === "lexicon_suggestion" ? { suggestionType: termSlug ? "correction" : "new_term", ...(termSlug ? { termSlug } : {}) } : {});
   const [media, setMedia] = useState<MediaItem[]>([]);
   const [visibility, setVisibility] = useState<"public" | "community">("public");
   const [attribution, setAttribution] = useState<"name" | "initials" | "anonymous">("name");
@@ -234,6 +235,11 @@ export function ContributionEditor({ kind, parentId, chapterSlug, category, comp
       )}
 
       {kind === "playbook_contribution" && <div className="grid gap-5 sm:grid-cols-2">{playbookFields.map(([key, label]) => <label key={key} className="block"><span className="field-label">{label}</span><textarea className="field-input min-h-[96px] py-3" maxLength={4000} value={details[key] ?? ""} onChange={(e) => setDetails((d) => ({ ...d, [key]: e.target.value }))} /></label>)}</div>}
+      {kind === "lexicon_suggestion" && <div className="grid gap-5 sm:grid-cols-2">
+        {field("Type of suggestion", <select className="field-input" value={details["suggestionType"] ?? "new_term"} onChange={(e) => setDetails((d) => ({ ...d, suggestionType: e.target.value }))}><option value="new_term">A new term</option><option value="correction">A correction to a published term</option><option value="variation">How the term is used in my context</option></select>)}
+        {field("Where this applies (optional)", <input className="field-input" maxLength={300} value={details["context"] ?? ""} onChange={(e) => setDetails((d) => ({ ...d, context: e.target.value }))} placeholder="Country, language, sector or setting" />)}
+        <div className="sm:col-span-2">{field("Supporting references (optional)", <textarea className="field-input min-h-[80px] py-3" maxLength={2000} value={details["references"] ?? ""} onChange={(e) => setDetails((d) => ({ ...d, references: e.target.value }))} />, "Publications or sources editors can check. Do not include personal or confidential information.")}</div>
+      </div>}
       {kind === "opportunity" && <div className="grid gap-5 sm:grid-cols-2">{field("Official source link", <input type="url" className="field-input" placeholder="https://" value={details["source"] ?? ""} onChange={(e) => setDetails((d) => ({ ...d, source: e.target.value }))} />)}{field("Closing date", <input type="date" className="field-input" value={details["deadline"] ?? ""} onChange={(e) => setDetails((d) => ({ ...d, deadline: e.target.value }))} />)}{field("Who is eligible", <input className="field-input" maxLength={400} value={details["eligibility"] ?? ""} onChange={(e) => setDetails((d) => ({ ...d, eligibility: e.target.value }))} />)}{field("Offered by", <input className="field-input" maxLength={200} value={details["organisation"] ?? ""} onChange={(e) => setDetails((d) => ({ ...d, organisation: e.target.value }))} />)}</div>}
       {kind === "research" && <div className="grid gap-5 sm:grid-cols-2">{field("Evidence type", <select className="field-input" value={evidence} onChange={(e) => setEvidence(e.target.value as EvidenceClass)}>{(["research_evidence", "documented_case", "observation", "practitioner_experience"] as const).map((k) => <option key={k} value={k}>{evidenceLabel[k]}</option>)}</select>)}{field("Geographic coverage", <input className="field-input" maxLength={300} value={details["coverage"] ?? ""} onChange={(e) => setDetails((d) => ({ ...d, coverage: e.target.value }))} />)}{field("Method", <input className="field-input" maxLength={400} value={details["method"] ?? ""} onChange={(e) => setDetails((d) => ({ ...d, method: e.target.value }))} />, "For example: survey of 40 hubs, interviews, administrative data.")}{field("Source or publication link", <input type="url" className="field-input" placeholder="https://" value={details["source"] ?? ""} onChange={(e) => setDetails((d) => ({ ...d, source: e.target.value }))} />)}</div>}
       {asksConsent && !compact && kind !== "opportunity" && field("Short summary (optional)", <textarea className="field-input min-h-[80px] py-3" maxLength={600} value={summary} onChange={(e) => setSummary(e.target.value)} />, "Shown in previews and when shared.")}

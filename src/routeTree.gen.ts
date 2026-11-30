@@ -74,6 +74,8 @@ import { Route as SiteTheFieldSlugRouteImport } from './routes/_site.the-field.$
 import { Route as SiteVoicesIndexRouteImport } from './routes/_site.voices.index'
 import { Route as SiteVoicesSlugRouteImport } from './routes/_site.voices.$slug'
 import { Route as SiteFieldRoleSlugRouteImport } from './routes/_site.field.role.$slug'
+import { Route as SitePlaybookLexiconIndexRouteImport } from './routes/_site.playbook.lexicon.index'
+import { Route as SitePlaybookLexiconSlugRouteImport } from './routes/_site.playbook.lexicon.$slug'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 
@@ -402,6 +404,17 @@ const SiteFieldRoleSlugRoute = SiteFieldRoleSlugRouteImport.update({
   path: '/field/role/$slug',
   getParentRoute: () => SiteRoute,
 } as any)
+const SitePlaybookLexiconIndexRoute =
+  SitePlaybookLexiconIndexRouteImport.update({
+    id: '/playbook/lexicon/',
+    path: '/playbook/lexicon/',
+    getParentRoute: () => SiteRoute,
+  } as any)
+const SitePlaybookLexiconSlugRoute = SitePlaybookLexiconSlugRouteImport.update({
+  id: '/playbook/lexicon/$slug',
+  path: '/playbook/lexicon/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -477,8 +490,10 @@ export interface FileRoutesByFullPath {
   '/the-field/': typeof SiteTheFieldIndexRoute
   '/voices/': typeof SiteVoicesIndexRoute
   '/field/role/$slug': typeof SiteFieldRoleSlugRoute
+  '/playbook/lexicon/$slug': typeof SitePlaybookLexiconSlugRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
+  '/playbook/lexicon/': typeof SitePlaybookLexiconIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
@@ -544,8 +559,10 @@ export interface FileRoutesByTo {
   '/the-field': typeof SiteTheFieldIndexRoute
   '/voices': typeof SiteVoicesIndexRoute
   '/field/role/$slug': typeof SiteFieldRoleSlugRoute
+  '/playbook/lexicon/$slug': typeof SitePlaybookLexiconSlugRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
+  '/playbook/lexicon': typeof SitePlaybookLexiconIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -614,8 +631,10 @@ export interface FileRoutesById {
   '/_site/the-field/': typeof SiteTheFieldIndexRoute
   '/_site/voices/': typeof SiteVoicesIndexRoute
   '/_site/field/role/$slug': typeof SiteFieldRoleSlugRoute
+  '/_site/playbook/lexicon/$slug': typeof SitePlaybookLexiconSlugRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
+  '/_site/playbook/lexicon/': typeof SitePlaybookLexiconIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -683,8 +702,10 @@ export interface FileRouteTypes {
     | '/the-field/'
     | '/voices/'
     | '/field/role/$slug'
+    | '/playbook/lexicon/$slug'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
+    | '/playbook/lexicon/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -750,8 +771,10 @@ export interface FileRouteTypes {
     | '/the-field'
     | '/voices'
     | '/field/role/$slug'
+    | '/playbook/lexicon/$slug'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
+    | '/playbook/lexicon'
   id:
     | '__root__'
     | '/_authenticated'
@@ -819,8 +842,10 @@ export interface FileRouteTypes {
     | '/_site/the-field/'
     | '/_site/voices/'
     | '/_site/field/role/$slug'
+    | '/_site/playbook/lexicon/$slug'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
+    | '/_site/playbook/lexicon/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1291,6 +1316,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteFieldRoleSlugRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/playbook/lexicon/': {
+      id: '/_site/playbook/lexicon/'
+      path: '/playbook/lexicon'
+      fullPath: '/playbook/lexicon/'
+      preLoaderRoute: typeof SitePlaybookLexiconIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/playbook/lexicon/$slug': {
+      id: '/_site/playbook/lexicon/$slug'
+      path: '/playbook/lexicon/$slug'
+      fullPath: '/playbook/lexicon/$slug'
+      preLoaderRoute: typeof SitePlaybookLexiconSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
       path: '/lovable/email/auth/preview'
@@ -1380,6 +1419,8 @@ interface SiteRouteChildren {
   SiteTheFieldIndexRoute: typeof SiteTheFieldIndexRoute
   SiteVoicesIndexRoute: typeof SiteVoicesIndexRoute
   SiteFieldRoleSlugRoute: typeof SiteFieldRoleSlugRoute
+  SitePlaybookLexiconSlugRoute: typeof SitePlaybookLexiconSlugRoute
+  SitePlaybookLexiconIndexRoute: typeof SitePlaybookLexiconIndexRoute
 }
 
 const SiteRouteChildren: SiteRouteChildren = {
@@ -1439,6 +1480,8 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteTheFieldIndexRoute: SiteTheFieldIndexRoute,
   SiteVoicesIndexRoute: SiteVoicesIndexRoute,
   SiteFieldRoleSlugRoute: SiteFieldRoleSlugRoute,
+  SitePlaybookLexiconSlugRoute: SitePlaybookLexiconSlugRoute,
+  SitePlaybookLexiconIndexRoute: SitePlaybookLexiconIndexRoute,
 }
 
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)

@@ -20,6 +20,16 @@ This is the authoritative description of ASEB Society's five digital knowledge p
 | Ask the Village | No one has all the answers. | `/ask` | Questions and answers |
 | State of the Field | Understanding the ecosystems we are building. | `/state-of-the-field` | Research, cases, observations |
 
+### The Lexicon inside the Playbook
+
+The Lexicon at `/playbook/lexicon` is the Playbook's shared professional language, not a sixth product. Each concept can hold an English, French and Portuguese term, linked to the same concept but each with its own slug, versions, review dates and history. Only English is seeded, and there are no translation screens yet.
+
+Every term has numbered versions. A version moves from draft to ready to published, and publishing supersedes the previous version in one transaction, so the public always sees exactly one version and never sees a draft. Published, superseded and withdrawn versions cannot be edited or deleted. Editorial notes, editor identifiers and the suggestions a version drew on stay private. The public sees attribution only through `lexicon_public_credits()`, which respects each contributor's attribution choice.
+
+Members suggest new terms or changes through the shared contribution system, as `lexicon_suggestion`. Suggestions always go to editorial review and never through automated checks. The gate `lexicon_suggestions` in `platform_settings` is closed by default and blocks new suggestions in the database itself.
+
+The 14 foundational terms are seeded as drafts by migration 0014 and are published only when the Founder approves them, through the editorial Lexicon view. See `docs/lexicon/FOUNDATIONAL_TERMS.md`.
+
 `/the-field` is used because `/field` already holds the Roles in the Field pages.
 
 ## ASEB Voices consolidation

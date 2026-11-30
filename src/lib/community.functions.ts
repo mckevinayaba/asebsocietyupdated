@@ -449,3 +449,128 @@ export const liftRestriction = createServerFn({ method: "POST" }).middleware([re
     if (result.error || !result.data?.length) fail(result.error, "The restriction could not be lifted.");
     return { success: true };
   });
+
+// Whether the publishing configuration can actually work. Moderators only. Reports only whether
+// the moderation key exists on the server, never its value or any part of it.
+export const getPublishingStatus = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  const client = untyped(context.supabase);
+  const access = await client.rpc("can_moderate");
+  if (access.error || access.data !== true) return { allowed: false as const };
+  const [mode, indicators] = await Promise.all([client.rpc("community_mode"), client.rpc("moderation_indicators", { days: 7 })]);
+  const { moderationConfigured } = await import("@/lib/moderation/provider");
+  const row = ((indicators.data ?? []) as Record<string, number>[])[0] ?? null;
+  return {
+    allowed: true as const,
+    mode: (mode.data === "automated" ? "automated" : "pre_moderated") as "automated" | "pre_moderated",
+    keyConfigured: moderationConfigured(),
+    checkingNow: Number(row?.["checking_now"] ?? 0),
+    publishedLast7Days: Number(row?.["published"] ?? 0),
+    failedChecksLast7Days: Number(row?.["errors"] ?? 0),
+  };
+});
+
+// ---- The Lexicon: editor operations (migration 0014). Every database function checks
+// can_edit_content() itself, so these hold for direct API calls as well. ----
+export type LexiconVersionRow = { term_id: string; version: number; state: string; definition: string; explanation: string; example: string; why_it_matters: string; usage_note: string; references_list: { label: string; href?: string; note?: string }[]; related_concepts: string[]; change_note: string; editorial_note: string; based_on: string[]; created_at: string; published_at: string | null };
+export type LexiconTermRow = { id: string; slug: string; term: string; language: string; status: string; published_version: number | null; last_reviewed_on: string | null; next_review_on: string | null; concept_id: string };
+
+export const getLexiconWorkspace = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  const client = untyped(context.supabase);
+  const access = await client.rpc("can_edit_content");
+  if (isMissingBackend(access.error)) return { state: "not_provisioned" as const };
+  if (access.error || access.data !== true) return { state: "forbidden" as const };
+  const [terms, versions, concepts, links, chapters, gate, suggestions] = await Promise.all([
+    client.from("lexicon_terms").select("id,slug,term,language,status,published_version,last_reviewed_on,next_review_on,concept_id").order("term"),
+    client.from("lexicon_term_versions").select("term_id,version,state,definition,explanation,example,why_it_matters,usage_note,references_list,related_concepts,change_note,editorial_note,based_on,created_at,published_at").order("version", { ascending: false }),
+    client.from("lexicon_concepts").select("id,key,theme,position").order("position"),
+    client.from("lexicon_term_chapters").select("term_id,chapter_id"),
+    client.from("playbook_chapters").select("id,slug,title").order("position"),
+    client.rpc("lexicon_suggestions_open"),
+    client.from("content_items").select("id,title,body,status,details,created_at").eq("kind", "lexicon_suggestion").neq("status", "draft").order("created_at", { ascending: false }).limit(100),
+  ]);
+  if (isMissingBackend(terms.error)) return { state: "not_provisioned" as const };
+  if (terms.error) fail(terms.error, "The Lexicon could not be loaded.");
+  return {
+    state: "ready" as const,
+    terms: (terms.data ?? []) as LexiconTermRow[],
+    versions: (versions.data ?? []) as LexiconVersionRow[],
+    concepts: (concepts.data ?? []) as { id: string; key: string; theme: string; position: number }[],
+    links: (links.data ?? []) as { term_id: string; chapter_id: string }[],
+    chapters: (chapters.data ?? []) as { id: string; slug: string; title: string }[],
+    suggestionsOpen: gate.data === true,
+    suggestions: (suggestions.data ?? []) as { id: string; title: string; body: string; status: string; details: Record<string, string>; created_at: string }[],
+  };
+});
+
+const lexiconFields = z.object({
+  definition: z.string().trim().min(10).max(2000),
+  explanation: z.string().trim().max(3000).default(""),
+  example: z.string().trim().max(3000).default(""),
+  why_it_matters: z.string().trim().max(3000).default(""),
+  usage_note: z.string().trim().max(4000).default(""),
+  references_list: z.array(z.object({ label: z.string().trim().min(2).max(300), href: z.string().trim().max(500).optional(), note: z.string().trim().max(300).optional() })).max(20).default([]),
+  related_concepts: z.array(z.string().regex(/^[a-z0-9-]{2,80}$/)).max(12).default([]),
+  change_note: z.string().trim().max(1000).default(""),
+  editorial_note: z.string().trim().max(4000).default(""),
+  based_on: z.array(z.string().uuid()).max(50).default([]),
+});
+
+export const createLexiconVersion = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((input) => z.object({ termId: z.string().uuid(), fields: lexiconFields }).parse(input))
+  .handler(async ({ data, context }) => {
+    const result = await untyped(context.supabase).rpc("lexicon_create_version", { p_term: data.termId, p_fields: data.fields });
+    if (result.error) fail(result.error, "The new version could not be created. Only editors can do this.");
+    return { version: result.data as number };
+  });
+
+export const saveLexiconDraft = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((input) => z.object({ termId: z.string().uuid(), version: z.number().int().min(1), fields: lexiconFields, ready: z.boolean() }).parse(input))
+  .handler(async ({ data, context }) => {
+    const result = await untyped(context.supabase).rpc("lexicon_save_draft", { p_term: data.termId, p_version: data.version, p_fields: data.fields, p_ready: data.ready });
+    if (result.error) fail(result.error, "The draft could not be saved.");
+    return { success: true };
+  });
+
+export const publishLexiconVersion = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((input) => z.object({ termId: z.string().uuid(), version: z.number().int().min(1), expected: z.number().int().min(1).nullable() }).parse(input))
+  .handler(async ({ data, context }) => {
+    const result = await untyped(context.supabase).rpc("lexicon_publish_version", { p_term: data.termId, p_version: data.version, p_expected: data.expected });
+    if (result.error) {
+      if (result.error.code === "40001" && result.error.message) throw new Error(result.error.message);
+      fail(result.error, "The version could not be published.");
+    }
+    return { success: true };
+  });
+
+export const setLexiconStatus = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((input) => z.object({ termId: z.string().uuid(), status: z.enum(["draft", "working_reference", "under_review", "retired"]), nextReview: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable() }).parse(input))
+  .handler(async ({ data, context }) => {
+    const result = await untyped(context.supabase).rpc("lexicon_set_status", { p_term: data.termId, p_status: data.status, p_next_review: data.nextReview });
+    if (result.error) fail(result.error, "The status could not be changed.");
+    return { success: true };
+  });
+
+export const setLexiconChapters = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((input) => z.object({ termId: z.string().uuid(), chapterIds: z.array(z.string().uuid()).max(14) }).parse(input))
+  .handler(async ({ data, context }) => {
+    const client = untyped(context.supabase);
+    const removed = await client.from("lexicon_term_chapters").delete().eq("term_id", data.termId);
+    if (removed.error) fail(removed.error, "Only editors can link chapters.");
+    if (data.chapterIds.length) {
+      const added = await client.from("lexicon_term_chapters").insert(data.chapterIds.map((chapter_id) => ({ term_id: data.termId, chapter_id })));
+      if (added.error) fail(added.error, "Only editors can link chapters.");
+    }
+    return { success: true };
+  });
+
+// Administrators only (platform_settings policy). Opening it starts collecting member suggestions,
+// so it must stay closed until the Privacy Notice is approved and an Information Officer appointed.
+export const setLexiconSuggestions = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((input) => z.object({ open: z.boolean() }).parse(input))
+  .handler(async ({ data, context }) => {
+    const client = untyped(context.supabase);
+    const result = await client.from("platform_settings").update({ value: data.open ? "open" : "closed", updated_at: new Date().toISOString() }).eq("key", "lexicon_suggestions").select("value");
+    if (result.error || !result.data?.length) fail(result.error, "Only Secretariat administrators can change this setting.");
+    await client.from("secretariat_audit_log").insert({ actor_id: context.userId, action: "setting_changed", subject_type: "lexicon_suggestions", detail: { value: data.open ? "open" : "closed" } });
+    return { success: true };
+  });
