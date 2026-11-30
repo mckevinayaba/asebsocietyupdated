@@ -17,6 +17,18 @@
 
 | Founding Organisational Profile 2026/2027 reconciled with the platform: field development proposition, three levels of intervention, corrected chronology, Summit and Society cycle, funding distinct from sponsorship, narrative independence from other organisations (November 2026) | Yes, on branch alignment/founding-profile. See docs/reports/ASEB_SOCIETY_PROFILE_PLATFORM_ALIGNMENT.md |
 
+## Founder & Chief Executive Officer decisions, 30 November 2026
+
+| Decision | Status |
+| --- | --- |
+| Automated moderation is the permanent product direction for The Field and ordinary community contributions (updates, articles, questions, answers, opportunities). Ordinary professional posts should not need permanent manual approval. The moderation engine, its security architecture, reporting, appeals and account restrictions are preserved | Direction decided. **This is a product decision, not legal or privacy approval** |
+| Production operation of automated moderation must meet privacy requirements and approved policies. Conditions outstanding: Privacy Notice approved and published (B3), Contributor Terms (B4), Community Guidelines and the Moderation Policy (B10) approved, an Information Officer appointed and registered, a cross-border basis for sending contribution content to OpenAI confirmed, and the retention period for moderation records approved | Open. Until they close, the Founder decides whether automated processing continues or the interim configuration in `docs/operations/COMMUNITY_PUBLISHING_CHECKS.md` is applied |
+| The live mode is not verified from the repository. `bff2991` contains no statement that sets it | The owner verifies it with the steps in `docs/operations/COMMUNITY_PUBLISHING_CHECKS.md` |
+| The public Progress register describes the mode actually in force, read from `community_mode`, never a hard-coded claim | Implemented on branch `phase1a/publishing-status` |
+| Phase 1a authorised for development: the Funders page and enquiry origin, then the Lexicon inside the Playbook with 14 draft foundational terms. No seed publication, no public suggestions and no production change without approval | In development |
+| A Circle preference is an expression of interest, not approved Circle membership. Correction deferred to Phase 1b, with no records deleted | Plan in `docs/reports/ASEB_CIRCLES_PHASE_1B_CORRECTION_PLAN.md` |
+| Lexicon editing reuses the editor role. No separate Lexicon role in Phase 1a | Decided |
+
 ## Decisions taken in implementation, open for review
 
 | Decision | Reason |

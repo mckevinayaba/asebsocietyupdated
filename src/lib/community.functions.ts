@@ -449,3 +449,22 @@ export const liftRestriction = createServerFn({ method: "POST" }).middleware([re
     if (result.error || !result.data?.length) fail(result.error, "The restriction could not be lifted.");
     return { success: true };
   });
+
+// Whether the publishing configuration can actually work. Moderators only. Reports only whether
+// the moderation key exists on the server, never its value or any part of it.
+export const getPublishingStatus = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  const client = untyped(context.supabase);
+  const access = await client.rpc("can_moderate");
+  if (access.error || access.data !== true) return { allowed: false as const };
+  const [mode, indicators] = await Promise.all([client.rpc("community_mode"), client.rpc("moderation_indicators", { days: 7 })]);
+  const { moderationConfigured } = await import("@/lib/moderation/provider");
+  const row = ((indicators.data ?? []) as Record<string, number>[])[0] ?? null;
+  return {
+    allowed: true as const,
+    mode: (mode.data === "automated" ? "automated" : "pre_moderated") as "automated" | "pre_moderated",
+    keyConfigured: moderationConfigured(),
+    checkingNow: Number(row?.["checking_now"] ?? 0),
+    publishedLast7Days: Number(row?.["published"] ?? 0),
+    failedChecksLast7Days: Number(row?.["errors"] ?? 0),
+  };
+});
