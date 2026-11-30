@@ -46,7 +46,12 @@ export function EoiForm({ source, fields, consent, submitLabel, done }: Props) {
         const { error: insertError } = await supabase.from("programme_interests").insert({ ...enquiry, user_id: null });
         if (insertError) throw new Error("Your enquiry could not be saved. Please try again; your answers are still here.");
       } else {
-        const { error: insertError } = await supabase.from(source === "/insights" ? "insight_pitches" : "partnership_enquiries").insert(enquiry);
+        let { error: insertError } = await supabase.from(source === "/insights" ? "insight_pitches" : "partnership_enquiries").insert(enquiry);
+        // Until migration 0013 is applied the database only knows '/funders' for funding enquiries.
+        // Save the enquiry rather than lose it. Rows stored this way later read "origin not recorded".
+        if (insertError && source === "/invest" && /Invalid enquiry source/i.test(insertError.message ?? "")) {
+          ({ error: insertError } = await supabase.from("partnership_enquiries").insert({ ...enquiry, source_page: "/funders" }));
+        }
         if (insertError) throw new Error("Your enquiry could not be saved. Please try again; your answers are still here.");
       }
       setSent(true);
