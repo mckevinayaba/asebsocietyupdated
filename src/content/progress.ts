@@ -67,6 +67,7 @@ export const progressRegister: ProgressItem[] = [
   { area: "Knowledge products", name: "The Field community", status: "Operational", detail: PUBLISHING, to: "/the-field" },
   { area: "Knowledge products", name: "ASEB Voices", status: "Operational", detail: "Stories are submitted, reviewed by an editor and published with the contributor's consent.", to: "/voices" },
   { area: "Knowledge products", name: "The African Ecosystem Building Playbook", status: "Operational", detail: "Fourteen chapters are open for contributions. No chapter is published as a standard yet.", to: "/playbook" },
+  { area: "Knowledge products", name: "The Lexicon", status: "In development", detail: "Fourteen foundational terms are drafted for editorial review. None is published yet, and member suggestions stay closed until the privacy arrangements are approved.", to: "/playbook/lexicon" },
   { area: "Knowledge products", name: "Ask the Village", status: "Operational", detail: PUBLISHING, to: "/ask" },
   { area: "Knowledge products", name: "State of the Field", status: "Operational", detail: "Evidence can be submitted with its method and coverage and is reviewed by an editor. The first continental report is subject to funding.", to: "/state-of-the-field" },
   { area: "Knowledge products", name: "Automated community publishing", status: "Subject to institutional approval", detail: AUTOMATED },

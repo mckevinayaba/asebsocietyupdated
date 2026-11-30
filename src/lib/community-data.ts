@@ -100,3 +100,34 @@ export async function mediaUrls(paths: string[]): Promise<Record<string, string>
   if (error || !data) return {};
   return Object.fromEntries(data.filter((d) => d.signedUrl && d.path).map((d) => [d.path as string, d.signedUrl as string]));
 }
+
+// ---- The Lexicon (migration 0014). Public projections only: published working references. ----
+export type LexiconReference = { label: string; href?: string; note?: string };
+export type LexiconTerm = {
+  slug: string; term: string; concept: string; theme: string; language: string; status: string; version: number;
+  definition: string; explanation: string; example: string; why_it_matters: string; usage_note: string;
+  references_list: LexiconReference[]; related_concepts: string[]; published_at: string | null;
+  last_reviewed_on: string | null; next_review_on: string | null; chapters: string[];
+};
+export type LexiconHistoryEntry = { version: number; definition: string; change_note: string; published_at: string | null; current: boolean };
+export type LexiconCredit = { display_name: string; profile_id: string | null };
+
+// Before migration 0014 is applied the projection does not exist. Treat that as "nothing is
+// published" so the Lexicon shows its honest empty state rather than an error.
+const notProvisioned = (error: { code?: string } | null) => error?.code === "PGRST202" || error?.code === "42883";
+export async function listLexicon(language: "en" | "fr" | "pt" = "en"): Promise<LexiconTerm[]> {
+  const result = await db().rpc("lexicon_public_terms", { p_language: language });
+  if (notProvisioned(result.error)) return [];
+  return check<LexiconTerm[]>(result) ?? [];
+}
+export async function lexiconHistory(slug: string): Promise<LexiconHistoryEntry[]> {
+  return check<LexiconHistoryEntry[]>(await db().rpc("lexicon_public_history", { p_slug: slug })) ?? [];
+}
+export async function lexiconCredits(slug: string): Promise<LexiconCredit[]> {
+  return check<LexiconCredit[]>(await db().rpc("lexicon_public_credits", { p_slug: slug })) ?? [];
+}
+export async function lexiconSuggestionsOpen(): Promise<boolean> {
+  const result = await db().rpc("lexicon_suggestions_open");
+  if (result.error) return false;
+  return result.data === true;
+}

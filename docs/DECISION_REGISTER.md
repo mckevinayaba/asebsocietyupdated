@@ -28,6 +28,10 @@
 | Phase 1a authorised for development: the Funders page and enquiry origin, then the Lexicon inside the Playbook with 14 draft foundational terms. No seed publication, no public suggestions and no production change without approval | In development |
 | A Circle preference is an expression of interest, not approved Circle membership. Correction deferred to Phase 1b, with no records deleted | Plan in `docs/reports/ASEB_CIRCLES_PHASE_1B_CORRECTION_PLAN.md` |
 | Lexicon editing reuses the editor role. No separate Lexicon role in Phase 1a | Decided |
+| The 14 foundational terms are created as drafts (migration 0014) and published collectively later through the editorial Lexicon view | Drafts prepared. Publication awaits the Founder's review of `docs/lexicon/FOUNDATIONAL_TERMS.md` |
+| Open licence for published Lexicon definitions (proposed: Creative Commons Attribution 4.0) | Prepared, **not applied**. Requires approval |
+| Lexicon suggestions are built and tested behind a database gate that stays closed in production | Gate closed by default. Opening requires the Privacy Notice and an Information Officer |
+| Migration numbering: 0013 is the enquiry origin (Part B), so the Lexicon is 0014 | Verified against the journal |
 
 ## Decisions taken in implementation, open for review
 
