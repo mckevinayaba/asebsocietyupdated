@@ -17,7 +17,7 @@ const data = {
     { id: "10000000-0000-4000-8000-000000000009", email: "account9@example.org", email_confirmed: false, created_at: day(5), last_sign_in_at: null, name: "Sample Account 9", country: "Nigeria", organisation: "", primary_role: "" },
   ],
   circles: [{ user_id: "10000000-0000-4000-8000-000000000001", circle_key: "regional:East" }, { user_id: "10000000-0000-4000-8000-000000000001", circle_key: "group:hubs" }],
-  enquiries: [{ id: "e1", kind: "country_partner_eoi", source: "/country-partners", email: "partner@example.org", name: "Sample Contact", organisation: "Example Institution", country: "Zambia", summary: "Demonstration enquiry text.", status: "pending", submittedAt: day(2) }],
+  enquiries: [{ id: "e1", kind: "country_partner_eoi", source: "/country-partners", originRecorded: true, email: "partner@example.org", name: "Sample Contact", organisation: "Example Institution", country: "Zambia", summary: "Demonstration enquiry text.", status: "pending", submittedAt: day(2) }],
   interests: [{ id: "i1", kind: "academy_interest", source: "/learning", email: "learner@example.org", name: "Sample Learner", organisation: "Example University", country: "Senegal", linkedAccount: false, submittedAt: day(3) }],
   pitches: [], submissions: [],
 };

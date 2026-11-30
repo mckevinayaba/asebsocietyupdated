@@ -3,12 +3,13 @@ import { Btn } from "@/components/Arrow";
 import { EoiForm } from "@/components/EoiForm";
 import { serviceLines, readiness, tenderSources } from "@/content/institution";
 
+// A proposed way of organising commissioned work. None of these steps is operating yet.
 const steps = [
-  { k: "Alert", v: "The Secretariat logs relevant funder tenders. Members see them filtered by country, service line, condition and SDG." },
-  { k: "Interest", v: "Members and organisations mark interest as lead, partner or expert." },
-  { k: "Consortium", v: "The Secretariat proposes a lead, the Country Partner and experts from the verified Expert Bench." },
-  { k: "Integrity check", v: "Conflict-of-interest screening under the Code of Practice, then a go or no-go decision." },
-  { k: "Bid and record", v: "The bid is prepared and submitted. Every award becomes a past-performance record for the field." },
+  { k: "Enquiry", v: "A contracting authority or lead bidder describes the work through the form below." },
+  { k: "Fit", v: "The Secretariat checks whether the Society has the capacity and the right practitioners to contribute." },
+  { k: "Team", v: "Where it does, a team is proposed from practitioners and partners, with roles agreed in writing." },
+  { k: "Integrity check", v: "Conflicts of interest are screened under the Code of Practice before any commitment." },
+  { k: "Delivery and record", v: "Work is delivered under an agreed scope, and lessons are shared with the field where permitted." },
 ];
 
 export default function WorkWithUs() {
@@ -17,20 +18,20 @@ export default function WorkWithUs() {
       <PageHero
         eyebrow="Work with us"
         title="Commission the field, not a single consultant."
-        lede="ASEB Society designs, delivers and evaluates entrepreneurship, innovation and ecosystem-building work across Africa through its Secretariat, its Country Partners and a verified bench of practitioners. Governments, development finance institutions, foundations and corporates can commission us directly, invite us to tender, or bring us into a consortium."
+        lede="Governments, development finance institutions, foundations and corporates can discuss commissioned work with ASEB Society: research, design, convening and evaluation of entrepreneurship and ecosystem building across Africa. Capacity is still being built, so each request is assessed on what the Society can responsibly deliver."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a href="#request" className="btn btn-primary">Request a capability statement <span className="arr" aria-hidden="true">↓</span></a>
+          <a href="#request" className="btn btn-primary">Describe the work <span className="arr" aria-hidden="true">↓</span></a>
           <Btn to="/funders" variant="line">For funders and DFIs</Btn>
         </div>
       </PageHero>
 
       <section className="section">
         <div className="wrap">
-          <SectionHead eyebrow="Service lines" title="Nine areas of delivery." lede="Each line is described in the language procurement teams use, with the evidence behind it." />
+          <SectionHead eyebrow="Areas of work" title="Nine areas the Society can discuss." lede="Each area uses the language procurement teams use, with an honest note of what exists today." />
           <div className="mt-12 border-t border-ink">
             <div className="hidden grid-cols-12 gap-10 border-b border-hairline py-3 text-eyebrow font-semibold uppercase text-stone lg:grid">
-              <span className="col-span-1">No.</span><span className="col-span-4">Service line</span><span className="col-span-4">Typical tender titles</span><span className="col-span-3">Evidence</span>
+              <span className="col-span-1">No.</span><span className="col-span-4">Service line</span><span className="col-span-4">Typical tender titles</span><span className="col-span-3">Today</span>
             </div>
             {serviceLines.map((s, i) => (
               <div key={s.name} className="grid gap-2 border-b border-hairline py-6 lg:grid-cols-12 lg:gap-10">
@@ -46,7 +47,7 @@ export default function WorkWithUs() {
 
       <section className="on-dark section bg-ink text-ivory">
         <div className="wrap">
-          <SectionHead eyebrow="The tenders desk" title="A source of paid work for the field." lede="Most African support organisations are too small to win large funder tenders alone. Together, through the Society, they can. A published management share goes to the Society; the rest goes to the members who deliver." />
+          <SectionHead eyebrow="Proposed" title="How commissioned work could be organised." lede="Most African support organisations are too small to win large funder tenders alone. A Society-led approach could help. It is not operating yet: there is no tenders desk, no member alert service, no practitioner bench and no agreed fee or management share." />
           <ol className="mt-14 grid gap-px bg-hairline-dark sm:grid-cols-2 lg:grid-cols-5">
             {steps.map((s, i) => (
               <li key={s.k} className="bg-ink py-7 sm:pr-6">
@@ -62,8 +63,8 @@ export default function WorkWithUs() {
       <section className="section">
         <div className="wrap grid gap-14 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="eyebrow">Procurement readiness</p>
-            <h2 className="mt-5 text-display-sm">What we hold for every bid.</h2>
+            <p className="eyebrow">Procurement requirements</p>
+            <h2 className="mt-5 text-display-sm">What contracting authorities usually ask for.</h2>
             <ul className="mt-8 border-t border-ink">
               {readiness.map((r, i) => (
                 <li key={r} className="grid grid-cols-[2.5rem_1fr] border-b border-hairline py-4 text-[1rem] leading-relaxed">
@@ -71,10 +72,10 @@ export default function WorkWithUs() {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-[0.8125rem] text-stone">Documents are shared with contracting authorities on request.</p>
+            <p className="mt-5 text-[0.8125rem] text-stone">The Society is preparing these. Which documents are available is confirmed in writing on request. None is assumed here, and the Society's legal registration details are confirmed directly.</p>
           </div>
           <div>
-            <p className="eyebrow">Where we monitor opportunities</p>
+            <p className="eyebrow">Where funders publish opportunities</p>
             <h2 className="mt-5 text-display-sm">Funder procurement channels.</h2>
             <ul className="mt-8 border-t border-ink">
               {tenderSources.map((t) => (
@@ -92,8 +93,8 @@ export default function WorkWithUs() {
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <p className="eyebrow">Commission or invite to tender</p>
-            <h2 className="mt-5 text-display-sm">Request the capability statement.</h2>
-            <p className="mt-5 text-[1rem] leading-relaxed text-stone">Contracting authorities, lead bidders and consortium partners receive the capability statement, past-performance summary and compliance documents.</p>
+            <h2 className="mt-5 text-display-sm">Tell us about the work.</h2>
+            <p className="mt-5 text-[1rem] leading-relaxed text-stone">The Secretariat replies by email with what the Society can offer and which documents are available.</p>
           </div>
           <div className="min-w-0 lg:col-span-7 lg:col-start-6">
             <EoiForm
@@ -102,7 +103,7 @@ export default function WorkWithUs() {
               consent="I agree that ASEB Society may contact me about this request."
               done={{ title: "Thank you. Your request is with the Secretariat.", body: "The Secretariat reviews each request and replies by email from aseb@asebsociety.org." }}
               fields={[
-                { name: "requestType", label: "Request", type: "choice", options: ["Capability statement", "Invitation to tender", "Consortium partnership", "Direct commission"], required: true },
+                { name: "requestType", label: "Request", type: "choice", options: ["Information on what the Society can offer", "Invitation to tender", "Consortium partnership", "Direct commission"], required: true },
                 { name: "organisation", label: "Organisation", required: true },
                 { name: "contact", label: "Your name and title", required: true },
                 { name: "email", label: "Email", type: "email", required: true },

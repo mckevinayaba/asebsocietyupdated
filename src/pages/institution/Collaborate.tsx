@@ -18,9 +18,9 @@ export default function Collaborate() {
       <section className="section">
         <div className="wrap">
           <SectionHead
-            eyebrow="ASEB-aligned Programme"
+            eyebrow="A proposed Programme Standard"
             title="Five tests of the Programme Standard."
-            lede="Programmes that meet the Standard can carry the ASEB-aligned Programme designation, appear on the Programme Register and count towards their alumni's professional designations."
+            lede="A proposed basis for programme collaboration, for discussion with partners. It is not yet approved, and no designation, register or professional credit is offered."
           />
           <ol className="mt-12 grid border-t border-ink sm:grid-cols-2 lg:grid-cols-5">
             {programmeStandard.map((s, i) => (

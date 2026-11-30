@@ -158,7 +158,7 @@ export const ambassadorTypes = [
 export const programmeStandard = [
   { k: "Purpose", v: "Strengthens the conditions for founders, not only individual firms." },
   { k: "Practice", v: "States its theory of change against the seven conditions." },
-  { k: "Evidence", v: "Reports outcomes using the Common Reporting Framework fields." },
+  { k: "Evidence", v: "Reports outcomes against indicators agreed at the start." },
   { k: "Credit", v: "Credits builders and partners accurately, under the Code of Practice." },
   { k: "Openness", v: "Shares summary data and lessons with the field through Insights." },
 ];
@@ -204,35 +204,19 @@ export const sdgs: Sdg[] = [
   { n: 17, name: "Partnerships for the Goals", how: "Field-level coordination, shared data and multi-stakeholder partnerships (targets 17.16 to 17.18).", condition: "Trust, Coordination and Data", primary: true },
 ];
 
-export const funderNeeds = [
-  { need: "Theory of change and results framework", answer: "Seven conditions, mapped to SDG targets and the Africa Entrepreneurial Ecosystem Index." },
-  { need: "Indicators and MEL", answer: "The Common Reporting Framework, the Ecosystem Stage Diagnostic and an annual State of the Field." },
-  { need: "Value for money", answer: "Less duplication through the Programme Register, and a shared curriculum through the Academy." },
-  { need: "Country coverage", answer: "Country Partners and Regional Representatives; Awards nominations from 52 countries in 2026." },
-  { need: "Safeguarding and governance", answer: "One governing Board, a Charter, a Code of Practice, conflict of interest rules and an Independent Awards Jury that assesses nominees under approved criteria." },
-  { need: "Localisation", answer: "African-led institution and African-authored knowledge, under Stewardship Goal 8." },
-  { need: "Sustainability and exit", answer: "Builder Protection and Embedded Public Infrastructure goals; renewal and succession work in the Field Lab." },
-];
 
-export const waysToFund = [
-  { name: "Core field infrastructure", line: "The platform, Field Registry, Programme Register and Insights." },
-  { name: "A pillar or programme", line: "An Academy pilot or a Field Lab project, including work focused on women or youth." },
-  { name: "A country or region", line: "Country Partner deployment, country convenings and the country page." },
-  { name: "Research", line: "The State of the Field and the annual condition briefs." },
-  { name: "Summit and Awards", line: "The annual convening and the recognition of the field." },
-  { name: "Commissioned work", line: "Diagnostics, capacity building, MEL and design, through Work With Us." },
-];
 
+// Areas of work the Society could be commissioned for. "Today" states only what exists now.
 export const serviceLines = [
-  { name: "Ecosystem diagnostics and mapping", titles: "Ecosystem mapping, landscape study, baseline assessment", evidence: "Field Registry; index partnership with i4Policy" },
-  { name: "Capacity building for support organisations", titles: "Capacity building for incubators and business development service providers", evidence: "Academy: four courses" },
-  { name: "Programme design and delivery", titles: "Design and implementation of entrepreneurship and acceleration programmes", evidence: "The builder lifecycle and the Circles model" },
-  { name: "Monitoring, evaluation and learning", titles: "MEL framework, impact assessment, learning partner", evidence: "Common Reporting Framework; Metrics and Learning Lab" },
-  { name: "Convenings and policy dialogue", titles: "Stakeholder convenings, multi-country summits, policy dialogue", evidence: "Five Summit editions in four countries since 2022" },
-  { name: "Research and knowledge products", titles: "Research studies, case studies, knowledge management", evidence: "Insights and the Evidence Library" },
-  { name: "Policy and startup-act support", titles: "Technical assistance on startup and SME policy", evidence: "Policy and Startup Acts course" },
-  { name: "Recognition and awards design", titles: "Awards and competition design and management", evidence: "1,786 nominations, 52 countries, 145 finalists in 2026" },
-  { name: "Country deployment", titles: "In-country implementation partner", evidence: "Country Partners and Regional Representatives" },
+  { name: "Ecosystem diagnostics and mapping", titles: "Ecosystem mapping, landscape study, baseline assessment", evidence: "The Field Registry of 180 archive records and the ASEB Society Framework. No diagnostic tool is published yet." },
+  { name: "Capacity building for support organisations", titles: "Capacity building for incubators and business development service providers", evidence: "Academy learning priorities are being gathered. No courses are offered yet." },
+  { name: "Programme design and delivery", titles: "Design and implementation of entrepreneurship and acceleration programmes", evidence: "The ASEB Society Framework and its seven conditions." },
+  { name: "Monitoring, evaluation and learning", titles: "MEL framework, impact assessment, learning partner", evidence: "In development. No reporting framework or indicator set is published yet." },
+  { name: "Convenings and policy dialogue", titles: "Stakeholder convenings, multi-country summits, policy dialogue", evidence: "Five Summit editions in four countries since 2022." },
+  { name: "Research and knowledge products", titles: "Research studies, case studies, knowledge management", evidence: "The Evidence Library and the five knowledge products. The first State of the Field report is subject to funding." },
+  { name: "Policy and startup-act support", titles: "Technical assistance on startup and SME policy", evidence: "Field Lab is open for research and policy collaborations. No policy course is offered yet." },
+  { name: "Recognition and awards design", titles: "Awards and competition design and management", evidence: "1,786 nominations from 52 countries in 2026, assessed by an Independent Awards Jury." },
+  { name: "Country deployment", titles: "In-country implementation partner", evidence: "One confirmed Country Partner (Angola). Other countries are not yet represented." },
 ];
 
 export const readiness = [
