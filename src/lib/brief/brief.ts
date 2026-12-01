@@ -11,9 +11,54 @@ export const briefConsentText =
 
 export const briefDescription = {
   title: "The Village Brief",
+  publisher: "ASEB Society",
   cadence: "Every week",
-  line: "Notes from Africa's ecosystem building field, sent every week.",
+  line: "A weekly letter for the people building the conditions for African entrepreneurship.",
+  signature: "It Takes a Village.",
 };
+
+// How readers subscribe. The Founder chooses the mode in /editorial (migration 0016). beehiiv is
+// the subscriber list in every mode, so changing mode never asks readers to subscribe again.
+export const briefModes = ["closed", "embedded", "hosted", "native"] as const;
+export type BriefMode = (typeof briefModes)[number];
+export const toBriefMode = (value: unknown): BriefMode => (briefModes as readonly unknown[]).includes(value) ? (value as BriefMode) : "closed";
+
+// Public configuration for the embedded and hosted modes. None of it is secret, and none of it
+// needs the beehiiv API key.
+export const briefChannels = {
+  // The official beehiiv embedded form created for The Village Brief.
+  embedFormId: "77d6b63b-591b-47a3-8b8d-637031742840",
+  embedLoaderSrc: "https://subscribe-forms.beehiiv.com/v3/loader.js",
+  // beehiiv's advanced attribution script. OFF until the privacy and tracking review approves it.
+  // Turning it on is a code change reviewed in a pull request, never a setting.
+  attributionEnabled: false,
+  attributionSrc: "https://subscribe-forms.beehiiv.com/attribution.js",
+  // beehiiv's hosted subscribe page, for hosted mode and as the fallback if the embed fails.
+  // Set when the Founder supplies the address. Until then hosted mode shows nothing to readers.
+  hostedUrl: null as string | null,
+  // The approved Privacy Notice. No subscription form is shown until this is set.
+  privacyNoticePath: null as string | null,
+};
+
+// The consent wording customised in beehiiv for the embedded form. beehiiv shows it and keeps the
+// evidence. It is recorded here so the Society knows exactly what readers agree to.
+export const embeddedConsentText =
+  "Every village grows stronger when knowledge travels. By ticking this box, I agree to receive The Village Brief from ASEB Society every week, bringing me stories, ideas, opportunities and clearly identified sponsored content. I can unsubscribe whenever I choose.";
+
+export type BriefChannel =
+  | { kind: "closed" }
+  | { kind: "embedded"; formId: string; loaderSrc: string; attributionSrc: string | null; fallbackUrl: string | null }
+  | { kind: "hosted"; url: string }
+  | { kind: "native" };
+
+// What the newsletter page offers in each mode. Anything not ready reads as closed, so a reader
+// never meets a form without an accessible Privacy Notice.
+export function briefChannel(mode: BriefMode, config: typeof briefChannels = briefChannels): BriefChannel {
+  if (mode === "closed" || !config.privacyNoticePath) return { kind: "closed" };
+  if (mode === "embedded") return { kind: "embedded", formId: config.embedFormId, loaderSrc: config.embedLoaderSrc, attributionSrc: config.attributionEnabled ? config.attributionSrc : null, fallbackUrl: config.hostedUrl };
+  if (mode === "hosted") return config.hostedUrl ? { kind: "hosted", url: config.hostedUrl } : { kind: "closed" };
+  return { kind: "native" };
+}
 
 // Pages that may carry the form. Anything else is recorded as the newsletter page.
 const sourcePattern = /^\/(newsletter|the-field|voices|playbook)(\/[A-Za-z0-9_-]{1,120}){0,2}$/;

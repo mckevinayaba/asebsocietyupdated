@@ -6,7 +6,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { isMissingBackend } from "@/lib/community";
-import { parseAddressList, runSubscription, subscribeSchema, type SubscribeOutcome } from "@/lib/brief/brief";
+import { briefModes, parseAddressList, runSubscription, subscribeSchema, toBriefMode, type BriefMode, type SubscribeOutcome } from "@/lib/brief/brief";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const untyped = (client: unknown) => client as SupabaseClient<any>;
@@ -46,6 +46,7 @@ export type BriefWorkspace =
   | {
       state: "ready";
       open: boolean;
+      mode: BriefMode;
       isGateOwner: boolean;
       providerConfigured: boolean;
       pending: number;
@@ -61,17 +62,25 @@ export const getBriefWorkspace = createServerFn({ method: "GET" }).middleware([r
     if (isMissingBackend(admin.error)) return { state: "not_provisioned" };
     if (admin.error || admin.data !== true) return { state: "forbidden" };
     const [open, owner, pending, failed, checks] = await Promise.all([
-      client.rpc("village_brief_open"),
+      client.rpc("village_brief_mode"),
       client.rpc("is_village_brief_gate_owner"),
       client.from("newsletter_consents").select("id", { count: "exact", head: true }).eq("provider_status", "pending"),
       client.from("newsletter_consents").select("id", { count: "exact", head: true }).eq("provider_status", "failed"),
       client.from("village_brief_checks").select("checked_at, addresses_compared, withdrawals_recorded").order("checked_at", { ascending: false }).limit(12),
     ]);
-    if (isMissingBackend(open.error) || isMissingBackend(checks.error)) return { state: "not_provisioned" };
+    if (isMissingBackend(checks.error)) return { state: "not_provisioned" };
+    // Before migration 0016 the mode function does not exist. The 0015 gate then means native.
+    let mode: BriefMode = toBriefMode(open.data);
+    if (open.error) {
+      const legacy = await client.rpc("village_brief_open");
+      if (isMissingBackend(legacy.error)) return { state: "not_provisioned" };
+      mode = legacy.data === true ? "native" : "closed";
+    }
     const { beehiivConfigured } = await import("@/lib/brief/beehiiv.server");
     return {
       state: "ready",
-      open: open.data === true,
+      open: mode !== "closed",
+      mode,
       isGateOwner: owner.data === true,
       providerConfigured: beehiivConfigured(),
       pending: pending.count ?? 0,
@@ -97,4 +106,14 @@ export const recordBriefWithdrawals = createServerFn({ method: "POST" }).middlew
     const r = await untyped(context.supabase).rpc("village_brief_record_withdrawals", { p_emails: addresses });
     if (r.error) throw new Error(permissionMessage(r.error, "The withdrawal check could not be recorded."));
     return { compared: addresses.length, recorded: r.data as number };
+  });
+
+// Choosing how readers subscribe. Any mode but closed is refused by the database for anyone but
+// the designated gate owner. Needs migration 0016.
+export const setBriefMode = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((input) => z.object({ mode: z.enum(briefModes) }).parse(input))
+  .handler(async ({ data, context }) => {
+    const r = await untyped(context.supabase).rpc("village_brief_set_mode", { p_mode: data.mode });
+    if (r.error) throw new Error(isMissingBackend(r.error) ? "Choosing a mode needs migration 0016 to be applied." : permissionMessage(r.error, "Only Secretariat administrators can change this setting."));
+    return { mode: toBriefMode(r.data) };
   });

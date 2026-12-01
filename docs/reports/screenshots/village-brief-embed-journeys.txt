@@ -1,0 +1,22 @@
+CLOSED /newsletter beehiiv requests 0 invites 0 forms 0
+CLOSED axe []
+CLOSED / beehiiv requests 0 invites 0 forms 0
+CLOSED /the-field beehiiv requests 0 invites 0 forms 0
+CLOSED /state-of-the-field beehiiv requests 0 invites 0 forms 0
+CLOSED /playbook/understanding-ecosystems beehiiv requests 0 invites 0 forms 0
+EMBED 390 forms 1 scripts 1 overflow 0 signature 1
+EMBED 768 forms 1 scripts 1 overflow 0 signature 1
+EMBED 1440 forms 1 scripts 1 overflow 0 signature 1
+EMBED axe []
+EMBED after leaving: scripts 0 forms 0
+EMBED after returning: scripts 1 forms 1 loads 2 full page loads 1
+BLOCKED fallback 1 hosted link 1
+INVITE / 1440 invites 1 beehiiv requests 0 overflow 0 []
+INVITE / 390 invites 1 beehiiv requests 0 overflow 0 
+INVITE /the-field 1440 invites 1 beehiiv requests 0 overflow 0 []
+INVITE /the-field 390 invites 1 beehiiv requests 0 overflow 0 
+INVITE /state-of-the-field 1440 invites 1 beehiiv requests 0 overflow 0 []
+INVITE /playbook/understanding-ecosystems 390 invites 1 beehiiv requests 0 overflow 0 
+HOSTED beehiiv requests 0 hosted link 1 native form 0
+NATIVE beehiiv requests 0 hosted link 0 native form 1
+widths checked

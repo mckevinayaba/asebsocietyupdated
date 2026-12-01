@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { BriefInvite } from "@/components/village/BriefSubscribe";
 import { Link, useParams } from "@/lib/router";
 import { evidenceLabel } from "@/lib/community";
 import { getBySlug, listLive } from "@/lib/community-data";
@@ -53,6 +54,7 @@ export function StateOfFieldPage() {
           </aside>
         </div>
       </section>
+      <div className="wrap pb-16"><BriefInvite /></div>
     </>
   );
 }

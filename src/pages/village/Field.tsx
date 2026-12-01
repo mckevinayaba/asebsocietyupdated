@@ -70,13 +70,14 @@ export function FieldPage() {
           : !community.available || feed.error instanceof BackendUnavailable ? <div className="mt-6"><NotYetLive what="The Field" /></div>
           : feed.isError ? <p className="py-10 text-ember" role="alert">The Field could not load. Please refresh.</p>
           : items.length === 0 ? (
-            <div className="py-12 text-center">
+            <><div className="py-12 text-center">
               <p className="font-display text-[1.5rem]">{tab === "following" ? "Nothing from the people and places you follow yet." : "Nothing published here yet."}</p>
               <p className="mx-auto mt-3 max-w-md text-stone">{tab === "following" ? "Follow practitioners, countries and topics to shape this view." : "Be the first to share what is happening in your ecosystem."}</p>
             </div>
+            <div className="mt-2 xl:hidden"><BriefInvite /></div></>
           ) : (
             <EngagementProvider ids={ids}>
-              <div>{items.map((item, i) => <Fragment key={item.id}><ContentCard item={item} />{i === Math.min(5, items.length - 1) && <div className="my-6"><BriefInvite /></div>}</Fragment>)}</div>
+              <div>{items.map((item, i) => <Fragment key={item.id}><ContentCard item={item} />{i === Math.min(5, items.length - 1) && <div className="my-6 xl:hidden"><BriefInvite /></div>}</Fragment>)}</div>
             </EngagementProvider>
           )}
       </div>

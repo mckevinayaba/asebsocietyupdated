@@ -3,6 +3,7 @@
 // also get community content and their own work.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { toBriefMode, type BriefMode } from "@/lib/brief/brief";
 import { isMissingBackend, publicColumns, type Author, type ContentKind, type ContentRow, type Engagement } from "@/lib/community";
 
 // The community tables are added by migration 0007. Until Lovable regenerates the database types,
@@ -135,7 +136,14 @@ export async function lexiconSuggestionsOpen(): Promise<boolean> {
 // Whether Village Brief subscriptions are open (migration 0015). Closed whenever it cannot be read,
 // including before the migration is applied.
 export async function villageBriefOpen(): Promise<boolean> {
-  const result = await db().rpc("village_brief_open");
-  if (result.error) return false;
-  return result.data === true;
+  return (await villageBriefMode()) !== "closed";
+}
+
+// How readers subscribe (migration 0016). Before 0016 is applied, an open gate from 0015 means the
+// native form. Anything that cannot be read is closed.
+export async function villageBriefMode(): Promise<BriefMode> {
+  const result = await db().rpc("village_brief_mode");
+  if (!result.error) return toBriefMode(result.data);
+  const legacy = await db().rpc("village_brief_open");
+  return !legacy.error && legacy.data === true ? "native" : "closed";
 }

@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { BriefInvite } from "@/components/village/BriefSubscribe";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "@/lib/router";
 import { listChapters, listLive } from "@/lib/community-data";
@@ -139,6 +140,7 @@ export function VillagePanel() {
         {questions.data?.length ? <ul className="mt-3 space-y-2">{questions.data.map((q) => <li key={q.id}><Link to={`/ask/${q.slug}`} className="text-[0.9375rem] font-semibold leading-snug hover:text-ember">{q.title}</Link><span className="block text-[0.8125rem] text-stone">{q.engagement?.responses ? `${q.engagement.responses} answers` : "Not yet answered"}</span></li>)}</ul>
           : <p className="mt-3 text-[0.9375rem] leading-relaxed text-stone">No one has all the answers. <Link to="/contribute?kind=question" className="font-semibold text-ink underline underline-offset-4">Ask the first question.</Link></p>}
       </section>
+      <BriefInvite variant="aside" />
       <section className="on-dark bg-night p-5 text-ivory">
         <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-sand">It Takes a Village</p>
         <p className="mt-3 font-display text-[1.25rem] leading-snug">Strengthen the infrastructure behind African entrepreneurship.</p>

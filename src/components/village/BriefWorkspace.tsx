@@ -2,7 +2,10 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@/lib/router";
-import { getBriefWorkspace, recordBriefWithdrawals, setBriefGate } from "@/lib/brief.functions";
+import { getBriefWorkspace, recordBriefWithdrawals, setBriefMode } from "@/lib/brief.functions";
+import { briefChannels, type BriefMode } from "@/lib/brief/brief";
+
+const modeLabel: Record<BriefMode, string> = { closed: "Closed", embedded: "beehiiv embedded form", hosted: "beehiiv hosted page", native: "Society form through the beehiiv API" };
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
@@ -10,7 +13,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numer
 // interface grants nothing by itself. It never lists subscriber addresses.
 export function BriefWorkspace() {
   const fetchWorkspace = useServerFn(getBriefWorkspace);
-  const setGate = useServerFn(setBriefGate);
+  const setMode = useServerFn(setBriefMode);
   const recordWithdrawals = useServerFn(recordBriefWithdrawals);
   const queryClient = useQueryClient();
   const ws = useQuery({ queryKey: ["brief-workspace"], queryFn: () => fetchWorkspace(), retry: false });
@@ -26,10 +29,18 @@ export function BriefWorkspace() {
   const lastCheck = data.checks[0];
   const daysSince = lastCheck ? Math.floor((Date.now() - new Date(lastCheck.checked_at).getTime()) / 86_400_000) : null;
 
-  const toggle = async () => {
-    if (!data.open && !window.confirm("Open Village Brief subscriptions? Confirm that the Privacy Notice is approved and published, and that an Information Officer is appointed.")) return;
+  const choose = async (mode: BriefMode) => {
+    if (mode !== "closed" && !window.confirm(`Open Village Brief subscriptions using the ${modeLabel[mode]}? Confirm that the Privacy Notice is approved and published, and that an Information Officer is appointed.`)) return;
     setBusy(true); setMessage("");
-    try { await setGate({ data: { open: !data.open } }); await refresh(); } catch (e) { setMessage(e instanceof Error ? e.message : "Not allowed."); } finally { setBusy(false); }
+    try { await setMode({ data: { mode } }); await refresh(); } catch (e) { setMessage(e instanceof Error ? e.message : "Not allowed."); } finally { setBusy(false); }
+  };
+  // What each mode still needs before readers would see a form.
+  const notice = briefChannels.privacyNoticePath ? [] : ["the Privacy Notice address"];
+  const missing: Record<BriefMode, string[]> = {
+    closed: [],
+    embedded: notice,
+    hosted: [...notice, ...(briefChannels.hostedUrl ? [] : ["beehiiv's hosted subscribe page address"])],
+    native: [...notice, ...(data.providerConfigured ? [] : ["the beehiiv API key and publication ID"])],
   };
   const check = async () => {
     setBusy(true); setMessage("");
@@ -43,16 +54,26 @@ export function BriefWorkspace() {
   return (
     <div className="mt-6 space-y-8">
       <section className="border border-hairline bg-ivory p-5" aria-labelledby="brief-gate-title">
-        <h2 id="brief-gate-title" className="font-semibold">Subscriptions: {data.open ? "open" : "closed"}</h2>
-        <p className="mt-1 text-[0.875rem] text-stone">Keep closed until the Privacy Notice is approved and an Information Officer is appointed. While closed, no email address is stored or sent to beehiiv by any route. Only the Founder can open subscriptions. Any Secretariat administrator can close them. Every change is audited.</p>
-        {!data.providerConfigured && <p className="mt-2 border-l-2 border-ember pl-3 text-[0.875rem]" role="alert">The beehiiv key or publication ID is not configured on the server. Subscriptions cannot go through until the project owner adds them.</p>}
-        {(data.open || data.isGateOwner) && <button type="button" disabled={busy} onClick={() => void toggle()} className="btn btn-line mt-3 min-h-[40px] px-3 text-[0.8125rem]">{data.open ? "Close subscriptions" : "Open subscriptions"}</button>}
-        {(data.pending > 0 || data.failed > 0) && <p className="mt-3 text-[0.875rem]">{data.pending} waiting for beehiiv · {data.failed} did not go through</p>}
+        <h2 id="brief-gate-title" className="font-semibold">Subscriptions: {modeLabel[data.mode]}</h2>
+        <p className="mt-1 text-[0.875rem] text-stone">Keep closed until the Privacy Notice is approved and an Information Officer is appointed. While closed, no form is shown, beehiiv's script is not loaded and no address is collected. Only the Founder can open subscriptions, in any mode. Any Secretariat administrator can close them. Every change is audited. beehiiv holds the subscriber list in every mode, so changing mode never asks readers to subscribe again.</p>
+        {missing[data.mode].length > 0 && <p className="mt-2 border-l-2 border-ember pl-3 text-[0.875rem]" role="alert">Readers see "not open yet" until {missing[data.mode].join(" and ")} {missing[data.mode].length > 1 ? "are" : "is"} added.</p>}
+        <fieldset className="mt-4" disabled={busy}>
+          <legend className="field-label">How readers subscribe</legend>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            {(["closed", "embedded", "hosted", "native"] as BriefMode[]).filter((m) => m === "closed" || data.isGateOwner).map((m) => (
+              <button key={m} type="button" aria-pressed={data.mode === m} onClick={() => void choose(m)} className={`btn min-h-[44px] justify-start px-3 text-left text-[0.875rem] ${data.mode === m ? "btn-primary" : "btn-line"}`}>
+                {modeLabel[m]}{missing[m].length > 0 && m !== "closed" ? " (not ready)" : ""}
+              </button>
+            ))}
+          </div>
+          {!data.isGateOwner && <p className="mt-2 text-[0.8125rem] text-stone">Only the Founder's account sees the options that open subscriptions.</p>}
+        </fieldset>
+        {data.mode === "native" && (data.pending > 0 || data.failed > 0) && <p className="mt-3 text-[0.875rem]">{data.pending} waiting for beehiiv · {data.failed} did not go through</p>}
       </section>
 
       <section aria-labelledby="brief-check-title">
         <h2 id="brief-check-title" className="font-semibold">Monthly withdrawal check</h2>
-        <p className="mt-1 max-w-prose text-[0.875rem] text-stone">Once a month, export the unsubscribed list from beehiiv and paste the addresses here. Matching consent records are marked as withdrawn. Nothing is deleted. Consent, access and deletion requests are handled by Sally, in the consent record and in beehiiv.</p>
+        <p className="mt-1 max-w-prose text-[0.875rem] text-stone">This check covers subscriptions made through the Society's own form (native mode). beehiiv keeps the consent evidence for the embedded and hosted forms. Once a month, export the unsubscribed list from beehiiv and paste the addresses here. Matching consent records are marked as withdrawn. Nothing is deleted. Consent, access and deletion requests are handled by Sally, in the consent record and in beehiiv.</p>
         <p className="mt-2 text-[0.875rem]">{lastCheck ? <>Last check {fmt(lastCheck.checked_at)}, {lastCheck.withdrawals_recorded} recorded{daysSince !== null && daysSince > 31 ? <span className="font-semibold text-ember"> · overdue</span> : null}</> : "No check recorded yet."}</p>
         <label className="mt-3 block"><span className="field-label">Unsubscribed addresses from beehiiv</span><textarea className="field-input py-3" rows={5} value={list} onChange={(e) => setList(e.target.value)} placeholder="Paste the exported list or column of email addresses" /></label>
         <button type="button" disabled={busy || !list.trim()} onClick={() => void check()} className="btn btn-primary mt-3 min-h-[44px]">Record this month's check</button>

@@ -140,7 +140,9 @@ describe("subscribers stay separate from members", () => {
 describe("the invitation and the archive", () => {
   it("is never a popup, modal, overlay or sticky bar", () => {
     const text = code("src/components/village/BriefSubscribe.tsx");
-    expect(text).not.toMatch(/Dialog|Sheet|Modal|Popover|\bfixed\b|\bsticky\b|z-\[|z-50|role="dialog"|setTimeout|onMouseLeave|beforeunload/);
+    expect(text).not.toMatch(/Dialog|Sheet|Modal|Popover|\bfixed\b|\bsticky\b|z-\[|z-50|role="dialog"|onMouseLeave|beforeunload|addEventListener\("(scroll|mouseleave|mouseout)"/);
+    // A timer may only report a slow embed, never reveal an invitation.
+    expect(text).not.toMatch(/setTimeout\(\(\) => set(Dismissed|Open|Show|Visible)/);
   });
 
   it("shows the invitation only while subscriptions are open", () => {
