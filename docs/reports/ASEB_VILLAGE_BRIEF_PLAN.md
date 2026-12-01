@@ -1,6 +1,6 @@
 # The Village Brief: plan for approval
 
-Prepared on 1 December 2026. This is a plan only. No code, migration or setting has been changed. Nothing here is built until the Founder & Chief Executive Officer approves it, and the subscribe form is not activated until the Privacy Notice is approved and an Information Officer is appointed.
+Prepared on 1 December 2026 and approved by the Founder & Chief Executive Officer on 1 December 2026, with the changes recorded under Decisions below. The subscribe form is not activated until the Privacy Notice is approved and an Information Officer is appointed.
 
 ## Scope
 
@@ -23,7 +23,7 @@ Out of scope, and not to be built: an editorial newsroom, payments or paid subsc
 
 ## 1. The `/newsletter` page and archive
 
-**The page.** It carries a short description of the Brief, what it covers and how often it arrives, written only once the Founder approves the editorial promise. It never states a subscriber count, open rate or reach unless the figure is verified. Below the description sit the subscribe form (section 2) and the archive.
+**The page.** It carries a short description of the Brief, what it covers and how often it arrives. The Brief is sent fortnightly to start. It never states a subscriber count, open rate or reach unless the figure is verified. Below the description sit the subscribe form (section 2) and the archive.
 
 **The archive as platform content.** Each issue is published on the platform as a new editorial content kind, `brief_issue`, in the existing `content_items` model. This reuses what already exists: slugs, versions, editorial review, attribution, the public projection and the sitemap. It adds no new product.
 
@@ -31,7 +31,7 @@ Out of scope, and not to be built: an editorial newsroom, payments or paid subsc
 - Issue pages live at `/newsletter/<slug>` with their own metadata and appear in the sitemap once published.
 - An issue may link to The Field, Voices, the Playbook and the Lexicon, so the archive points readers back into the platform rather than duplicating it.
 
-**How an issue is sent.** beehiiv's free plan excludes the Send API (see the limits below), and automation is out of scope. An editor therefore writes and sends each issue in beehiiv's own editor, then publishes the web copy on the platform. This means the issue is entered twice. That is the honest cost of keeping the archive on asebsociety.org without paying for an integration or automating anything. The beehiiv hosted website should be switched off or set to not be indexed, so the archive has one public home.
+**How an issue is sent.** beehiiv's free plan excludes the Send API (see the limits below), and automation is out of scope. An editor therefore writes and sends each issue in beehiiv's own editor, then publishes the web copy on the platform. This means the issue is entered twice. The Founder has accepted this as the cost of keeping the archive on asebsociety.org without paying for an integration or automating anything. The beehiiv hosted website should be switched off or set to not be indexed, so the archive has one public home.
 
 ## 2. The subscribe form
 
@@ -42,7 +42,7 @@ Out of scope, and not to be built: an editorial newsroom, payments or paid subsc
 1. The browser calls a server function, `subscribeToBrief`. The browser never talks to beehiiv and never holds the key.
 2. The server function checks the gate (below), validates the email, and requires the consent box to be ticked.
 3. It records the consent in the Society's own ledger (section 4) with status `pending`.
-4. It calls beehiiv's create subscription endpoint with the key held in a server secret. The plan is to request double opt in, so beehiiv emails the person to confirm before they receive anything. A UTM source of `asebsociety.org/<page>` records where they subscribed.
+4. It calls beehiiv's create subscription endpoint with the key held in a server secret. Double opt in is on (`double_opt_in_override: "on"`), so beehiiv emails the person to confirm before they receive anything. `send_welcome_email` stays false, because the confirmation email is enough. A UTM source of `asebsociety.org/<page>` records where they subscribed.
 5. It updates the ledger to `sent` or `failed`. On failure the reader is told the subscription did not go through and nothing is retried silently.
 
 **Never automatic.** Nobody is ever subscribed without filling in the form themselves. This covers existing members, account holders, applicants, nominees, award recipients, Field Registry records, Summit attendees, Summit contacts, partners and enquirers. There is no import, no bulk upload, no sync from any existing table and no pre-ticked box. A test fails the build if any code path writes to the ledger from another table.
@@ -55,7 +55,7 @@ Out of scope, and not to be built: an editorial newsroom, payments or paid subsc
 - the invitations in section 3 are not shown at all
 - a direct call to the server function or the database is refused, and no email address is stored or sent anywhere
 
-Only a Secretariat administrator can open the gate, and every change is audited. This mirrors the Lexicon suggestions gate already in place.
+Only the Founder can open the gate. The function that changes it requires a Secretariat administrator **and** checks the account against a single designated gate owner, recorded by the project owner when the migration is applied, so another administrator cannot open it. Every change is audited. This builds on the Lexicon suggestions gate already in place.
 
 **Abuse protection.** The database function limits how often the same email and the same source can be submitted, and the form uses a hidden honeypot field. No CAPTCHA service is added, because it would bring a third party and its own privacy terms.
 
@@ -86,16 +86,18 @@ It is a short line and a link to `/newsletter`, or the compact form once the gat
 
 **What it deliberately does not have.** There is no `user_id`, no foreign key to `profiles`, `auth.users`, applications or registry records, and no name, organisation, country or IP address. A subscriber and a member who share an email address remain two unrelated records. The Secretariat member workspace never counts or lists subscribers, and subscribers are never described as members, a community or an audience size.
 
-**Access.** Visitors and members have no access to the table. Writes go only through a security definer function behind the gate. Reads are limited to Secretariat administrators for consent and objection requests. The beehiiv key lives only in a server secret.
+**Access.** Visitors and members have no access to the table. Writes go only through a security definer function behind the gate. Reads, and the recording of withdrawals, are limited to Secretariat administrators. Sally handles consent, objection, access and deletion requests, so her account needs that role, which the project owner confirms before activation. The beehiiv key lives only in a server secret.
 
-**Unsubscribing.** Every beehiiv email carries beehiiv's unsubscribe link, and beehiiv stops sending immediately. Webhooks may not be included on the free plan, so the Society's ledger may not learn of an unsubscribe automatically. The plan is a monthly manual reconciliation, plus a documented process for deletion and access requests that covers both the ledger and beehiiv. This limitation should be stated in the Privacy Notice.
+**Unsubscribing.** Every beehiiv email carries beehiiv's unsubscribe link, and beehiiv stops sending immediately. Webhooks are available only on beehiiv's Pro plan, so the Society's ledger does not learn of an unsubscribe automatically.
+
+**Monthly withdrawal check.** Once a month the Secretariat exports the list of unsubscribed addresses from beehiiv, compares it with the consent record, and sets `withdrawn_at` for each match through a Secretariat-only function, `newsletter_record_withdrawal()`. The function records who made the change and when, never deletes the consent record, and is audited. A short checklist in `docs/operations/` will set out the steps, and the date of each check is recorded so a missed month is visible. Requests for deletion or access are handled by Sally across both the consent record and beehiiv. The Privacy Notice should say that withdrawals are reflected in beehiiv immediately and in the Society's record within a month.
 
 ## Costs
 
 | Item | Cost | Note |
 | --- | --- | --- |
 | beehiiv free plan | USD 0 | Up to 2,500 subscribers. See the limits below |
-| beehiiv paid plan | Not needed now | Only if the list passes 2,500 or webhooks or branding removal are required. Published prices vary by source, roughly USD 43 to 49 a month for the first paid tier, and must be checked on beehiiv's pricing page before any decision |
+| beehiiv paid plan | Not needed now | Only if the list passes 2,500, or if webhooks or branding removal are wanted, both of which require Pro. The Pro price is not recorded here and must be read from beehiiv's pricing page before any decision |
 | Sending domain | USD 0 extra | Uses asebsociety.org, which the Society already holds. Needs DNS records added by whoever manages the domain |
 | Lovable Cloud | No new service | One small table and one server function on the existing project |
 | Legal review | Unknown | The Privacy Notice, consent wording and the beehiiv operator agreement should be reviewed by a qualified adviser. No amount is assumed here |
@@ -105,15 +107,15 @@ No other paid service is introduced.
 
 ## beehiiv free plan limits
 
-These could not be checked directly from beehiiv's own pages in this session, because the session's network does not reach beehiiv.com. The points below come from search results, including beehiiv's own pricing page and blog as indexed. **Every item must be confirmed on beehiiv.com before approval.**
+This session cannot reach beehiiv.com. Items marked **confirmed** were confirmed by the Founder from beehiiv's pricing page on 1 December 2026. The rest come from search results and should be checked before activation.
 
 - **Plan name.** beehiiv renamed its plans in 2026: Launch became Free, and Scale and Max became Lite and Pro. beehiiv's own 2026 pricing guide uses the names Free, Lite, Pro and Enterprise.
 - **Subscribers.** The free plan is capped at 2,500 subscribers. beehiiv's pages describe the count as unique or active subscribers, and the exact rule should be confirmed.
-- **API.** The free plan includes API access, but not the Send API. Creating a subscription is a normal API call (`POST` to the publication's subscriptions endpoint), so the form should work on the free plan. This is the single most important point to confirm.
-- **Double opt in.** The create subscription call accepts `double_opt_override` with the values `on`, `off` or `not_set`, and `send_welcome_email`, which defaults to false.
-- **Webhooks.** Third party sources say webhooks start on the first paid plan. This is why unsubscribe reconciliation is manual in this plan.
+- **API (confirmed).** The Free plan includes API access. The Send API is not included. Creating a subscription is a normal API call (`POST` to the publication's subscriptions endpoint).
+- **Double opt in.** The create subscription call accepts `double_opt_in_override` with the values `on`, `off` or `not_set`, and `send_welcome_email`, which defaults to false.
+- **Webhooks (confirmed).** Pro only. This is why the withdrawal check is monthly and manual.
 - **Custom domain.** beehiiv's pages conflict on whether the free plan includes custom domains. This needs confirming.
-- **beehiiv branding in emails.** Not confirmed. The free plan may add beehiiv branding to the email footer. The Society's own pages carry none either way.
+- **beehiiv branding in emails (confirmed).** Removing it is Pro only, so emails sent on the Free plan carry beehiiv branding in the footer. The Society's own pages, form and archive carry none.
 - **Features to switch off.** The recommendation network, boosts and the ad network should all be disabled, so subscriber addresses are never shared with or exposed to other publications.
 - **Rate limits.** Not confirmed. They matter only if the form is abused, which the gate and the limit on repeat submissions address.
 
@@ -136,9 +138,9 @@ This section identifies obligations. It is not legal advice and does not declare
 
 Each step is on its own feature branch and pull request. Nothing is merged or deployed without approval.
 
-1. **Approvals, before any build:** the editorial promise and description, the consent wording, the Privacy Notice section for the Brief, confirmation of the beehiiv free plan terms, and the beehiiv operator agreement.
+1. **Approvals:** the scope, cadence, double opt in, double entry, gate owner and consent handler are approved. Before activation, the consent wording, the Privacy Notice section for the Brief and the beehiiv operator agreement still need approval.
 2. **Build with the gate closed:**
-   - migration `0015` for the `brief_issue` kind, the `newsletter_consents` ledger, the gate and the audit action
+   - migration `0015` for the `brief_issue` kind, the `newsletter_consents` ledger, the gate, its designated owner, `newsletter_record_withdrawal()` and the audit action
    - the `/newsletter` page and archive
    - the subscribe form and `subscribeToBrief` server function
    - the `BriefInvite` component
@@ -151,6 +153,9 @@ Each step is on its own feature branch and pull request. Nothing is merged or de
 - the gate refuses a direct database call and a direct server call while closed
 - no email is stored and no request reaches beehiiv while the gate is closed
 - the consent box must be ticked, and its version is recorded
+- only the designated gate owner can open the gate, and another Secretariat administrator is refused
+- only a Secretariat administrator can record a withdrawal, the change is audited, and the consent record is never deleted
+- the request to beehiiv sets `double_opt_in_override` to `on`
 - the ledger has no link to `profiles`, `auth.users`, applications or the registry, and nothing writes to it except the subscribe function
 - account sign up never touches the ledger
 - the beehiiv key never appears in the client bundle
@@ -160,15 +165,22 @@ Each step is on its own feature branch and pull request. Nothing is merged or de
 
 **Rollback.** Close the gate first. Unpublishing issues returns them to draft. Dropping the ledger is never a default rollback: it needs a backup, an export, a restore test and separate approval, as for every other migration.
 
-## Decisions needed from the Founder
+## Decisions
 
-1. Approve this scope, including the `brief_issue` content kind and a separate consent ledger.
-2. Approve the editorial description and how often the Brief is sent.
-3. Confirm whether to use double opt in. This plan recommends it.
-4. Confirm that writing each issue twice, in beehiiv and on the platform, is acceptable, rather than paying for an integration.
-5. Choose who in the Secretariat may open the gate and handle consent requests.
-6. Arrange the legal review of the consent wording, the Privacy Notice section and the beehiiv operator agreement.
-7. Confirm the beehiiv free plan terms listed above on beehiiv.com, or allow this session to reach beehiiv.com so they can be checked.
+Recorded on 1 December 2026, when the Founder approved this plan.
+
+| Decision | Status |
+| --- | --- |
+| Scope as set out above, including the `brief_issue` content kind and a separate consent record | Approved |
+| The Brief is sent fortnightly to start | Approved |
+| Double opt in is on | Approved |
+| Each issue is written in beehiiv and published again on the platform | Accepted |
+| Only the Founder can open the gate | Approved |
+| Sally handles consent, objection, access and deletion requests | Approved. Her account needs the Secretariat administrator role |
+| A monthly manual check sets `withdrawn_at` from beehiiv's unsubscribes | Approved |
+| The gate stays closed until the Privacy Notice is approved and an Information Officer is appointed | Approved |
+
+Still open: the consent wording, the Privacy Notice section for the Brief, the legal review of the beehiiv operator agreement and the transfer to the United States, and the retention period.
 
 ## Sources consulted
 
