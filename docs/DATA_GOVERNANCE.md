@@ -114,6 +114,14 @@ where lower(email) = lower('editor-email@example.org') and email_confirmed_at is
 
 Adds `/invest` as a source for `partnership_enquiries` and an `origin_recorded` flag. Rows that existed before 0013 keep their data and read `origin_recorded = false`, because /invest and /funders both stored '/funders' until then. Their origin is never reassigned. New rows always record their origin. No new personal data is collected. Rollback is in the migration file and never deletes enquiries.
 
+### The Village Brief (migration 0015, prepared, not applied)
+
+Additive only. It adds the editorial content kind `brief_issue`, the `village_brief_subscriptions` gate (closed) with a private `village_brief_gate_owner` table, the consent record `newsletter_consents`, the `village_brief_checks` record of monthly withdrawal checks, and the `village_brief_changed` audit action.
+
+The consent record holds only the email address, the consent wording version, the time, the page it came from, beehiiv's answer and any withdrawal. It has no link to accounts, profiles, applications, nominations or the Field Registry. Nothing writes to it except `village_brief_record_consent()`, which only the server's subscribe function can call and which refuses while the gate is closed. Only Secretariat administrators can read it, and nobody can edit or delete it through the API. Only the designated gate owner, the Founder, can open the gate. The email address is sent to beehiiv, a processor in the United States, only after consent is recorded.
+
+Rollback disables rather than deletes: close the gate and return issues to draft. Dropping the consent record needs a backup, an export, a restore test and separate approval. See `docs/operations/VILLAGE_BRIEF_OPERATIONS.md`.
+
 ### The Lexicon (migration 0014, prepared, not applied)
 
 Additive only. It creates `lexicon_concepts`, `lexicon_terms`, `lexicon_term_versions` and `lexicon_term_chapters`, adds the `lexicon_suggestion` content kind, the `lexicon_suggestions` setting (closed) and the `lexicon_changed` audit action, and seeds 14 draft terms. Visitors and members have no direct access to the tables. Editors read them under row level security and change them only through `lexicon_*` functions that check `can_edit_content()`. The public reads published versions through `lexicon_public_terms()`, `lexicon_public_history()` and `lexicon_public_credits()`, which never return editor identifiers, editorial notes, private suggestion references or drafts.

@@ -9,10 +9,12 @@ import { products } from "@/content/products";
 import { Sheet } from "@/components/shell/Sheet";
 import { Media, Prose, timeAgo } from "@/components/village/Primitives";
 import { LexiconWorkspace } from "@/components/village/LexiconWorkspace";
+import { BriefWorkspace } from "@/components/village/BriefWorkspace";
 import { AccountStanding, AssessmentSummary, ModerationExceptions, type ModerationData } from "@/components/village/ModerationWorkspace";
 
 type Queue = Extract<Awaited<ReturnType<typeof getEditorialQueue>>, { state: "ready" }>;
-type View = "queue" | "exceptions" | "published" | "reports" | "accounts" | "chapters" | "lexicon" | "categories" | "settings";
+const areaName = (kind: ContentRow["kind"]) => { const product = kindProduct[kind]; return product ? products[product].name : "The Village Brief"; };
+type View = "queue" | "exceptions" | "published" | "reports" | "accounts" | "chapters" | "lexicon" | "brief" | "categories" | "settings";
 
 function Frame({ children }: { children: React.ReactNode }) {
   return (
@@ -52,7 +54,7 @@ function ReviewPanel({ item, submitter, isEditor, onDone, assessment }: { item: 
   return (
     <div className="space-y-6 pb-8">
       <div className="flex flex-wrap gap-x-5 gap-y-1 text-[0.8125rem] text-stone">
-        <span>{products[kindProduct[item.kind]].name} · {kindLabel[item.kind]}</span><span>{statusLabel[item.status]}</span><span>Updated {timeAgo(item.updated_at)}</span>
+        <span>{areaName(item.kind)} · {kindLabel[item.kind]}</span><span>{statusLabel[item.status]}</span><span>Updated {timeAgo(item.updated_at)}</span>
       </div>
       <dl className="grid grid-cols-[9rem_1fr] gap-x-4 gap-y-2 border-y border-hairline py-4 text-[0.9375rem]">
         <dt className="text-stone">Submitted by</dt><dd>{submitter ? `${submitter.name || "No name"} · ${submitter.email}` : "Unknown"}</dd>
@@ -184,7 +186,7 @@ export default function Editorial() {
   const item = data.items.find((i) => i.id === selected) ?? null;
   const openReports = data.reports.filter((r) => r.status === "open");
   const exceptionCount = data.items.filter((i) => i.status === "checking" || (i.status === "under_review" && communityKinds.includes(i.kind))).length + (modData?.appeals.filter((a) => a.status === "open").length ?? 0);
-  const views: [View, string][] = [["queue", `Review queue (${data.items.filter((i) => ["submitted", "under_review", "revision_requested", "accepted"].includes(i.status) && !(i.status === "under_review" && communityKinds.includes(i.kind))).length})`], ["exceptions", `Community exceptions (${exceptionCount})`], ["published", "Published"], ["reports", `Reports (${openReports.length})`], ["accounts", "Account standing"], ["chapters", "Playbook chapters"], ["lexicon", "Lexicon"], ["categories", "Voices categories"], ["settings", "Community settings"]];
+  const views: [View, string][] = [["queue", `Review queue (${data.items.filter((i) => ["submitted", "under_review", "revision_requested", "accepted"].includes(i.status) && !(i.status === "under_review" && communityKinds.includes(i.kind))).length})`], ["exceptions", `Community exceptions (${exceptionCount})`], ["published", "Published"], ["reports", `Reports (${openReports.length})`], ["accounts", "Account standing"], ["chapters", "Playbook chapters"], ["lexicon", "Lexicon"], ["brief", "Village Brief"], ["categories", "Voices categories"], ["settings", "Community settings"]];
 
   return (
     <Frame>
@@ -205,7 +207,7 @@ export default function Editorial() {
                 <tbody>
                   {rows.map((r) => { const s = data.submitters.find((x) => x.content_id === r.id); return (
                     <tr key={r.id} className="border-b border-hairline last:border-0 hover:bg-paper">
-                      <td className="px-4 py-3"><button type="button" onClick={() => setSelected(r.id)} className="text-left font-semibold hover:text-ember hover:underline">{r.title || r.body.slice(0, 70)}</button><span className="block text-[0.8125rem] text-stone">{products[kindProduct[r.kind]].name} · {kindLabel[r.kind]}{r.hidden_by_moderator ? " · hidden" : ""}{r.featured ? " · featured" : ""}</span></td>
+                      <td className="px-4 py-3"><button type="button" onClick={() => setSelected(r.id)} className="text-left font-semibold hover:text-ember hover:underline">{r.title || r.body.slice(0, 70)}</button><span className="block text-[0.8125rem] text-stone">{areaName(r.kind)} · {kindLabel[r.kind]}{r.hidden_by_moderator ? " · hidden" : ""}{r.featured ? " · featured" : ""}</span></td>
                       <td className="px-4 py-3 text-[0.875rem]">{s?.name || "Unknown"}</td>
                       <td className="px-4 py-3 text-[0.875rem]">{statusLabel[r.status]}</td>
                       <td className="px-4 py-3 text-[0.875rem] text-stone">{timeAgo(r.updated_at)}</td>
@@ -232,6 +234,7 @@ export default function Editorial() {
         {view === "exceptions" && (modData ? <ModerationExceptions items={data.items} submitters={data.submitters} data={modData} onOpen={setSelected} onChanged={refresh} /> : <p className="mt-6 text-stone">{moderation.isLoading ? "Loading…" : "Community moderation needs migration 0011 to be applied."}</p>)}
         {view === "accounts" && (modData ? <AccountStanding submitters={data.submitters} data={modData} onChanged={refresh} /> : <p className="mt-6 text-stone">{moderation.isLoading ? "Loading…" : "Account standing needs migration 0011 to be applied."}</p>)}
         {view === "lexicon" && <LexiconWorkspace />}
+        {view === "brief" && <BriefWorkspace />}
         {view === "chapters" && <div className="mt-6"><Chapters data={data} onSaved={refresh} /></div>}
         {view === "categories" && <div className="mt-6"><Categories data={data} onSaved={refresh} /></div>}
         {view === "settings" && (

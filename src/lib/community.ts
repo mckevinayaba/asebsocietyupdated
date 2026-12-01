@@ -3,7 +3,7 @@
 import { z } from "zod";
 import type { ProductKey } from "@/content/products";
 
-export const contentKinds = ["post", "article", "voice", "playbook_contribution", "question", "answer", "research", "opportunity", "lexicon_suggestion"] as const;
+export const contentKinds = ["post", "article", "voice", "playbook_contribution", "question", "answer", "research", "opportunity", "lexicon_suggestion", "brief_issue"] as const;
 export type ContentKind = (typeof contentKinds)[number];
 
 export const statuses = ["draft", "submitted", "checking", "under_review", "revision_requested", "accepted", "scheduled", "published", "restricted", "declined", "archived"] as const;
@@ -14,11 +14,12 @@ export type EvidenceClass = (typeof evidenceClasses)[number];
 
 export const kindLabel: Record<ContentKind, string> = {
   post: "Update", article: "Article", voice: "ASEB Voices story", playbook_contribution: "Playbook contribution",
-  question: "Question", answer: "Answer", research: "Research", opportunity: "Opportunity", lexicon_suggestion: "Lexicon suggestion",
+  question: "Question", answer: "Answer", research: "Research", opportunity: "Opportunity", lexicon_suggestion: "Lexicon suggestion", brief_issue: "Village Brief issue",
 };
 
-export const kindProduct: Record<ContentKind, ProductKey> = {
-  post: "field", article: "field", opportunity: "field", voice: "voices", playbook_contribution: "playbook", question: "ask", answer: "ask", research: "state", lexicon_suggestion: "playbook",
+// The Village Brief is not one of the five knowledge products, so its issues belong to no product.
+export const kindProduct: Record<ContentKind, ProductKey | null> = {
+  post: "field", article: "field", opportunity: "field", voice: "voices", playbook_contribution: "playbook", question: "ask", answer: "ask", research: "state", lexicon_suggestion: "playbook", brief_issue: null,
 };
 
 export const statusLabel: Record<ContentStatus, string> = {
@@ -47,6 +48,7 @@ export function permalink(kind: ContentKind, slug: string, parentSlug?: string):
     case "playbook_contribution": return `/the-field/${slug}`;
     // Suggestions are never published as items. They shape Lexicon versions.
     case "lexicon_suggestion": return "/playbook/lexicon";
+    case "brief_issue": return `/newsletter/${slug}`;
     default: return `/the-field/${slug}`;
   }
 }
@@ -94,13 +96,14 @@ export const contributionSchema = z.object({
   consentEdit: z.boolean().default(false),
   submit: z.boolean(),
 }).superRefine((value, ctx) => {
-  const needTitle: ContentKind[] = ["article", "voice", "question", "research", "opportunity", "lexicon_suggestion"];
+  const needTitle: ContentKind[] = ["article", "voice", "question", "research", "opportunity", "lexicon_suggestion", "brief_issue"];
   if (needTitle.includes(value.kind) && value.title.length < 3) ctx.addIssue({ code: "custom", path: ["title"], message: "Add a title." });
   if (value.kind === "voice" && !value.voicesCategory) ctx.addIssue({ code: "custom", path: ["voicesCategory"], message: "Choose a Voices category." });
   if (value.kind === "playbook_contribution" && !value.chapterSlug) ctx.addIssue({ code: "custom", path: ["chapterSlug"], message: "Choose a chapter." });
   if (value.kind === "answer" && !value.parentId) ctx.addIssue({ code: "custom", path: ["parentId"], message: "Answers belong to a question." });
   if (value.submit && !value.consentPublish) ctx.addIssue({ code: "custom", path: ["consentPublish"], message: "Give publication permission to submit." });
   if (value.kind === "post" && value.body.length > 3000) ctx.addIssue({ code: "custom", path: ["body"], message: "Updates are limited to 3,000 characters. Write an article for longer pieces." });
+  if (value.kind === "brief_issue" && value.media.length) ctx.addIssue({ code: "custom", path: ["media"], message: "Village Brief issues do not carry attachments." });
   if (value.kind === "lexicon_suggestion" && value.media.length) ctx.addIssue({ code: "custom", path: ["media"], message: "Lexicon suggestions cannot include attachments." });
   for (const item of value.media) {
     if (item.kind === "video_link" && !/^https:\/\/(www\.)?(youtube\.com|youtu\.be|vimeo\.com)\//.test(item.url ?? "")) ctx.addIssue({ code: "custom", path: ["media"], message: "Video links must come from YouTube or Vimeo." });
