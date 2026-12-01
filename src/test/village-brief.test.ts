@@ -162,7 +162,7 @@ describe("the invitation and the archive", () => {
   it("reports the Brief as in development on the Progress register", () => {
     const row = progressRegister.find((r) => r.name === "The Village Brief");
     expect(row?.status).toBe("In development");
-    expect(row?.detail).toMatch(/Subscriptions stay closed/);
+    expect(row?.detail).toMatch(/Subscriptions open when the Founder switches them on/);
   });
 
   it("lists the newsletter page in the sitemap", () => {

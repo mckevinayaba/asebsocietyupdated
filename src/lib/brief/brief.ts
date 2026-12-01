@@ -37,7 +37,7 @@ export const briefChannels = {
   // Set when the Founder supplies the address. Until then hosted mode shows nothing to readers.
   hostedUrl: null as string | null,
   // The approved Privacy Notice. No subscription form is shown until this is set.
-  privacyNoticePath: null as string | null,
+  privacyNoticePath: "/newsletter/privacy" as string | null,
 };
 
 // The consent wording customised in beehiiv for the embedded form. beehiiv shows it and keeps the

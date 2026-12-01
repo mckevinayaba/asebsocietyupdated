@@ -30,7 +30,7 @@ export function BriefWorkspace() {
   const daysSince = lastCheck ? Math.floor((Date.now() - new Date(lastCheck.checked_at).getTime()) / 86_400_000) : null;
 
   const choose = async (mode: BriefMode) => {
-    if (mode !== "closed" && !window.confirm(`Open Village Brief subscriptions using the ${modeLabel[mode]}? Confirm that the Privacy Notice is approved and published, and that an Information Officer is appointed.`)) return;
+    if (mode !== "closed" && !window.confirm(`Open Village Brief subscriptions using the ${modeLabel[mode]}? Readers will be able to subscribe straight away.`)) return;
     setBusy(true); setMessage("");
     try { await setMode({ data: { mode } }); await refresh(); } catch (e) { setMessage(e instanceof Error ? e.message : "Not allowed."); } finally { setBusy(false); }
   };
@@ -55,7 +55,7 @@ export function BriefWorkspace() {
     <div className="mt-6 space-y-8">
       <section className="border border-hairline bg-ivory p-5" aria-labelledby="brief-gate-title">
         <h2 id="brief-gate-title" className="font-semibold">Subscriptions: {modeLabel[data.mode]}</h2>
-        <p className="mt-1 text-[0.875rem] text-stone">Keep closed until the Privacy Notice is approved and an Information Officer is appointed. While closed, no form is shown, beehiiv's script is not loaded and no address is collected. Only the Founder can open subscriptions, in any mode. Any Secretariat administrator can close them. Every change is audited. beehiiv holds the subscriber list in every mode, so changing mode never asks readers to subscribe again.</p>
+        <p className="mt-1 text-[0.875rem] text-stone">Opening collects email addresses through beehiiv under the Privacy Notice at /newsletter/privacy. While closed, no form is shown, beehiiv's script is not loaded and no address is collected. Only the Founder can open subscriptions, in any mode. Any Secretariat administrator can close them. Every change is audited. beehiiv holds the subscriber list in every mode, so changing mode never asks readers to subscribe again.</p>
         {missing[data.mode].length > 0 && <p className="mt-2 border-l-2 border-ember pl-3 text-[0.875rem]" role="alert">Readers see "not open yet" until {missing[data.mode].join(" and ")} {missing[data.mode].length > 1 ? "are" : "is"} added.</p>}
         <fieldset className="mt-4" disabled={busy}>
           <legend className="field-label">How readers subscribe</legend>

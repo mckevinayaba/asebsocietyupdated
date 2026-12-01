@@ -39,7 +39,7 @@ export function BriefSubscription() {
   if (channel.kind === "closed") return (
     <div className="border border-dashed border-hairline p-6">
       <h2 className="font-display text-[1.375rem]">Subscriptions are not open yet.</h2>
-      <p className="mt-3 text-[0.9375rem] leading-relaxed text-stone">They open once the Society's Privacy Notice is approved and an Information Officer is appointed. Until then, no email addresses are collected for the Brief.</p>
+      <p className="mt-3 text-[0.9375rem] leading-relaxed text-stone">Please check back soon. No email addresses are collected until they open.</p>
     </div>
   );
   return (
