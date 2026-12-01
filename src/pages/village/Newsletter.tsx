@@ -23,7 +23,7 @@ export function NewsletterPage() {
           <div className="lg:col-span-7">
             <p className="eyebrow">Newsletter · {briefDescription.cadence}</p>
             <h1 className="mt-5 text-display-lg">{briefDescription.title}</h1>
-            <p className="mt-6 max-w-prose text-[1.125rem] leading-relaxed">A short letter from ASEB Society every two weeks: what practitioners are sharing in The Field, new ASEB Voices stories, chapters and terms taking shape in the Playbook, and the evidence and opportunities the field should know about.</p>
+            <p className="mt-6 max-w-prose text-[1.125rem] leading-relaxed">A short letter from ASEB Society every week: what practitioners are sharing in The Field, new ASEB Voices stories, chapters and terms taking shape in the Playbook, and the evidence and opportunities the field should know about.</p>
             <p className="mt-4 max-w-prose text-[0.9375rem] leading-relaxed text-stone">The Brief is separate from membership and from your account. Nobody is added to it automatically, including members, nominees and Summit contacts. You subscribe yourself, confirm by email, and can leave from any issue.</p>
           </div>
           <div className="lg:col-span-5" id="subscribe">

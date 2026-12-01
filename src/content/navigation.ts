@@ -39,7 +39,7 @@ export const desktopNav: NavGroup[] = [
     { label: "State of the Field", to: "/state-of-the-field", note: "Evidence and ecosystem intelligence" },
     { label: "Discover", to: "/discover", note: "Learning, opportunities and events" },
     { label: "Evidence Library", to: "/evidence", note: "Research summarised for practice" },
-    { label: "The Village Brief", to: "/newsletter", note: "The newsletter, every two weeks" },
+    { label: "The Village Brief", to: "/newsletter", note: "The newsletter, every week" },
   ] },
   { label: "Get Involved", to: "/get-involved", items: [
     { label: "Become a member", to: "/join", note: "Apply as a practitioner or organisation" },

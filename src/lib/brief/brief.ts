@@ -5,14 +5,14 @@ import { z } from "zod";
 
 // PROPOSED wording, awaiting approval with the Privacy Notice. Changing the wording means a new
 // version, so every consent record shows exactly what the person agreed to.
-export const BRIEF_CONSENT_VERSION = "draft-2026-12";
+export const BRIEF_CONSENT_VERSION = "draft-2026-12.2";
 export const briefConsentText =
-  "I would like to receive The Village Brief from ASEB Society by email, about every two weeks. I understand that my email address is shared with beehiiv, the service that sends the Brief, that I will be asked to confirm by email, and that I can unsubscribe at any time from any issue.";
+  "I would like to receive The Village Brief from ASEB Society by email, once a week. I understand that my email address is shared with beehiiv, the service that sends the Brief, that I will be asked to confirm by email, and that I can unsubscribe at any time from any issue.";
 
 export const briefDescription = {
   title: "The Village Brief",
-  cadence: "Every two weeks",
-  line: "Notes from Africa's ecosystem building field, sent every two weeks.",
+  cadence: "Every week",
+  line: "Notes from Africa's ecosystem building field, sent every week.",
 };
 
 // Pages that may carry the form. Anything else is recorded as the newsletter page.
