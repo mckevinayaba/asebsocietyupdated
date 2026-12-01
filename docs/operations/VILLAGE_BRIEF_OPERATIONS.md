@@ -2,15 +2,30 @@
 
 The approved plan is in `docs/reports/ASEB_VILLAGE_BRIEF_PLAN.md`. This page lists the recurring steps. Nothing here changes a production setting without the authority named.
 
+## Subscription modes
+
+The Founder chooses how readers subscribe in `/editorial` → Village Brief (migration 0016). beehiiv holds the subscriber list in every mode, so changing mode never asks readers to subscribe again.
+
+| Mode | What readers see | What it needs |
+| --- | --- | --- |
+| Closed (default) | "Subscriptions are not open yet." No form, no invitations, and beehiiv's script is never loaded | Nothing |
+| Embedded (the initial method) | beehiiv's official embedded form on `/newsletter`, with invitations elsewhere linking to it | The Privacy Notice address in `src/lib/brief/brief.ts`. **No API key** |
+| Hosted | A link to beehiiv's hosted subscribe page | The Privacy Notice address and the hosted page address in `src/lib/brief/brief.ts` |
+| Native | The Society's own form through beehiiv's API | The Privacy Notice address and the API key secrets. Not usable while beehiiv's API access awaits Stripe Identity verification |
+
+In embedded and hosted modes beehiiv records the subscription and the consent. The Society's consent record (`newsletter_consents`) is used in native mode only. Consent given through the embedded form is evidenced by beehiiv, not by the Society's record.
+
+Advanced attribution (`attribution.js`) is prepared but **off**. Turning it on is a reviewed code change (`attributionEnabled` in `src/lib/brief/brief.ts`) after the privacy and tracking review approves it.
+
 ## Before subscriptions open
 
 All of these must be true before the Founder opens the gate. Until then the gate stays closed and no address is collected.
 
-1. The Privacy Notice, including the Village Brief section, is approved and published, and the subscribe form links to it.
+1. The Privacy Notice, including the Village Brief section, is approved and published. Its address is set as `privacyNoticePath` in `src/lib/brief/brief.ts` through a pull request. Until it is set, no mode shows a form.
 2. An Information Officer is appointed and registered with the Information Regulator.
 3. The consent wording in `src/lib/brief/brief.ts` is approved. If it changes, `BRIEF_CONSENT_VERSION` changes too.
 4. beehiiv's data processing terms are reviewed, and the basis for transfer to the United States is recorded.
-5. Migration `0015_village_brief.sql` is applied after a verified backup.
+5. Migrations `0015_village_brief.sql` and `0016_village_brief_subscription_modes.sql` are applied, in order, after a verified backup.
 6. The project owner designates the gate owner from the database console:
 
    ```sql
@@ -18,9 +33,24 @@ All of these must be true before the Founder opens the gate. Until then the gate
    ON CONFLICT (id) DO UPDATE SET owner_id = EXCLUDED.owner_id, designated_at = now();
    ```
 
-7. The server secrets `BEEHIIV_API_KEY` and `BEEHIIV_PUBLICATION_ID` are added in Lovable Cloud. Never paste a key into chat, code or a document.
+7. Native mode only: the server secrets `BEEHIIV_API_KEY` and `BEEHIIV_PUBLICATION_ID` are added in Lovable Cloud. Embedded and hosted modes need no key. Never paste a key into chat, code or a document.
 8. In beehiiv, double opt in is on, and the recommendation network, boosts, the ad network and the beehiiv hosted website (or its indexing) are switched off.
 9. Sally's account holds the Secretariat administrator role, so she can handle consent requests.
+
+## Checks on the live site after opening in embedded mode
+
+Run these once, with a test address you control, immediately after the Founder chooses Embedded. Close again at once if any fails.
+
+1. `/newsletter` shows beehiiv's form inside the "Subscribe, free" card, with "It Takes a Village." below it. Only one form appears.
+2. Move to another page with the site's own links and come back. The form appears once, never twice.
+3. The consent checkbox is unticked, and the wording matches the approved text.
+4. Subscribe. A confirmation email arrives (double opt in). Nothing else arrives before you confirm.
+5. Confirm. The welcome email arrives, if one is set up in beehiiv.
+6. Subscribe the same address again. beehiiv does not create a second subscription.
+7. Unsubscribe from the email. beehiiv shows the address as unsubscribed.
+8. On a phone, the form fits the screen and can be completed.
+9. With a script blocker on, the page says the form could not load instead of showing an empty space.
+10. The homepage, The Field, ASEB Voices stories, Playbook chapters and State of the Field each show one invitation linking to `/newsletter`.
 
 ## Each issue (weekly)
 

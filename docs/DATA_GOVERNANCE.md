@@ -122,6 +122,10 @@ The consent record holds only the email address, the consent wording version, th
 
 Rollback disables rather than deletes: close the gate and return issues to draft. Dropping the consent record needs a backup, an export, a restore test and separate approval. See `docs/operations/VILLAGE_BRIEF_OPERATIONS.md`.
 
+### Village Brief subscription modes (migration 0016, prepared, not applied)
+
+Additive. The gate now holds a mode: closed, embedded, hosted or native. Only the Founder can choose any mode but closed. In embedded and hosted modes beehiiv collects the address and the consent directly, beehiiv's script is loaded only on `/newsletter` and only while the mode is embedded, and the Society stores no subscriber data. `village_brief_record_consent()` now refuses unless the mode is native. beehiiv's advanced attribution script is off. Rollback: set the mode to closed.
+
 ### The Lexicon (migration 0014, prepared, not applied)
 
 Additive only. It creates `lexicon_concepts`, `lexicon_terms`, `lexicon_term_versions` and `lexicon_term_chapters`, adds the `lexicon_suggestion` content kind, the `lexicon_suggestions` setting (closed) and the `lexicon_changed` audit action, and seeds 14 draft terms. Visitors and members have no direct access to the tables. Editors read them under row level security and change them only through `lexicon_*` functions that check `can_edit_content()`. The public reads published versions through `lexicon_public_terms()`, `lexicon_public_history()` and `lexicon_public_credits()`, which never return editor identifiers, editorial notes, private suggestion references or drafts.

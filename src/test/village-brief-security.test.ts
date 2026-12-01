@@ -73,10 +73,13 @@ describe("only the Founder opens the gate", () => {
   it("refuses every other account and the service role, by any route", async () => {
     for (const uid of [ADMIN, EDITOR, MODERATOR, MEMBER]) {
       expect((await as(uid, `SELECT public.village_brief_set_gate(true)`)).error, uid).toMatch(/Only/);
-      await as(uid, `UPDATE public.platform_settings SET value = 'open' WHERE key = 'village_brief_subscriptions'`);
+      for (const mode of ["embedded", "hosted", "native"]) {
+        expect((await as(uid, `SELECT public.village_brief_set_mode('${mode}')`)).error, `${uid} ${mode}`).toMatch(/Only/);
+        await as(uid, `UPDATE public.platform_settings SET value = '${mode}' WHERE key = 'village_brief_subscriptions'`);
+      }
     }
     expect((await anon(`SELECT public.village_brief_set_gate(true)`)).error).toMatch(/permission denied/);
-    expect((await service(`UPDATE public.platform_settings SET value = 'open' WHERE key = 'village_brief_subscriptions'`)).error).toMatch(/Only the Founder/);
+    expect((await service(`UPDATE public.platform_settings SET value = 'embedded' WHERE key = 'village_brief_subscriptions'`)).error).toMatch(/Only the Founder/);
     expect((await service(`DELETE FROM public.platform_settings WHERE key = 'village_brief_subscriptions'`)).error).toMatch(/cannot be removed/);
     expect(await gate()).toBe("closed");
   });
@@ -89,12 +92,12 @@ describe("only the Founder opens the gate", () => {
   });
 
   it("lets the Founder open it, lets any administrator close it, and audits both", async () => {
-    expect((await as(FOUNDER, `SELECT public.village_brief_set_gate(true) AS v`)).rows).toEqual([{ v: "open" }]);
-    expect(await gate()).toBe("open");
+    expect((await as(FOUNDER, `SELECT public.village_brief_set_gate(true) AS v`)).rows).toEqual([{ v: "native" }]);
+    expect(await gate()).toBe("native");
     expect((await as(MEMBER, `SELECT public.village_brief_set_gate(false)`)).error).toMatch(/Only Secretariat administrators/);
     expect((await as(ADMIN, `SELECT public.village_brief_set_gate(false) AS v`)).rows).toEqual([{ v: "closed" }]);
     const audit = (await db.query<{ actor_id: string; value: string }>(`SELECT actor_id, detail->>'value' AS value FROM public.secretariat_audit_log WHERE action = 'village_brief_changed' ORDER BY id`)).rows;
-    expect(audit).toEqual([{ actor_id: FOUNDER, value: "open" }, { actor_id: ADMIN, value: "closed" }]);
+    expect(audit).toEqual([{ actor_id: FOUNDER, value: "native" }, { actor_id: ADMIN, value: "closed" }]);
   });
 });
 
@@ -200,5 +203,42 @@ describe("Village Brief issues", () => {
 
   it("is not a community kind, so automated checks never decide it", async () => {
     expect((await db.query(`SELECT public.is_community_kind('brief_issue') AS c`)).rows).toEqual([{ c: false }]);
+  });
+});
+
+describe("subscription modes (migration 0016)", () => {
+  const mode = async () => (await anon(`SELECT public.village_brief_mode() AS m`)).rows[0] as { m: string };
+
+  it("reads as closed by default and refuses unknown modes", async () => {
+    await as(ADMIN, `SELECT public.village_brief_set_gate(false)`);
+    expect(await mode()).toEqual({ m: "closed" });
+    expect((await as(FOUNDER, `SELECT public.village_brief_set_mode('open')`)).error).toMatch(/Unknown subscription mode/);
+    expect((await db.exec(`UPDATE public.platform_settings SET value = 'open' WHERE key = 'village_brief_subscriptions'`).catch((e: Error) => e))).toBeInstanceOf(Error);
+  });
+
+  it("lets only the Founder choose embedded or hosted, and any administrator close", async () => {
+    for (const m of ["embedded", "hosted"]) {
+      expect((await as(ADMIN, `SELECT public.village_brief_set_mode('${m}')`)).error).toMatch(/Only the Founder/);
+      expect((await as(FOUNDER, `SELECT public.village_brief_set_mode('${m}') AS v`)).rows).toEqual([{ v: m }]);
+      expect(await mode()).toEqual({ m });
+      expect((await anon(`SELECT public.village_brief_open() AS o`)).rows).toEqual([{ o: true }]);
+      expect((await as(ADMIN, `SELECT public.village_brief_set_mode('closed') AS v`)).rows).toEqual([{ v: "closed" }]);
+    }
+  });
+
+  it("stores nothing in the Society's record in embedded or hosted mode", async () => {
+    for (const m of ["embedded", "hosted"]) {
+      await as(FOUNDER, `SELECT public.village_brief_set_mode('${m}')`);
+      expect((await consent(`embedded-${m}@example.org`)).error, m).toMatch(/not open through this form/);
+      expect((await db.query(`SELECT 1 FROM public.newsletter_consents WHERE email = 'embedded-${m}@example.org'`)).rows).toEqual([]);
+    }
+    await as(FOUNDER, `SELECT public.village_brief_set_mode('native')`);
+    expect((await consent("native-mode@example.org")).error).toBeNull();
+    await as(ADMIN, `SELECT public.village_brief_set_mode('closed')`);
+  });
+
+  it("audits every mode change", async () => {
+    const rows = (await db.query<{ value: string }>(`SELECT detail->>'value' AS value FROM public.secretariat_audit_log WHERE subject_type = 'village_brief_subscriptions' ORDER BY id DESC LIMIT 2`)).rows;
+    expect(rows).toEqual([{ value: "closed" }, { value: "native" }]);
   });
 });

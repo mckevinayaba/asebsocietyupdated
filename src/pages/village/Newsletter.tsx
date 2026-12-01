@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "@/lib/router";
 import { BackLink } from "@/components/BackLink";
-import { BriefSubscribeForm, useBriefOpen } from "@/components/village/BriefSubscribe";
+import { BriefSubscription, useBriefOpen } from "@/components/village/BriefSubscribe";
 import { NotYetLive, Prose } from "@/components/village/Primitives";
 import { briefDescription } from "@/lib/brief/brief";
 import { getBySlug, listLive } from "@/lib/community-data";
@@ -14,27 +14,20 @@ const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-GB", {
 // Issues are editorial platform content ('brief_issue'), published by editors after each send.
 export function NewsletterPage() {
   const community = useCommunity();
-  const open = useBriefOpen();
   const issues = useQuery({ queryKey: ["village", "brief-issues"], queryFn: () => listLive({ kinds: ["brief_issue"], limit: 100 }), enabled: community.available, retry: false });
   return (
     <>
       <header className="border-b border-hairline bg-paper">
         <div className="wrap grid gap-10 pb-12 pt-12 lg:grid-cols-12 lg:pb-16 lg:pt-16">
           <div className="lg:col-span-7">
-            <p className="eyebrow">Newsletter · {briefDescription.cadence}</p>
+            <p className="eyebrow">Newsletter · {briefDescription.cadence} · {briefDescription.publisher}</p>
             <h1 className="mt-5 text-display-lg">{briefDescription.title}</h1>
-            <p className="mt-6 max-w-prose text-[1.125rem] leading-relaxed">A short letter from ASEB Society every week: what practitioners are sharing in The Field, new ASEB Voices stories, chapters and terms taking shape in the Playbook, and the evidence and opportunities the field should know about.</p>
+            <p className="mt-6 max-w-prose font-display text-[1.375rem] leading-snug lg:text-[1.625rem]">{briefDescription.line}</p>
+            <p className="mt-5 max-w-prose text-[1.0625rem] leading-relaxed">Each week: what practitioners are sharing in The Field, new ASEB Voices stories, chapters and terms taking shape in the Playbook, and the evidence and opportunities the field should know about. Free to receive.</p>
             <p className="mt-4 max-w-prose text-[0.9375rem] leading-relaxed text-stone">The Brief is separate from membership and from your account. Nobody is added to it automatically, including members, nominees and Summit contacts. You subscribe yourself, confirm by email, and can leave from any issue.</p>
           </div>
           <div className="lg:col-span-5" id="subscribe">
-            {open.isLoading ? null : open.data ? (
-              <div className="border border-hairline bg-ivory p-6"><h2 className="font-display text-[1.5rem]">Subscribe</h2><div className="mt-4"><BriefSubscribeForm /></div></div>
-            ) : (
-              <div className="border border-dashed border-hairline p-6">
-                <h2 className="font-display text-[1.375rem]">Subscriptions are not open yet.</h2>
-                <p className="mt-3 text-[0.9375rem] leading-relaxed text-stone">They open once the Society's Privacy Notice is approved and an Information Officer is appointed. Until then, no email addresses are collected for the Brief.</p>
-              </div>
-            )}
+            <BriefSubscription />
           </div>
         </div>
       </header>
@@ -90,7 +83,7 @@ export function NewsletterIssuePage() {
       <div className="wrap max-w-[48rem]">
         <div className="mt-10 text-[1.0625rem] leading-[1.7]"><Prose text={issue.body} /></div>
         <div className="mt-12 border-t border-hairline pt-6">
-          {open.data ? <><p className="font-display text-[1.375rem]">Receive the next issue</p><div className="mt-4"><BriefSubscribeForm compact /></div></> : <Link to="/newsletter" className="tlink">Every past issue <span className="arr" aria-hidden="true">→</span></Link>}
+          <Link to={open.data ? "/newsletter#subscribe" : "/newsletter"} className="tlink">{open.data ? "Receive the next issue, free" : "Every past issue"} <span className="arr" aria-hidden="true">→</span></Link>
         </div>
       </div>
     </article>

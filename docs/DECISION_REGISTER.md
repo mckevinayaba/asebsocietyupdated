@@ -41,6 +41,7 @@
 | Weekly (changed from fortnightly by the Founder on 1 December 2026, consent wording version draft-2026-12.2). Double opt in on. Each issue written in beehiiv and published again on the platform | Approved |
 | Only the Founder can open subscriptions. Sally handles consent, objection, access and deletion requests. A monthly manual check sets `withdrawn_at` | Approved |
 | beehiiv Free plan includes API access. Webhooks and branding removal are Pro only, so emails carry beehiiv branding | Confirmed by the Founder from beehiiv's pricing page |
+| beehiiv's embedded form is the initial subscription method, because API access awaits Stripe Identity verification. Modes: closed, embedded, hosted and native, chosen by the Founder only (migration 0016). Advanced attribution is prepared and off | Built. Activation requires the Founder's explicit authorisation |
 | Subscriptions stay closed until the Privacy Notice is approved and an Information Officer is appointed | Approved. Consent wording, the Privacy Notice section, the beehiiv operator terms and the retention period remain open |
 
 ## Decisions taken in implementation, open for review

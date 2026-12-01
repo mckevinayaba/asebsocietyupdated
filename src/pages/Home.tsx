@@ -1,4 +1,5 @@
 import { Link } from "@/lib/router";
+import { BriefInvite } from "@/components/village/BriefSubscribe";
 import { asset } from "@/lib/asset";
 import { Btn, TLink } from "@/components/Arrow";
 import { ThreeLevels } from "@/components/proposition/ThreeLevels";
@@ -236,6 +237,7 @@ export default function Home() {
           </dl>
         </div>
       </section>
+      <BriefInvite variant="band" />
     </>
   );
 }
