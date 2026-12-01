@@ -5,9 +5,9 @@ import { z } from "zod";
 
 // PROPOSED wording, awaiting approval with the Privacy Notice. Changing the wording means a new
 // version, so every consent record shows exactly what the person agreed to.
-export const BRIEF_CONSENT_VERSION = "draft-2026-12.2";
+export const BRIEF_CONSENT_VERSION = "draft-2026-12.3";
 export const briefConsentText =
-  "I would like to receive The Village Brief from ASEB Society by email, once a week. I understand that my email address is shared with beehiiv, the service that sends the Brief, that I will be asked to confirm by email, and that I can unsubscribe at any time from any issue.";
+  "Every village grows stronger when knowledge travels. By subscribing, I agree to receive The Village Brief and accept the Privacy Notice.";
 
 export const briefDescription = {
   title: "The Village Brief",
@@ -15,6 +15,20 @@ export const briefDescription = {
   cadence: "Every week",
   line: "A weekly letter for the people building the conditions for African entrepreneurship.",
   signature: "It Takes a Village.",
+  intro: [
+    "Each week, The Village Brief brings together what practitioners are discussing in The Field, new ASEB Voices stories, emerging ideas from the Playbook, and the evidence and opportunities the field should know about.",
+    "The Brief is separate from membership and separate from your ASEB Society account. No one is added automatically. You choose to subscribe, confirm by email, and can leave at any time.",
+  ],
+};
+
+// The subscription card on /newsletter.
+export const briefCard = {
+  eyebrow: "Join the Village",
+  headline: "Get The Village Brief every week",
+  line: "Ideas, opportunities, stories and practical insight for the people building entrepreneurial ecosystems across Africa.",
+  benefits: ["Weekly insight from the field", "Opportunities worth knowing", "Stories, ideas and evidence that matter"],
+  consent: "Every village grows stronger when knowledge travels. By subscribing, I agree to receive The Village Brief and accept the",
+  footer: "Free to receive. Unsubscribe at any time.",
 };
 
 // How readers subscribe. The Founder chooses the mode in /editorial (migration 0016). beehiiv is

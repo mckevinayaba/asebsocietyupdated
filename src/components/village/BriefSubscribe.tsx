@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link, useLocation } from "@/lib/router";
 import { subscribeToBrief } from "@/lib/brief.functions";
-import { briefChannel, briefChannels, briefConsentText, briefDescription, type BriefChannel } from "@/lib/brief/brief";
+import { briefCard, briefChannel, briefChannels, briefDescription, type BriefChannel } from "@/lib/brief/brief";
 import { villageBriefMode } from "@/lib/community-data";
 
 // How readers can subscribe right now. The database decides the mode (only the Founder can open
@@ -18,40 +18,74 @@ export function useBriefOpen() {
   return { isLoading: loading, data: channel.kind !== "closed" };
 }
 
-function PrivacyNote() {
+function PrivacyLink() {
+  return briefChannels.privacyNoticePath
+    ? <Link to={briefChannels.privacyNoticePath} className="font-semibold text-ink underline decoration-signal decoration-1 underline-offset-4 hover:text-ember">Privacy Notice</Link>
+    : <>Privacy Notice</>;
+}
+
+// The card's opening: eyebrow, headline, line and benefits. Shared by every state so the card
+// keeps its shape whether subscriptions are open or not.
+function CardHead({ headline, line }: { headline: string; line: string }) {
   return (
-    <p className="text-[0.8125rem] leading-relaxed text-stone">
-      The Brief is sent by beehiiv, which stores your email address and your consent in the United States on ASEB Society's behalf. You confirm by email before anything is sent, and you can unsubscribe from any issue.
-      {briefChannels.privacyNoticePath && <> <Link to={briefChannels.privacyNoticePath} className="underline underline-offset-4">Privacy Notice</Link></>}
-    </p>
+    <>
+      <p className="text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-umber">{briefCard.eyebrow}</p>
+      <h2 className="mt-3 font-display text-[1.75rem] leading-[1.15] sm:text-[2rem]">{headline}</h2>
+      <p className="mt-3 text-[1rem] leading-relaxed text-stone">{line}</p>
+    </>
   );
 }
 
-function Signature() {
-  return <p className="mt-6 border-t border-hairline pt-4 font-display text-[1.125rem] italic text-umber">{briefDescription.signature}</p>;
+function Benefits() {
+  return (
+    <ul className="mt-6 space-y-2.5" aria-label="What you receive">
+      {briefCard.benefits.map((b) => (
+        <li key={b} className="flex items-baseline gap-3 text-[0.9375rem] leading-snug">
+          <span aria-hidden="true" className="h-px w-4 shrink-0 translate-y-[-0.3em] bg-signal" />
+          <span>{b}</span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
+function CardFoot() {
+  return (
+    <div className="mt-7 border-t border-hairline pt-5">
+      <p className="font-display text-[1.25rem] italic leading-none text-umber">{briefDescription.signature}</p>
+      <p className="mt-3 text-[0.8125rem] text-stone">{briefCard.footer}</p>
+    </div>
+  );
+}
+
+const cardFrame = "relative border border-hairline border-t-[3px] border-t-signal bg-ivory p-6 sm:p-8 lg:p-9";
+
 // The whole subscription experience for the newsletter page, in whichever mode the Founder chose.
-// Only this component ever loads beehiiv's script, and only in embedded mode.
+// Only this component ever loads beehiiv's script, and only in embedded mode. Who processes the
+// subscription, and where, is set out in the Privacy Notice linked from the card.
 export function BriefSubscription() {
   const { loading, channel } = useBriefChannel();
-  if (loading) return <div className="min-h-[12rem]" aria-busy="true" />;
+  if (loading) return <div className={`${cardFrame} min-h-[28rem]`} aria-busy="true" />;
   if (channel.kind === "closed") return (
-    <div className="border border-dashed border-hairline p-6">
-      <h2 className="font-display text-[1.375rem]">Subscriptions are not open yet.</h2>
-      <p className="mt-3 text-[0.9375rem] leading-relaxed text-stone">Please check back soon. No email addresses are collected until they open.</p>
+    <div className={cardFrame}>
+      <CardHead headline="Subscriptions open soon" line="Please check back shortly. No email addresses are collected until subscriptions open." />
+      <Benefits />
+      <CardFoot />
     </div>
   );
   return (
-    <div className="border border-hairline bg-ivory p-6 sm:p-7">
-      <h2 className="font-display text-[1.5rem]">Subscribe, free</h2>
-      <div className="mt-4">
+    <div className={cardFrame}>
+      <CardHead headline={briefCard.headline} line={briefCard.line} />
+      <Benefits />
+      <div className="mt-7">
         {channel.kind === "embedded" ? <BeehiivEmbed channel={channel} />
-          : channel.kind === "hosted" ? <a href={channel.url} target="_blank" rel="noopener" className="btn btn-primary min-h-[48px]">Subscribe on beehiiv <span className="arr" aria-hidden="true">↗</span></a>
+          : channel.kind === "hosted" ? <a href={channel.url} target="_blank" rel="noopener" className="btn btn-primary min-h-[52px] w-full">Subscribe, free <span className="arr" aria-hidden="true">↗</span></a>
           : <BriefSubscribeForm />}
       </div>
-      <div className="mt-4"><PrivacyNote /></div>
-      <Signature />
+      {channel.kind !== "native" && (
+        <p className="mt-4 text-[0.8125rem] leading-relaxed text-stone">{briefCard.consent} <PrivacyLink />.</p>
+      )}
+      <CardFoot />
     </div>
   );
 }
@@ -88,13 +122,13 @@ export function BeehiivEmbed({ channel }: { channel: Extract<BriefChannel, { kin
   }, [channel.formId, channel.loaderSrc, channel.attributionSrc]);
   return (
     <div>
-      <div ref={host} className="min-h-[10rem]" data-testid="beehiiv-embed" />
+      <div ref={host} className="min-h-[9rem] w-full [&_iframe]:w-full [&_iframe]:max-w-full" data-testid="beehiiv-embed" />
       {status === "loading" && <p className="text-[0.875rem] text-stone" role="status">Loading the subscription form…</p>}
       {(status === "failed" || status === "slow") && (
         <div className="border-l-2 border-ember pl-4 text-[0.9375rem]" role="alert">
           <p>{status === "failed" ? "The subscription form could not load." : "The subscription form is taking longer than usual."} A browser extension that blocks scripts can cause this.</p>
           {channel.fallbackUrl
-            ? <p className="mt-2"><a href={channel.fallbackUrl} target="_blank" rel="noopener" className="underline underline-offset-4">Subscribe on beehiiv instead</a></p>
+            ? <p className="mt-2"><a href={channel.fallbackUrl} target="_blank" rel="noopener" className="underline underline-offset-4">Open the subscription page instead</a></p>
             : <p className="mt-2">Please try again later.</p>}
         </div>
       )}
@@ -146,11 +180,11 @@ export function BriefSubscribeForm({ compact = false }: { compact?: boolean }) {
         {/* Hidden from people. Automated sign-ups tend to fill it in. */}
         <label className="hidden" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
       </div>
-      <label className="flex items-start gap-3 text-[0.9375rem] leading-relaxed" htmlFor={`${id}-consent`}>
+      <label className="flex items-start gap-3 text-[0.875rem] leading-relaxed text-stone" htmlFor={`${id}-consent`}>
         <input id={`${id}-consent`} type="checkbox" className="mt-1.5 h-4 w-4 shrink-0" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-        <span>{briefConsentText}</span>
+        <span>{briefCard.consent} <PrivacyLink />.</span>
       </label>
-      <button type="submit" disabled={state === "sending"} className="btn btn-primary min-h-[48px]">{state === "sending" ? "Sending…" : "Subscribe"}</button>
+      <button type="submit" disabled={state === "sending"} className="btn btn-primary min-h-[52px] w-full">{state === "sending" ? "Sending…" : "Subscribe"}</button>
       {message && <p role="alert" className="text-[0.9375rem] text-ember">{message}</p>}
     </form>
   );

@@ -125,7 +125,8 @@ describe("keeping secrets on the server", () => {
 
 describe("subscribers stay separate from members", () => {
   it("never writes the consent record from the browser, sign-up, applications or imports", () => {
-    const writers = source.filter((f) => /village_brief_record_consent|newsletter_consents/.test(read(f))).map((f) => f.replace(/\\/g, "/"));
+    // The generated database types describe the schema and write nothing, so they are excluded.
+    const writers = source.filter((f) => !f.replace(/\\/g, "/").endsWith("integrations/supabase/types.ts") && /village_brief_record_consent|newsletter_consents/.test(read(f))).map((f) => f.replace(/\\/g, "/"));
     expect(writers.sort()).toEqual(["src/lib/brief.functions.ts"]);
     expect(read("src/lib/brief.functions.ts")).not.toMatch(/from\("newsletter_consents"\)\.(insert|update|upsert|delete)/);
   });
