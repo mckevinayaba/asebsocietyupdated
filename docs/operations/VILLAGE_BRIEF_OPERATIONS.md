@@ -22,7 +22,7 @@ All of these must be true before the Founder opens the gate. Until then the gate
 8. In beehiiv, double opt in is on, and the recommendation network, boosts, the ad network and the beehiiv hosted website (or its indexing) are switched off.
 9. Sally's account holds the Secretariat administrator role, so she can handle consent requests.
 
-## Each issue (fortnightly)
+## Each issue (weekly)
 
 1. Write and send the issue from beehiiv.
 2. In `/editorial` → Village Brief → Write an issue, add the web copy. It goes to the editorial queue.

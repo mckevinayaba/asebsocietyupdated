@@ -23,7 +23,7 @@ Out of scope, and not to be built: an editorial newsroom, payments or paid subsc
 
 ## 1. The `/newsletter` page and archive
 
-**The page.** It carries a short description of the Brief, what it covers and how often it arrives. The Brief is sent fortnightly to start. It never states a subscriber count, open rate or reach unless the figure is verified. Below the description sit the subscribe form (section 2) and the archive.
+**The page.** It carries a short description of the Brief, what it covers and how often it arrives. The Brief is sent weekly (Founder decision, 1 December 2026, replacing the earlier fortnightly start). It never states a subscriber count, open rate or reach unless the figure is verified. Below the description sit the subscribe form (section 2) and the archive.
 
 **The archive as platform content.** Each issue is published on the platform as a new editorial content kind, `brief_issue`, in the existing `content_items` model. This reuses what already exists: slugs, versions, editorial review, attribution, the public projection and the sitemap. It adds no new product.
 
@@ -172,7 +172,7 @@ Recorded on 1 December 2026, when the Founder approved this plan.
 | Decision | Status |
 | --- | --- |
 | Scope as set out above, including the `brief_issue` content kind and a separate consent record | Approved |
-| The Brief is sent fortnightly to start | Approved |
+| The Brief is sent weekly (changed from fortnightly on 1 December 2026) | Approved |
 | Double opt in is on | Approved |
 | Each issue is written in beehiiv and published again on the platform | Accepted |
 | Only the Founder can open the gate | Approved |
