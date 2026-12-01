@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const origin = "https://www.asebsociety.org";
+const origin = "https://asebsociety.org";
 const staticPaths = [
   "/", "/why-aseb", "/about/story", "/people", "/governance", "/progress", "/invest", "/what-we-build",
   "/summit", "/communities", "/learning", "/field-lab", "/registry", "/countries", "/country-partners",

@@ -1,5 +1,7 @@
 # ASEB platform rollout
 
+- [x] Align canonical addresses, sitemap URLs and crawler sitemap reference with https://asebsociety.org, preserving private-page exclusions and verifying the result.
+
 - [x] Refine the homepage hero headline and spacing, align public positioning and sharing metadata, and verify desktop and mobile without changing photography, navigation or backend functionality.
 
 - [x] 1. Refine registry discovery, record provenance, Evidence Library discovery and the ecosystem-tax narrative.

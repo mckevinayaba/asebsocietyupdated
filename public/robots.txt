@@ -15,4 +15,4 @@ Disallow: /members/
 Allow: /members$
 Disallow: /onboarding
 
-Sitemap: https://www.asebsociety.org/sitemap.xml
+Sitemap: https://asebsociety.org/sitemap.xml
