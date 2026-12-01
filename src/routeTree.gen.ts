@@ -63,6 +63,7 @@ import { Route as SiteMembersIndexRouteImport } from './routes/_site.members.ind
 import { Route as SiteMembersIdRouteImport } from './routes/_site.members.$id'
 import { Route as SiteNewsletterIndexRouteImport } from './routes/_site.newsletter.index'
 import { Route as SiteNewsletterSlugRouteImport } from './routes/_site.newsletter.$slug'
+import { Route as SiteNewsletterPrivacyRouteImport } from './routes/_site.newsletter.privacy'
 import { Route as SitePlaybookIndexRouteImport } from './routes/_site.playbook.index'
 import { Route as SitePlaybookSlugRouteImport } from './routes/_site.playbook.$slug'
 import { Route as SitePreviewVillageRouteImport } from './routes/_site.preview.village'
@@ -350,6 +351,11 @@ const SiteNewsletterSlugRoute = SiteNewsletterSlugRouteImport.update({
   path: '/newsletter/$slug',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteNewsletterPrivacyRoute = SiteNewsletterPrivacyRouteImport.update({
+  id: '/newsletter/privacy',
+  path: '/newsletter/privacy',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SitePlaybookIndexRoute = SitePlaybookIndexRouteImport.update({
   id: '/playbook/',
   path: '/playbook/',
@@ -486,6 +492,7 @@ export interface FileRoutesByFullPath {
   '/field/$slug': typeof SiteFieldSlugRoute
   '/members/$id': typeof SiteMembersIdRoute
   '/newsletter/$slug': typeof SiteNewsletterSlugRoute
+  '/newsletter/privacy': typeof SiteNewsletterPrivacyRoute
   '/playbook/$slug': typeof SitePlaybookSlugRoute
   '/preview/village': typeof SitePreviewVillageRoute
   '/registry/$slug': typeof SiteRegistrySlugRoute
@@ -557,6 +564,7 @@ export interface FileRoutesByTo {
   '/field/$slug': typeof SiteFieldSlugRoute
   '/members/$id': typeof SiteMembersIdRoute
   '/newsletter/$slug': typeof SiteNewsletterSlugRoute
+  '/newsletter/privacy': typeof SiteNewsletterPrivacyRoute
   '/playbook/$slug': typeof SitePlaybookSlugRoute
   '/preview/village': typeof SitePreviewVillageRoute
   '/registry/$slug': typeof SiteRegistrySlugRoute
@@ -631,6 +639,7 @@ export interface FileRoutesById {
   '/_site/field/$slug': typeof SiteFieldSlugRoute
   '/_site/members/$id': typeof SiteMembersIdRoute
   '/_site/newsletter/$slug': typeof SiteNewsletterSlugRoute
+  '/_site/newsletter/privacy': typeof SiteNewsletterPrivacyRoute
   '/_site/playbook/$slug': typeof SitePlaybookSlugRoute
   '/_site/preview/village': typeof SitePreviewVillageRoute
   '/_site/registry/$slug': typeof SiteRegistrySlugRoute
@@ -704,6 +713,7 @@ export interface FileRouteTypes {
     | '/field/$slug'
     | '/members/$id'
     | '/newsletter/$slug'
+    | '/newsletter/privacy'
     | '/playbook/$slug'
     | '/preview/village'
     | '/registry/$slug'
@@ -775,6 +785,7 @@ export interface FileRouteTypes {
     | '/field/$slug'
     | '/members/$id'
     | '/newsletter/$slug'
+    | '/newsletter/privacy'
     | '/playbook/$slug'
     | '/preview/village'
     | '/registry/$slug'
@@ -848,6 +859,7 @@ export interface FileRouteTypes {
     | '/_site/field/$slug'
     | '/_site/members/$id'
     | '/_site/newsletter/$slug'
+    | '/_site/newsletter/privacy'
     | '/_site/playbook/$slug'
     | '/_site/preview/village'
     | '/_site/registry/$slug'
@@ -1263,6 +1275,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteNewsletterSlugRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/newsletter/privacy': {
+      id: '/_site/newsletter/privacy'
+      path: '/newsletter/privacy'
+      fullPath: '/newsletter/privacy'
+      preLoaderRoute: typeof SiteNewsletterPrivacyRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/playbook/': {
       id: '/_site/playbook/'
       path: '/playbook'
@@ -1441,6 +1460,7 @@ interface SiteRouteChildren {
   SiteFieldSlugRoute: typeof SiteFieldSlugRoute
   SiteMembersIdRoute: typeof SiteMembersIdRoute
   SiteNewsletterSlugRoute: typeof SiteNewsletterSlugRoute
+  SiteNewsletterPrivacyRoute: typeof SiteNewsletterPrivacyRoute
   SitePlaybookSlugRoute: typeof SitePlaybookSlugRoute
   SitePreviewVillageRoute: typeof SitePreviewVillageRoute
   SiteRegistrySlugRoute: typeof SiteRegistrySlugRoute
@@ -1504,6 +1524,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteFieldSlugRoute: SiteFieldSlugRoute,
   SiteMembersIdRoute: SiteMembersIdRoute,
   SiteNewsletterSlugRoute: SiteNewsletterSlugRoute,
+  SiteNewsletterPrivacyRoute: SiteNewsletterPrivacyRoute,
   SitePlaybookSlugRoute: SitePlaybookSlugRoute,
   SitePreviewVillageRoute: SitePreviewVillageRoute,
   SiteRegistrySlugRoute: SiteRegistrySlugRoute,

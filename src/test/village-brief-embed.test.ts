@@ -28,7 +28,7 @@ describe("subscription modes", () => {
 
   it("offers nothing in any mode until the Privacy Notice is accessible", () => {
     for (const mode of ["embedded", "hosted", "native"] as BriefMode[]) expect(briefChannel(mode, { ...ready, privacyNoticePath: null }), mode).toEqual({ kind: "closed" });
-    expect(briefChannels.privacyNoticePath).toBeNull();
+    expect(briefChannels.privacyNoticePath).toBe("/newsletter/privacy");
   });
 
   it("uses the official embedded form, needing no API key", () => {
@@ -116,5 +116,16 @@ describe("finding The Village Brief in The Village", () => {
     expect(desktopNav.find((g) => g.label === "The Village")?.items.some((i) => i.to === "/newsletter")).toBe(true);
     expect(contextTabsFor("/newsletter")?.tabs.some((t) => t.to === "/newsletter" && t.label === "The Village Brief")).toBe(true);
     expect(code("src/components/village/Workspace.tsx")).toMatch(/\{ label: "The Village Brief", to: "\/newsletter" \}/);
+  });
+});
+
+describe("the Village Brief privacy notice", () => {
+  it("is published at the address the form links to", () => {
+    const route = read("src/routes/_site.newsletter.privacy.tsx");
+    expect(route).toMatch(/createFileRoute\("\/_site\/newsletter\/privacy"\)/);
+    const page = read("src/pages/village/NewsletterPrivacy.tsx");
+    for (const phrase of ["beehiiv", "United States", "unsubscribe", "Information Regulator", "aseb@asebsociety.org", "never subscribes you", "sponsors never receive it"]) expect(page, phrase).toContain(phrase);
+    expect(page).not.toMatch(/compliant|compliance|certified/i);
+    expect(read("public/sitemap.xml")).toContain("/newsletter/privacy<");
   });
 });

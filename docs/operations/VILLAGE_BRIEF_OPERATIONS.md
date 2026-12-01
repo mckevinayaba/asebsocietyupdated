@@ -17,6 +17,10 @@ In embedded and hosted modes beehiiv records the subscription and the consent. T
 
 Advanced attribution (`attribution.js`) is prepared but **off**. Turning it on is a reviewed code change (`attributionEnabled` in `src/lib/brief/brief.ts`) after the privacy and tracking review approves it.
 
+## Switching on
+
+The step-by-step SQL is in `docs/operations/VILLAGE_BRIEF_ACTIVATE.sql`.
+
 ## Before subscriptions open
 
 All of these must be true before the Founder opens the gate. Until then the gate stays closed and no address is collected.

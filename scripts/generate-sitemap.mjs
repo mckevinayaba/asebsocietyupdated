@@ -11,7 +11,7 @@ const staticPaths = [
   "/summit", "/communities", "/learning", "/field-lab", "/registry", "/countries", "/country-partners",
   "/ambassadors", "/field", "/discover", "/stories", "/evidence", "/insights", "/framework", "/climate", "/sdgs",
   "/join", "/get-involved", "/partners", "/collaborate", "/work-with-us", "/funders", "/registry/submit",
-  "/the-field", "/voices", "/playbook", "/playbook/lexicon", "/newsletter", "/ask", "/state-of-the-field", "/community-guidelines",
+  "/the-field", "/voices", "/playbook", "/playbook/lexicon", "/newsletter", "/newsletter/privacy", "/ask", "/state-of-the-field", "/community-guidelines",
 ];
 // Published community items are dynamic and are listed once a database-backed sitemap route exists.
 const countriesSource = readFileSync(path.join(root, "src/content/countries.ts"), "utf8");
