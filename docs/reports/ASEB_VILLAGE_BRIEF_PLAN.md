@@ -10,7 +10,7 @@ The Village Brief, published by ASEB Society. *A weekly letter for the people bu
 | --- | --- | --- |
 | Phase 1a (publishing status, Funders and enquiry origin, the Lexicon) | **Merged into `main`** (#9, #10 and #11, merged as #11) | GitHub |
 | The Village Brief, built behind a closed gate (migration 0015) | **Merged into `main`** on 1 December 2026, 08:03 UTC (#13) | GitHub |
-| Weekly cadence (consent version `draft-2026-12.2`) | **Open, not merged** (#14, prepared outside this session) | GitHub |
+| Weekly cadence (consent version `draft-2026-12.2`) | Combined into the same merge as this plan (from #14) | GitHub |
 | Lovable sync and publication of these changes | **Not verified.** A merge into `main` is not a Lovable publish | This session cannot reach asebsociety.org |
 | Migrations 0013, 0014 and 0015 applied to Lovable Cloud | **Not verified.** Only the owner can apply them and confirm | This session has no database access |
 | Subscriptions gate | Closed by default in migration 0015 | Repository and tests |
@@ -42,7 +42,7 @@ Most of the directive is already built. Nothing below needs to be rebuilt.
 
 ## 3. What the directive changes
 
-1. **Weekly, with the new description.** Merge #14 for the weekly cadence and its new consent version. Then replace the page line with the description above.
+1. **Weekly, with the new description.** The weekly cadence and its new consent version (from #14) are merged with this plan. The page line still needs replacing with the description above.
 2. **Two more invitation placements**: the homepage and State of the Field. A short inline band goes on the homepage after the "Belong to the field" section, and the existing `BriefInvite` goes at the end of the State of the Field page.
 3. **Links into the platform on `/newsletter`.** A short "From the village" list links to The Field, ASEB Voices, the Playbook and Lexicon, Ask the Village and State of the Field.
 4. **Privacy information on `/newsletter`.** A plain summary of what is collected, why, who processes it (beehiiv, in the United States), how to unsubscribe and how to make a request. It is not the Privacy Notice, and it links to the notice once that is approved.
@@ -164,7 +164,7 @@ No other table changes. The sponsorship enquiry reuses `partnership_enquiries` a
 
 ## 12. Deployment prerequisites
 
-1. Merge #14 (weekly cadence), then merge the implementation pull request that follows approval of this plan.
+1. Merge the implementation pull request that follows approval of this plan.
 2. Publish in Lovable after each merge, and confirm the live site shows the changes.
 3. Apply migrations 0013, 0014, 0015 and 0016 after a verified backup, in order.
 4. Designate the Founder as gate owner from the database console. The steps are in `docs/operations/VILLAGE_BRIEF_OPERATIONS.md`.
@@ -178,7 +178,7 @@ No other table changes. The sponsorship enquiry reuses `partnership_enquiries` a
 ## Decisions requested
 
 1. Approve this revised scope.
-2. Merge #14 for the weekly cadence, and approve the new description.
+2. Approve the new description.
 3. Approve storing a fingerprint instead of the email address, or keep the address.
 4. Approve "The Village Brief sponsorship" as a request type on Work With Us.
 5. Decide whether editions state that AI tools assisted their preparation.
