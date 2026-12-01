@@ -26,6 +26,7 @@ export type Database = {
           revoked_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string
@@ -64,6 +65,7 @@ export type Database = {
           blocker_id: string
           created_at: string
         }
+        ComputedFields: never
         Insert: {
           blocked_id: string
           blocker_id?: string
@@ -97,6 +99,7 @@ export type Database = {
           created_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content_id: string
           created_at?: string
@@ -130,6 +133,7 @@ export type Database = {
           joined_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           circle_key: string
           joined_at?: string
@@ -160,13 +164,13 @@ export type Database = {
           consent_publish: boolean
           country: string
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           evidence_class: string
           featured: boolean
           hidden_by_moderator: boolean
           id: string
           kind: string
-          media: Json
+          media: NonNullable<Json>
           parent_id: string | null
           published_at: string | null
           repost_of: string | null
@@ -179,7 +183,10 @@ export type Database = {
           updated_at: string
           visibility: string
           voices_category: string | null
+          content_fingerprint: string | null
+          content_is_live: boolean | null
         }
+        ComputedFields: "content_fingerprint" | "content_is_live"
         Insert: {
           attribution?: string
           author_id?: string
@@ -189,13 +196,13 @@ export type Database = {
           consent_publish?: boolean
           country?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           evidence_class?: string
           featured?: boolean
           hidden_by_moderator?: boolean
           id?: string
           kind: string
-          media?: Json
+          media?: NonNullable<Json>
           parent_id?: string | null
           published_at?: string | null
           repost_of?: string | null
@@ -218,13 +225,13 @@ export type Database = {
           consent_publish?: boolean
           country?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           evidence_class?: string
           featured?: boolean
           hidden_by_moderator?: boolean
           id?: string
           kind?: string
-          media?: Json
+          media?: NonNullable<Json>
           parent_id?: string | null
           published_at?: string | null
           repost_of?: string | null
@@ -287,6 +294,7 @@ export type Database = {
           resolution_note: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           content_id: string
           created_at?: string
@@ -334,6 +342,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           content_id: string
@@ -373,6 +382,7 @@ export type Database = {
           private_note: string
           reviewer_id: string
         }
+        ComputedFields: never
         Insert: {
           assignee_id?: string | null
           content_id: string
@@ -410,6 +420,7 @@ export type Database = {
           target_key: string
           target_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           follower_id?: string
@@ -438,17 +449,18 @@ export type Database = {
           contact_email: string
           id: string
           inquiry_type: string
-          payload: Json
+          payload: NonNullable<Json>
           source_page: string
           status: string
           submitted_at: string
         }
+        ComputedFields: never
         Insert: {
           consent?: boolean
           contact_email: string
           id?: string
           inquiry_type?: string
-          payload: Json
+          payload: NonNullable<Json>
           source_page?: string
           status?: string
           submitted_at?: string
@@ -458,12 +470,188 @@ export type Database = {
           contact_email?: string
           id?: string
           inquiry_type?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           source_page?: string
           status?: string
           submitted_at?: string
         }
         Relationships: []
+      }
+      lexicon_concepts: {
+        Row: {
+          created_at: string
+          id: string
+          key: string
+          position: number
+          theme: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          key: string
+          position?: number
+          theme: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          key?: string
+          position?: number
+          theme?: string
+        }
+        Relationships: []
+      }
+      lexicon_term_chapters: {
+        Row: {
+          chapter_id: string
+          term_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          chapter_id: string
+          term_id: string
+        }
+        Update: {
+          chapter_id?: string
+          term_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lexicon_term_chapters_chapter_id_fkey"
+            columns: ["chapter_id"]
+            isOneToOne: false
+            referencedRelation: "playbook_chapters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lexicon_term_chapters_term_id_fkey"
+            columns: ["term_id"]
+            isOneToOne: false
+            referencedRelation: "lexicon_terms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lexicon_term_versions: {
+        Row: {
+          based_on: string[]
+          change_note: string
+          created_at: string
+          definition: string
+          editor_id: string | null
+          editorial_note: string
+          example: string
+          explanation: string
+          id: string
+          published_at: string | null
+          references_list: NonNullable<Json>
+          related_concepts: string[]
+          state: string
+          term_id: string
+          usage_note: string
+          version: number
+          why_it_matters: string
+        }
+        ComputedFields: never
+        Insert: {
+          based_on?: string[]
+          change_note?: string
+          created_at?: string
+          definition: string
+          editor_id?: string | null
+          editorial_note?: string
+          example?: string
+          explanation?: string
+          id?: string
+          published_at?: string | null
+          references_list?: NonNullable<Json>
+          related_concepts?: string[]
+          state?: string
+          term_id: string
+          usage_note?: string
+          version: number
+          why_it_matters?: string
+        }
+        Update: {
+          based_on?: string[]
+          change_note?: string
+          created_at?: string
+          definition?: string
+          editor_id?: string | null
+          editorial_note?: string
+          example?: string
+          explanation?: string
+          id?: string
+          published_at?: string | null
+          references_list?: NonNullable<Json>
+          related_concepts?: string[]
+          state?: string
+          term_id?: string
+          usage_note?: string
+          version?: number
+          why_it_matters?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lexicon_term_versions_term_id_fkey"
+            columns: ["term_id"]
+            isOneToOne: false
+            referencedRelation: "lexicon_terms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lexicon_terms: {
+        Row: {
+          concept_id: string
+          created_at: string
+          id: string
+          language: string
+          last_reviewed_on: string | null
+          next_review_on: string | null
+          published_version: number | null
+          slug: string
+          status: string
+          term: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          concept_id: string
+          created_at?: string
+          id?: string
+          language?: string
+          last_reviewed_on?: string | null
+          next_review_on?: string | null
+          published_version?: number | null
+          slug: string
+          status?: string
+          term: string
+          updated_at?: string
+        }
+        Update: {
+          concept_id?: string
+          created_at?: string
+          id?: string
+          language?: string
+          last_reviewed_on?: string | null
+          next_review_on?: string | null
+          published_version?: number | null
+          slug?: string
+          status?: string
+          term?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lexicon_terms_concept_id_fkey"
+            columns: ["concept_id"]
+            isOneToOne: false
+            referencedRelation: "lexicon_concepts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       membership_applications: {
         Row: {
@@ -488,6 +676,7 @@ export type Database = {
           status: string
           work_description: string
         }
+        ComputedFields: never
         Insert: {
           city?: string
           code_accepted: boolean
@@ -546,6 +735,7 @@ export type Database = {
           resolved_by: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           content_id: string
@@ -597,9 +787,10 @@ export type Database = {
           model: string
           provider: string
           public_reason: string
-          rule_hits: Json
-          scores: Json
+          rule_hits: NonNullable<Json>
+          scores: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           applied?: boolean
           categories?: string[]
@@ -611,8 +802,8 @@ export type Database = {
           model?: string
           provider: string
           public_reason?: string
-          rule_hits?: Json
-          scores?: Json
+          rule_hits?: NonNullable<Json>
+          scores?: NonNullable<Json>
         }
         Update: {
           applied?: boolean
@@ -625,8 +816,8 @@ export type Database = {
           model?: string
           provider?: string
           public_reason?: string
-          rule_hits?: Json
-          scores?: Json
+          rule_hits?: NonNullable<Json>
+          scores?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -637,6 +828,40 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      newsletter_consents: {
+        Row: {
+          consent_version: string
+          consented_at: string
+          email: string
+          id: string
+          provider_reference: string | null
+          provider_status: string
+          source_page: string
+          withdrawn_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          consent_version: string
+          consented_at?: string
+          email: string
+          id?: string
+          provider_reference?: string | null
+          provider_status?: string
+          source_page: string
+          withdrawn_at?: string | null
+        }
+        Update: {
+          consent_version?: string
+          consented_at?: string
+          email?: string
+          id?: string
+          provider_reference?: string | null
+          provider_status?: string
+          source_page?: string
+          withdrawn_at?: string | null
+        }
+        Relationships: []
       }
       notifications: {
         Row: {
@@ -649,6 +874,7 @@ export type Database = {
           read_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           content_id?: string | null
@@ -699,17 +925,20 @@ export type Database = {
           contact_email: string
           id: string
           inquiry_type: string
-          payload: Json
+          origin_recorded: boolean
+          payload: NonNullable<Json>
           source_page: string
           status: string
           submitted_at: string
         }
+        ComputedFields: never
         Insert: {
           consent?: boolean
           contact_email: string
           id?: string
           inquiry_type: string
-          payload: Json
+          origin_recorded?: boolean
+          payload: NonNullable<Json>
           source_page: string
           status?: string
           submitted_at?: string
@@ -719,7 +948,8 @@ export type Database = {
           contact_email?: string
           id?: string
           inquiry_type?: string
-          payload?: Json
+          origin_recorded?: boolean
+          payload?: NonNullable<Json>
           source_page?: string
           status?: string
           submitted_at?: string
@@ -732,6 +962,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -755,6 +986,7 @@ export type Database = {
           published: boolean
           version: number
         }
+        ComputedFields: never
         Insert: {
           body: string
           chapter_id: string
@@ -798,6 +1030,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           contribution_call?: string
           current_version?: number
@@ -843,6 +1076,7 @@ export type Database = {
           primary_role: string
           visibility: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string
           countries_of_operation?: string[]
@@ -887,18 +1121,19 @@ export type Database = {
           contact_email: string
           id: string
           inquiry_type: string
-          payload: Json
+          payload: NonNullable<Json>
           source_page: string
           status: string
           submitted_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           consent?: boolean
           contact_email: string
           id?: string
           inquiry_type: string
-          payload: Json
+          payload: NonNullable<Json>
           source_page: string
           status?: string
           submitted_at?: string
@@ -909,7 +1144,7 @@ export type Database = {
           contact_email?: string
           id?: string
           inquiry_type?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           source_page?: string
           status?: string
           submitted_at?: string
@@ -932,6 +1167,7 @@ export type Database = {
           kind: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content_id: string
           created_at?: string
@@ -975,6 +1211,7 @@ export type Database = {
           source_url: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           bio: string
           contact_email: string
@@ -1008,16 +1245,17 @@ export type Database = {
           action: string
           actor_id: string
           created_at: string
-          detail: Json
+          detail: NonNullable<Json>
           id: number
           subject_id: string | null
           subject_type: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string
           created_at?: string
-          detail?: Json
+          detail?: NonNullable<Json>
           id?: never
           subject_id?: string | null
           subject_type?: string | null
@@ -1026,7 +1264,7 @@ export type Database = {
           action?: string
           actor_id?: string
           created_at?: string
-          detail?: Json
+          detail?: NonNullable<Json>
           id?: never
           subject_id?: string | null
           subject_type?: string | null
@@ -1042,6 +1280,7 @@ export type Database = {
           subject_id: string
           subject_type: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string
           body: string
@@ -1067,6 +1306,7 @@ export type Database = {
           role: Database["public"]["Enums"]["secretariat_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           granted_at?: string
           granted_note?: string
@@ -1081,6 +1321,50 @@ export type Database = {
         }
         Relationships: []
       }
+      village_brief_checks: {
+        Row: {
+          addresses_compared: number
+          checked_at: string
+          checked_by: string
+          id: string
+          withdrawals_recorded: number
+        }
+        ComputedFields: never
+        Insert: {
+          addresses_compared: number
+          checked_at?: string
+          checked_by: string
+          id?: string
+          withdrawals_recorded: number
+        }
+        Update: {
+          addresses_compared?: number
+          checked_at?: string
+          checked_by?: string
+          id?: string
+          withdrawals_recorded?: number
+        }
+        Relationships: []
+      }
+      village_brief_gate_owner: {
+        Row: {
+          designated_at: string
+          id: number
+          owner_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          designated_at?: string
+          id: number
+          owner_id: string
+        }
+        Update: {
+          designated_at?: string
+          id?: number
+          owner_id?: string
+        }
+        Relationships: []
+      }
       voices_categories: {
         Row: {
           active: boolean
@@ -1089,6 +1373,7 @@ export type Database = {
           name: string
           position: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           description?: string
@@ -1110,9 +1395,9 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      can_edit_content: { Args: never; Returns: boolean }
-      can_moderate: { Args: never; Returns: boolean }
-      community_mode: { Args: never; Returns: string }
+      can_edit_content: { Args: Record<PropertyKey, never>; Returns: boolean }
+      can_moderate: { Args: Record<PropertyKey, never>; Returns: boolean }
+      community_mode: { Args: Record<PropertyKey, never>; Returns: string }
       content_authors: {
         Args: { ids: string[] }
         Returns: {
@@ -1133,11 +1418,21 @@ export type Database = {
         }[]
       }
       content_fingerprint: {
-        Args: { item: Database["public"]["Tables"]["content_items"]["Row"] }
+        Args: {
+          item: Omit<
+            Database["public"]["Tables"]["content_items"]["Row"],
+            Database["public"]["Tables"]["content_items"]["ComputedFields"]
+          >
+        }
         Returns: string
       }
       content_is_live: {
-        Args: { item: Database["public"]["Tables"]["content_items"]["Row"] }
+        Args: {
+          item: Omit<
+            Database["public"]["Tables"]["content_items"]["Row"],
+            Database["public"]["Tables"]["content_items"]["ComputedFields"]
+          >
+        }
         Returns: boolean
       }
       content_submitters: {
@@ -1154,13 +1449,99 @@ export type Database = {
       is_community_kind: { Args: { kind: string }; Returns: boolean }
       is_content_author: { Args: { item: string }; Returns: boolean }
       is_live_content: { Args: { item: string }; Returns: boolean }
-      is_secretariat: { Args: never; Returns: boolean }
-      is_secretariat_admin: { Args: never; Returns: boolean }
+      is_secretariat: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_secretariat_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       is_verified_application_owner: {
         Args: { application_email: string }
         Returns: boolean
       }
-      is_verified_user: { Args: never; Returns: boolean }
+      is_verified_user: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_village_brief_gate_owner: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      lexicon_create_term: {
+        Args: {
+          p_concept_key: string
+          p_language: string
+          p_slug: string
+          p_term: string
+          p_theme: string
+        }
+        Returns: string
+      }
+      lexicon_create_version: {
+        Args: { p_fields: Json; p_term: string }
+        Returns: number
+      }
+      lexicon_public_credits: {
+        Args: { p_slug: string }
+        Returns: {
+          display_name: string
+          profile_id: string
+        }[]
+      }
+      lexicon_public_history: {
+        Args: { p_slug: string }
+        Returns: {
+          change_note: string
+          current: boolean
+          definition: string
+          published_at: string
+          version: number
+        }[]
+      }
+      lexicon_public_terms: {
+        Args: { p_language?: string }
+        Returns: {
+          chapters: string[]
+          concept: string
+          definition: string
+          example: string
+          explanation: string
+          language: string
+          last_reviewed_on: string
+          next_review_on: string
+          published_at: string
+          references_list: Json
+          related_concepts: string[]
+          slug: string
+          status: string
+          term: string
+          theme: string
+          usage_note: string
+          version: number
+          why_it_matters: string
+        }[]
+      }
+      lexicon_publish_version: {
+        Args: { p_expected: number; p_term: string; p_version: number }
+        Returns: undefined
+      }
+      lexicon_require_editor: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      lexicon_save_draft: {
+        Args: {
+          p_fields: Json
+          p_ready: boolean
+          p_term: string
+          p_version: number
+        }
+        Returns: undefined
+      }
+      lexicon_set_status: {
+        Args: { p_next_review: string; p_status: string; p_term: string }
+        Returns: undefined
+      }
+      lexicon_suggestions_open: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       media_is_public: { Args: { object_name: string }; Returns: boolean }
       moderation_indicators: {
         Args: { days?: number }
@@ -1205,7 +1586,7 @@ export type Database = {
         }[]
       }
       my_account_standing: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           ends_at: string
@@ -1213,9 +1594,12 @@ export type Database = {
           message_to_user: string
         }[]
       }
-      my_active_restriction: { Args: never; Returns: string }
+      my_active_restriction: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       my_content: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           attribution: string
           author_id: string
@@ -1225,13 +1609,13 @@ export type Database = {
           consent_publish: boolean
           country: string
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           evidence_class: string
           featured: boolean
           hidden_by_moderator: boolean
           id: string
           kind: string
-          media: Json
+          media: NonNullable<Json>
           parent_id: string | null
           published_at: string | null
           repost_of: string | null
@@ -1253,7 +1637,7 @@ export type Database = {
         }
       }
       my_editorial_messages: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           content_id: string
           created_at: string
@@ -1262,7 +1646,7 @@ export type Database = {
         }[]
       }
       my_moderation_outcomes: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           content_id: string
           created_at: string
@@ -1298,7 +1682,7 @@ export type Database = {
         Returns: string
       }
       secretariat_list_accounts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           country: string
           created_at: string
@@ -1311,6 +1695,22 @@ export type Database = {
           primary_role: string
         }[]
       }
+      village_brief_mode: { Args: Record<PropertyKey, never>; Returns: string }
+      village_brief_open: { Args: Record<PropertyKey, never>; Returns: boolean }
+      village_brief_record_consent: {
+        Args: { p_consent_version: string; p_email: string; p_source: string }
+        Returns: string
+      }
+      village_brief_record_result: {
+        Args: { p_id: string; p_reference: string; p_status: string }
+        Returns: undefined
+      }
+      village_brief_record_withdrawals: {
+        Args: { p_emails: string[] }
+        Returns: number
+      }
+      village_brief_set_gate: { Args: { p_open: boolean }; Returns: string }
+      village_brief_set_mode: { Args: { p_mode: string }; Returns: string }
     }
     Enums: {
       secretariat_role:

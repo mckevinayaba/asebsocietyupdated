@@ -120,6 +120,13 @@
       "when": 1795900000004,
       "tag": "0016_village_brief_subscription_modes",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796160473729,
+      "tag": "0017_apply_pending_0013_to_0016",
+      "breakpoints": true
     }
   ]
 }
