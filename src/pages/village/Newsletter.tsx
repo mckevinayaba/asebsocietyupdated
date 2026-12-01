@@ -7,6 +7,7 @@ import { briefDescription } from "@/lib/brief/brief";
 import { getBySlug, listLive } from "@/lib/community-data";
 import { excerpt } from "@/lib/community";
 import { useCommunity } from "@/hooks/use-community";
+import briefPhoto from "@/assets/village-brief-community.webp.asset.json";
 
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "");
 
@@ -19,17 +20,21 @@ export function NewsletterPage() {
   return (
     <>
       <header className="border-b border-hairline bg-paper">
-        <div className="wrap grid gap-10 pb-14 pt-12 lg:grid-cols-12 lg:items-start lg:gap-12 lg:pb-20 lg:pt-16">
-          <div className="lg:col-span-7">
+        <div className="wrap grid gap-10 pb-12 pt-12 lg:grid-cols-12 lg:items-start lg:gap-x-12 lg:gap-y-10 lg:pb-16 lg:pt-16">
+          <div className="lg:col-span-7 lg:row-start-1">
             <p className="eyebrow">{briefDescription.title} · {briefDescription.cadence} · {briefDescription.publisher}</p>
             <h1 className="mt-6 max-w-[17ch] font-display text-[2.375rem] leading-[1.06] sm:text-[3rem] lg:text-[3.5rem]">{briefDescription.line}</h1>
             {open.data && <a href="#subscribe" className="btn btn-primary mt-7 lg:hidden">Subscribe, free <span className="arr" aria-hidden="true">↓</span></a>}
             <p className="mt-7 max-w-prose text-[1.0625rem] leading-relaxed lg:text-[1.125rem]">{briefDescription.intro[0]}</p>
             <p className="mt-4 max-w-prose text-[0.9375rem] leading-relaxed text-stone">{briefDescription.intro[1]}</p>
           </div>
-          <div className="scroll-mt-28 lg:col-span-5" id="subscribe">
+          <div className="scroll-mt-28 lg:sticky lg:top-28 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1" id="subscribe">
             <BriefSubscription />
           </div>
+          <figure className="lg:col-span-7 lg:row-start-2">
+            <img src={briefPhoto.url} width={1600} height={1066} loading="lazy" decoding="async" alt="A group of ecosystem builders smiling together in front of ASEB Society banners, one holding an Africa-shaped award" className="aspect-[1600/1066] w-full rounded-sm border border-hairline object-cover" />
+            <figcaption className="mt-3 text-[0.8125rem] text-stone">Builders, institutions and partners, together. Photo: ASEB Society</figcaption>
+          </figure>
         </div>
       </header>
       <section className="section-tight" aria-labelledby="archive-title">
