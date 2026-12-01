@@ -18,6 +18,7 @@ const workspaceLinks = [
   { label: "ASEB Voices", to: "/voices" },
   { label: "Ask the Village", to: "/ask" },
   { label: "State of the Field", to: "/state-of-the-field" },
+  { label: "The Village Brief", to: "/newsletter" },
   { label: "Academy", to: "/learning" },
   { label: "Opportunities", to: "/the-field?tab=opportunities" },
 ];
