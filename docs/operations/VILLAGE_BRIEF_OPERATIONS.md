@@ -77,3 +77,22 @@ Sally handles them in both places: the Society's consent record (`newsletter_con
 ## Closing subscriptions
 
 Any Secretariat administrator can close the gate from `/editorial` → Village Brief. Only the Founder can reopen it.
+
+## Matching beehiiv's form to the site
+
+beehiiv's form renders inside its own frame, so the site cannot style its field, checkbox or button. Set these in beehiiv → the subscribe form's design settings so it looks native inside the card on `/newsletter`:
+
+| Setting | Value |
+| --- | --- |
+| Background | Transparent, or white |
+| Form width | Full width |
+| Field border | `#d9d3c7` (the site's hairline), 4px corners, at least 48px tall |
+| Field placeholder | `you@organisation.org` |
+| Button | Background `#14110f` (ink), text white, 4px corners, full width, label "Subscribe" |
+| Font | Hanken Grotesk if offered, otherwise the closest clean sans serif |
+| Headline and description inside the form | Off. The card already provides them |
+| Checkbox label | Short, for example "I agree to receive The Village Brief." The card shows the full consent line and the Privacy Notice link beneath the form, so the long wording need not be repeated inside the form |
+| Checkbox default | Unticked |
+| beehiiv branding | Stays on the Free plan. Removal requires Pro |
+
+If the checkbox label is changed in beehiiv, record the new wording in `embeddedConsentText` in `src/lib/brief/brief.ts`.

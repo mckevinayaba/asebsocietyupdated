@@ -129,3 +129,21 @@ describe("the Village Brief privacy notice", () => {
     expect(read("public/sitemap.xml")).toContain("/newsletter/privacy<");
   });
 });
+
+describe("the subscription card on /newsletter", () => {
+  it("uses the approved card copy and keeps the signature below the consent", async () => {
+    const { briefCard } = await import("@/lib/brief/brief");
+    expect(briefCard).toMatchObject({ eyebrow: "Join the Village", headline: "Get The Village Brief every week", footer: "Free to receive. Unsubscribe at any time." });
+    expect(briefCard.benefits).toEqual(["Weekly insight from the field", "Opportunities worth knowing", "Stories, ideas and evidence that matter"]);
+    const text = code("src/components/village/BriefSubscribe.tsx");
+    const card = text.slice(text.indexOf("export function BriefSubscription"), text.indexOf("export function BeehiivEmbed"));
+    expect(card.indexOf("briefCard.consent")).toBeLessThan(card.lastIndexOf("<CardFoot />"));
+  });
+
+  it("keeps the provider and the transfer abroad in the Privacy Notice, not on the card", () => {
+    const text = code("src/components/village/BriefSubscribe.tsx");
+    const visible = [...text.matchAll(/>([^<>{}]+)</g)].map((m) => m[1]).join(" ");
+    expect(visible).not.toMatch(/United States|beehiiv/i);
+    expect(read("src/pages/village/NewsletterPrivacy.tsx")).toMatch(/beehiiv, Inc\..*United States/s);
+  });
+});

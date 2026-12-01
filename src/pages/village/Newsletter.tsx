@@ -14,19 +14,20 @@ const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-GB", {
 // Issues are editorial platform content ('brief_issue'), published by editors after each send.
 export function NewsletterPage() {
   const community = useCommunity();
+  const open = useBriefOpen();
   const issues = useQuery({ queryKey: ["village", "brief-issues"], queryFn: () => listLive({ kinds: ["brief_issue"], limit: 100 }), enabled: community.available, retry: false });
   return (
     <>
       <header className="border-b border-hairline bg-paper">
-        <div className="wrap grid gap-10 pb-12 pt-12 lg:grid-cols-12 lg:pb-16 lg:pt-16">
+        <div className="wrap grid gap-10 pb-14 pt-12 lg:grid-cols-12 lg:items-start lg:gap-12 lg:pb-20 lg:pt-16">
           <div className="lg:col-span-7">
-            <p className="eyebrow">Newsletter · {briefDescription.cadence} · {briefDescription.publisher}</p>
-            <h1 className="mt-5 text-display-lg">{briefDescription.title}</h1>
-            <p className="mt-6 max-w-prose font-display text-[1.375rem] leading-snug lg:text-[1.625rem]">{briefDescription.line}</p>
-            <p className="mt-5 max-w-prose text-[1.0625rem] leading-relaxed">Each week: what practitioners are sharing in The Field, new ASEB Voices stories, chapters and terms taking shape in the Playbook, and the evidence and opportunities the field should know about. Free to receive.</p>
-            <p className="mt-4 max-w-prose text-[0.9375rem] leading-relaxed text-stone">The Brief is separate from membership and from your account. Nobody is added to it automatically, including members, nominees and Summit contacts. You subscribe yourself, confirm by email, and can leave from any issue.</p>
+            <p className="eyebrow">{briefDescription.title} · {briefDescription.cadence} · {briefDescription.publisher}</p>
+            <h1 className="mt-6 max-w-[17ch] font-display text-[2.375rem] leading-[1.06] sm:text-[3rem] lg:text-[3.5rem]">{briefDescription.line}</h1>
+            {open.data && <a href="#subscribe" className="btn btn-primary mt-7 lg:hidden">Subscribe, free <span className="arr" aria-hidden="true">↓</span></a>}
+            <p className="mt-7 max-w-prose text-[1.0625rem] leading-relaxed lg:text-[1.125rem]">{briefDescription.intro[0]}</p>
+            <p className="mt-4 max-w-prose text-[0.9375rem] leading-relaxed text-stone">{briefDescription.intro[1]}</p>
           </div>
-          <div className="lg:col-span-5" id="subscribe">
+          <div className="scroll-mt-28 lg:col-span-5" id="subscribe">
             <BriefSubscription />
           </div>
         </div>
