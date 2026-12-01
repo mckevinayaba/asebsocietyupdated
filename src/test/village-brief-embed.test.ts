@@ -109,3 +109,12 @@ describe("presentation and consent", () => {
     expect(code("src/pages/village/Field.tsx")).toMatch(/xl:hidden"><BriefInvite \/>/);
   });
 });
+
+describe("finding The Village Brief in The Village", () => {
+  it("is listed in The Village menu, the Discover tabs and the Village side rail", async () => {
+    const { desktopNav, contextTabsFor } = await import("@/content/navigation");
+    expect(desktopNav.find((g) => g.label === "The Village")?.items.some((i) => i.to === "/newsletter")).toBe(true);
+    expect(contextTabsFor("/newsletter")?.tabs.some((t) => t.to === "/newsletter" && t.label === "The Village Brief")).toBe(true);
+    expect(code("src/components/village/Workspace.tsx")).toMatch(/\{ label: "The Village Brief", to: "\/newsletter" \}/);
+  });
+});
