@@ -1,4 +1,5 @@
 import { BackLink } from "@/components/BackLink";
+import { BriefInvite } from "@/components/village/BriefSubscribe";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useSearchParams } from "@/lib/router";
 import { asset } from "@/lib/asset";
@@ -162,6 +163,7 @@ export function VoiceStoryPage() {
         <div className="mt-10 font-display text-[1.25rem] leading-[1.65] [&_p]:text-ink"><Prose text={story.body} /></div>
         <p className="mt-10 border-l-2 border-signal pl-4 text-[0.875rem] leading-relaxed text-stone">{evidenceLabel[story.evidence_class]}. Published by ASEB Voices after editorial review. Accounts reflect the contributor's own experience and are not independently verified unless stated. The contributor retains ownership of this work.</p>
         <div className="mt-6 border-y border-hairline py-3"><ActionBar item={story} href={`/voices/${story.slug}`} inline /></div>
+        <div className="mt-10"><BriefInvite /></div>
         <section id="responses" className="mt-12 scroll-mt-28" aria-labelledby="voice-responses">
           <h2 id="voice-responses" className="font-display text-[1.75rem]">Responses and corroboration</h2>
           <p className="mt-2 text-[0.9375rem] text-stone">Were you part of this story? Founders, practitioners and institutions can add their perspective. Responses are moderated.</p>

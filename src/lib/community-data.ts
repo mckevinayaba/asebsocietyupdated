@@ -131,3 +131,11 @@ export async function lexiconSuggestionsOpen(): Promise<boolean> {
   if (result.error) return false;
   return result.data === true;
 }
+
+// Whether Village Brief subscriptions are open (migration 0015). Closed whenever it cannot be read,
+// including before the migration is applied.
+export async function villageBriefOpen(): Promise<boolean> {
+  const result = await db().rpc("village_brief_open");
+  if (result.error) return false;
+  return result.data === true;
+}

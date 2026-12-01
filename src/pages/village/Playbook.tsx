@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { BriefInvite } from "@/components/village/BriefSubscribe";
 import { Link, useParams } from "@/lib/router";
 import { getChapter, listChapters, listLexicon, listLive } from "@/lib/community-data";
 import { playbookChapters, products, tagline } from "@/content/products";
@@ -128,6 +129,7 @@ export function PlaybookChapterPage() {
             <ul className="mt-3 flex flex-wrap gap-2">{chapterTerms.map((t) => <li key={t.slug}><Link to={`/playbook/lexicon/${t.slug}`} className="tag hover:border-ink">{t.term}</Link></li>)}</ul>
           </section>
         )}
+        <div className="mt-12"><BriefInvite /></div>
         <section className="mt-14" aria-labelledby="contributions-title">
           <h2 id="contributions-title" className="font-display text-[1.75rem]">Published contributions</h2>
           {!community.available ? <div className="mt-4"><NotYetLive what="Playbook contributions" /></div>

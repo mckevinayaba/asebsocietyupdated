@@ -1,4 +1,5 @@
-import { useMemo } from "react";
+import { Fragment, useMemo } from "react";
+import { BriefInvite } from "@/components/village/BriefSubscribe";
 import { useQuery } from "@tanstack/react-query";
 import { BackLink } from "@/components/BackLink";
 import { Link, useParams, useSearchParams } from "@/lib/router";
@@ -75,7 +76,7 @@ export function FieldPage() {
             </div>
           ) : (
             <EngagementProvider ids={ids}>
-              <div>{items.map((item) => <ContentCard key={item.id} item={item} />)}</div>
+              <div>{items.map((item, i) => <Fragment key={item.id}><ContentCard item={item} />{i === Math.min(5, items.length - 1) && <div className="my-6"><BriefInvite /></div>}</Fragment>)}</div>
             </EngagementProvider>
           )}
       </div>

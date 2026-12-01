@@ -106,6 +106,13 @@
       "when": 1795900000002,
       "tag": "0014_playbook_lexicon",
       "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795900000003,
+      "tag": "0015_village_brief",
+      "breakpoints": true
     }
   ]
 }

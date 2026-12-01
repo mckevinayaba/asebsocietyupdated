@@ -37,6 +37,7 @@ const guidance: Partial<Record<ContentKind, { title: string; body: string }>> = 
   answer: { title: "", body: "Share what you know from experience. Say what worked, what did not, and why." },
   research: { title: "Title of the evidence or publication", body: "Summarise the findings for practitioners." },
   opportunity: { title: "Name of the opportunity", body: "What is offered, who it is for and how to apply." },
+  brief_issue: { title: "Issue title", body: "The web copy of the issue as sent from beehiiv. Use a blank line between paragraphs and \"## \" for a heading. Link to The Field, Voices, the Playbook and the Lexicon rather than repeating them." },
   lexicon_suggestion: { title: "The term", body: "Your suggested wording, correction or contextual variation, and why it would help practitioners." },
 };
 

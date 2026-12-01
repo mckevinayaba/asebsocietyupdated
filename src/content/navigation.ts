@@ -39,6 +39,7 @@ export const desktopNav: NavGroup[] = [
     { label: "State of the Field", to: "/state-of-the-field", note: "Evidence and ecosystem intelligence" },
     { label: "Discover", to: "/discover", note: "Learning, opportunities and events" },
     { label: "Evidence Library", to: "/evidence", note: "Research summarised for practice" },
+    { label: "The Village Brief", to: "/newsletter", note: "The newsletter, every two weeks" },
   ] },
   { label: "Get Involved", to: "/get-involved", items: [
     { label: "Become a member", to: "/join", note: "Apply as a practitioner or organisation" },
@@ -58,7 +59,7 @@ export const primaryTabs: PrimaryTab[] = [
   { key: "home", label: "Home", to: "/", prefixes: [] },
   { key: "explore", label: "Explore", to: "/registry", prefixes: ["/members", "/registry", "/countries", "/country-partners", "/ambassadors", "/field"] },
   { key: "circles", label: "Circles", to: "/communities", prefixes: ["/communities"] },
-  { key: "discover", label: "Discover", to: "/discover", prefixes: ["/discover", "/the-field", "/contribute", "/onboarding", "/community-guidelines", "/playbook", "/voices", "/ask", "/state-of-the-field", "/stories", "/evidence", "/insights", "/framework", "/climate"] },
+  { key: "discover", label: "Discover", to: "/discover", prefixes: ["/discover", "/the-field", "/contribute", "/onboarding", "/community-guidelines", "/playbook", "/voices", "/ask", "/state-of-the-field", "/stories", "/evidence", "/insights", "/framework", "/climate", "/newsletter"] },
   { key: "you", label: "You", to: "/you", prefixes: ["/you", "/app", "/auth", "/secretariat", "/reset-password"] },
 ];
 
@@ -80,7 +81,7 @@ export const contextTabSets: ContextTabSet[] = [
   { id: "explore", label: "Explore", prefixes: ["/members", "/registry", "/countries", "/country-partners", "/ambassadors", "/field"], tabs: [
     { label: "Profiles", to: "/members" }, { label: "Field Registry", to: "/registry" }, { label: "Recognised people", to: "/registry?type=individual" }, { label: "Institutions", to: "/registry?type=organisation" }, { label: "Countries", to: "/countries" }, { label: "Country Partners", to: "/country-partners" }, { label: "Ambassadors", to: "/ambassadors" }, { label: "Roles", to: "/field" },
   ] },
-  { id: "discover", label: "Discover", prefixes: ["/discover", "/playbook", "/voices", "/ask", "/state-of-the-field", "/evidence", "/insights", "/framework", "/climate"], tabs: [
+  { id: "discover", label: "Discover", prefixes: ["/discover", "/playbook", "/voices", "/ask", "/state-of-the-field", "/evidence", "/insights", "/framework", "/climate", "/newsletter"], tabs: [
     { label: "Discover", to: "/discover" }, { label: "The Playbook", to: "/playbook" }, { label: "ASEB Voices", to: "/voices" }, { label: "Ask the Village", to: "/ask" }, { label: "State of the Field", to: "/state-of-the-field" }, { label: "Academy", to: "/learning" }, { label: "Opportunities", to: "/the-field?tab=opportunities" }, { label: "Events", to: "/discover?type=event" },
   ] },
   { id: "you", label: "You", prefixes: ["/you"], tabs: [

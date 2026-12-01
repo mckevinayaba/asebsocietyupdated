@@ -33,6 +33,16 @@
 | Lexicon suggestions are built and tested behind a database gate that stays closed in production | Gate closed by default. Opening requires the Privacy Notice and an Information Officer |
 | Migration numbering: 0013 is the enquiry origin (Part B), so the Lexicon is 0014 | Verified against the journal |
 
+## The Village Brief, approved 1 December 2026
+
+| Decision | Status |
+| --- | --- |
+| The Village Brief plan, with a `/newsletter` page and archive, the Society's own subscribe form sending to beehiiv, inline invitations and a consent record separate from members | Approved. Built behind a closed gate (migration 0015) |
+| Fortnightly to start. Double opt in on. Each issue written in beehiiv and published again on the platform | Approved |
+| Only the Founder can open subscriptions. Sally handles consent, objection, access and deletion requests. A monthly manual check sets `withdrawn_at` | Approved |
+| beehiiv Free plan includes API access. Webhooks and branding removal are Pro only, so emails carry beehiiv branding | Confirmed by the Founder from beehiiv's pricing page |
+| Subscriptions stay closed until the Privacy Notice is approved and an Information Officer is appointed | Approved. Consent wording, the Privacy Notice section, the beehiiv operator terms and the retention period remain open |
+
 ## Decisions taken in implementation, open for review
 
 | Decision | Reason |
