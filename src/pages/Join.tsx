@@ -7,6 +7,7 @@ import { applicationSchema } from "@/lib/intake";
 import { recordBySlug } from "@/content/registry";
 import { useMember } from "@/hooks/use-member";
 import { Button } from "@/components/ui/button";
+import { PrivacyNotice } from "@/components/PolicyNotice";
 
 // Applications are private Cloud intake rows; submission does not confer membership.
 
@@ -207,6 +208,7 @@ export default function Join() {
                 <span className={`mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center border text-[0.75rem] font-bold ${f.code ? "border-ink bg-ink text-ivory" : "border-ink/50"}`} aria-hidden="true">{f.code ? "✓" : ""}</span>
                 <span className="text-[1rem]">I commit to the ASEB Society Code of Practice.</span>
               </label>
+              <PrivacyNotice className="mt-4" />
             </div>
           )}
 

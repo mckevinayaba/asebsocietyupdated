@@ -9,6 +9,7 @@ import { africanCountries } from "@/content/countries";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { fieldError, prepareEnquiry, type Field, type EnquirySource } from "@/lib/eoi";
+import { PrivacyNotice } from "@/components/PolicyNotice";
 export type { Field } from "@/lib/eoi";
 
 type Props = { source: EnquirySource; fields: Field[]; consent: string; submitLabel: string; done: { title: string; body: string } };
@@ -118,7 +119,7 @@ export function EoiForm({ source, fields, consent, submitLabel, done }: Props) {
         <span className="text-[0.9375rem] leading-relaxed">{consent}</span>
       </label>
       <div className="mt-10 flex flex-col gap-4 border-t border-hairline pt-8 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[0.8125rem] text-stone">Your details are used only to assess this expression of interest, under POPIA.</p>
+        <div><p className="text-[0.8125rem] text-stone">Your details are used only to assess this expression of interest, under POPIA.</p><PrivacyNotice className="mt-1" /></div>
          <Button type="submit" className="btn btn-primary h-auto whitespace-normal">{saving ? "Sending…" : submitLabel} <span className="arr" aria-hidden="true">→</span></Button>
       </div>
       {tried && !ok && <p className="mt-4 text-[0.875rem] text-ember">Complete the required fields and the declaration to continue.</p>}

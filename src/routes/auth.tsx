@@ -6,6 +6,7 @@ import { Link } from "@/lib/router";
 import { BackLink } from "@/components/BackLink";
 import { useMember } from "@/hooks/use-member";
 import { safeRedirect } from "@/content/navigation";
+import { PrivacyNotice } from "@/components/PolicyNotice";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (search: Record<string, unknown>): { mode?: "signup"; redirect?: string } => ({
@@ -63,6 +64,7 @@ function AuthPage() {
       {mode !== "forgot" && <label className="block"><span className="field-label">Password</span><input required type="password" minLength={8} maxLength={128} autoComplete={mode === "signup" ? "new-password" : "current-password"} className="field-input" value={password} onChange={(event) => setPassword(event.target.value)} /></label>}
       {error && <p className="text-sm text-ember" role="alert">{error}</p>}{notice && <p className="text-sm text-stone" role="status">{notice}</p>}
       <Button type="submit" disabled={busy} className="btn btn-primary h-auto w-full">{busy ? "Please wait…" : mode === "signup" ? "Create account" : mode === "forgot" ? "Send reset link" : "Sign in"} →</Button>
+      {mode === "signup" && <PrivacyNotice />}
     </form>
     <div className="mt-6 flex flex-wrap justify-between gap-3"><Button variant="link" onClick={() => { setMode(mode === "signup" ? "signin" : "signup"); setError(""); setNotice(""); }}>{mode === "signup" ? "Already have an account? Sign in" : "Create an account"}</Button><Button variant="link" onClick={() => { setMode(mode === "forgot" ? "signin" : "forgot"); setError(""); setNotice(""); }}>{mode === "forgot" ? "Back to sign in" : "Forgot password?"}</Button></div>
     <p className="mt-8 text-sm text-stone">Use the same email as your membership application to see its review status. Membership approval remains with the Secretariat. <Link to="/join" className="underline underline-offset-4">Apply to join the Society</Link>.</p>

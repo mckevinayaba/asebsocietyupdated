@@ -1,5 +1,7 @@
 # Legal and policy drafts
 
+**2 December 2026:** the four policies now live in `src/content/policies.ts` and render at `/privacy`, `/terms`, `/contributor-terms` and `/editorial-policy`. That file is now the source of truth, and the drafts below are kept for history. Each page says it is a draft for review, stays out of search engines and is linked from nowhere until its approval date is set and its open items are closed. `src/test/legal-policies.test.ts` enforces this.
+
 Every document in this folder is a **draft for review**. None has been approved by the Board, reviewed by a qualified South African legal practitioner, or published on the platform. Nothing here should be described publicly as the Society's policy until it is approved.
 
 | Document | Purpose | Status |

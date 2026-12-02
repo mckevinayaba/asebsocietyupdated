@@ -30,7 +30,7 @@ export default function Sdgs() {
           <ol className="mt-8 border-t border-ink">
             {list.map((s) => (
               <li key={s.n} className="grid gap-3 border-b border-hairline py-7 lg:grid-cols-12 lg:items-baseline lg:gap-10">
-                <span className={`numeral text-[2.5rem] leading-none lg:col-span-1 ${s.primary ? "text-ember" : "text-ink/40"}`}>{s.n}</span>
+                <span className={`numeral text-[2.5rem] leading-none lg:col-span-1 ${s.primary ? "text-ember" : "text-stone"}`}>{s.n}</span>
                 <h2 className="font-display text-[1.5rem] leading-tight lg:col-span-4">{s.name}{s.primary && <span className="ml-3 align-middle text-eyebrow font-semibold uppercase text-umber">Primary</span>}</h2>
                 <p className="text-[1rem] leading-relaxed lg:col-span-4">{s.how}</p>
                 <p className="text-[0.875rem] text-stone lg:col-span-3"><span className="block text-eyebrow font-semibold uppercase">Condition</span>{s.condition}</p>

@@ -21,6 +21,10 @@ const products = readFileSync(path.join(root, "src/content/products.ts"), "utf8"
 const playbookSlugs = [...products.matchAll(/\{ slug: "([a-z0-9-]+)", title:/g)].map((m) => m[1]);
 const illustrated = readFileSync(path.join(root, "src/content/illustrated.ts"), "utf8");
 const illustratedSlugs = [...illustrated.matchAll(/slug: "([a-z0-9-]+)"/g)].map((m) => m[1]);
+// Policies are listed only once approved. Reads the approval register in src/content/policies.ts.
+const policiesSource = readFileSync(path.join(root, "src/content/policies.ts"), "utf8");
+const approvalBlock = policiesSource.match(/policyApprovals[^{]*\{([^}]*)\}/)?.[1] ?? "";
+const approvedPolicyPaths = [...approvalBlock.matchAll(/"([a-z-]+)":\s*"\d{4}-\d{2}-\d{2}"/g)].map((m) => `/${m[1]}`);
 const registry = JSON.parse(readFileSync(path.join(root, "src/content/registry.json"), "utf8"));
 const field = readFileSync(path.join(root, "src/content/field.ts"), "utf8");
 const constituencies = [...field.matchAll(/slug: "([a-z-]+)",\n\s+n?/g)].map((m) => m[1]).filter((s) => ["practitioners", "support-institutions", "capital-market-builders", "systems-builders"].includes(s));
@@ -34,6 +38,7 @@ const paths = [
   "/countries/mayotte",
   ...playbookSlugs.map((slug) => `/playbook/${slug}`),
   ...registry.map((record) => `/registry/${record.slug}`),
+  ...approvedPolicyPaths,
 ];
 const escape = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(paths)].map((p) => `  <url><loc>${escape(origin + p)}</loc></url>`).join("\n")}\n</urlset>\n`;
