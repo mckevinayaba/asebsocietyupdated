@@ -1,4 +1,5 @@
 import { Link } from "@/lib/router";
+import { IllustratedCard } from "@/components/illustrated/IllustratedCard";
 import { statements } from "@/content/site";
 import { ActivityExplorer } from "@/components/proposition/ActivityExplorer";
 import { additionality, continuityRisks } from "@/content/proposition";
@@ -47,6 +48,7 @@ export default function WhyAseb() {
           </div>
           <ul className="flex flex-wrap content-start gap-2 lg:col-span-6 lg:col-start-7">{supportSystem.map((s) => <li key={s} className="tag bg-ivory text-[0.875rem]">{s}</li>)}</ul>
         </div>
+        <div className="wrap mt-14"><IllustratedCard slug="the-invisible-roots" layout="band" /></div>
       </section>
 
       <section className="section" aria-labelledby="activity-title">

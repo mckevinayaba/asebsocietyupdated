@@ -1,4 +1,5 @@
 import { Link } from "@/lib/router";
+import { IllustratedCard } from "@/components/illustrated/IllustratedCard";
 import { BriefInvite } from "@/components/village/BriefSubscribe";
 import { asset } from "@/lib/asset";
 import { Btn, TLink } from "@/components/Arrow";
@@ -86,7 +87,8 @@ export default function Home() {
               {supportSystem.map((item) => <li key={item} className="flex items-center gap-2"><span className="status-dot bg-teal/50" aria-hidden="true" />{item}</li>)}
             </ul>
           </div>
-          <ol className="border-t border-ink lg:col-span-6 lg:col-start-7">
+          <div className="lg:col-span-6 lg:col-start-7">
+          <ol className="border-t border-ink">
             {publishedEvidence.map((item) => (
               <li key={item.figure} className="reveal grid gap-3 border-b border-hairline py-7 sm:grid-cols-[minmax(0,11rem)_1fr] sm:gap-8">
                 <p className="numeral text-[2.5rem] leading-none text-ember lg:text-[3rem]">{item.figure}</p>
@@ -98,6 +100,8 @@ export default function Home() {
             ))}
             <li className="py-6 text-[0.9375rem] leading-relaxed text-stone">Capital, policy and talent all matter. Each depends on the people and institutions who connect them. That layer is the least funded and the least visible.</li>
           </ol>
+          <IllustratedCard slug="same-seeds-different-soil" className="mt-10 max-w-[30rem]" />
+          </div>
         </div>
       </section>
 
@@ -155,6 +159,7 @@ export default function Home() {
               <Btn to="/country-partners" variant="line">Become a Country Partner</Btn>
             </div>
             <div className="mt-5"><TLink to="/ambassadors">Apply as an Ambassador</TLink></div>
+            <IllustratedCard slug="the-village-orchestra" className="mt-12 hidden max-w-[30rem] lg:block" />
           </div>
           <div className="min-w-0 lg:col-span-6 lg:col-start-7"><ContinentalField /></div>
         </div>

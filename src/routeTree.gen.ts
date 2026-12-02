@@ -59,6 +59,8 @@ import { Route as SiteCountriesIndexRouteImport } from './routes/_site.countries
 import { Route as SiteCountriesSlugRouteImport } from './routes/_site.countries.$slug'
 import { Route as SiteFieldIndexRouteImport } from './routes/_site.field.index'
 import { Route as SiteFieldSlugRouteImport } from './routes/_site.field.$slug'
+import { Route as SiteIllustratedIndexRouteImport } from './routes/_site.illustrated.index'
+import { Route as SiteIllustratedSlugRouteImport } from './routes/_site.illustrated.$slug'
 import { Route as SiteMembersIndexRouteImport } from './routes/_site.members.index'
 import { Route as SiteMembersIdRouteImport } from './routes/_site.members.$id'
 import { Route as SiteNewsletterIndexRouteImport } from './routes/_site.newsletter.index'
@@ -331,6 +333,16 @@ const SiteFieldSlugRoute = SiteFieldSlugRouteImport.update({
   path: '/field/$slug',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteIllustratedIndexRoute = SiteIllustratedIndexRouteImport.update({
+  id: '/illustrated/',
+  path: '/illustrated/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteIllustratedSlugRoute = SiteIllustratedSlugRouteImport.update({
+  id: '/illustrated/$slug',
+  path: '/illustrated/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteMembersIndexRoute = SiteMembersIndexRouteImport.update({
   id: '/members/',
   path: '/members/',
@@ -490,6 +502,7 @@ export interface FileRoutesByFullPath {
   '/ask/$slug': typeof SiteAskSlugRoute
   '/countries/$slug': typeof SiteCountriesSlugRoute
   '/field/$slug': typeof SiteFieldSlugRoute
+  '/illustrated/$slug': typeof SiteIllustratedSlugRoute
   '/members/$id': typeof SiteMembersIdRoute
   '/newsletter/$slug': typeof SiteNewsletterSlugRoute
   '/newsletter/privacy': typeof SiteNewsletterPrivacyRoute
@@ -503,6 +516,7 @@ export interface FileRoutesByFullPath {
   '/ask/': typeof SiteAskIndexRoute
   '/countries/': typeof SiteCountriesIndexRoute
   '/field/': typeof SiteFieldIndexRoute
+  '/illustrated/': typeof SiteIllustratedIndexRoute
   '/members/': typeof SiteMembersIndexRoute
   '/newsletter/': typeof SiteNewsletterIndexRoute
   '/playbook/': typeof SitePlaybookIndexRoute
@@ -562,6 +576,7 @@ export interface FileRoutesByTo {
   '/ask/$slug': typeof SiteAskSlugRoute
   '/countries/$slug': typeof SiteCountriesSlugRoute
   '/field/$slug': typeof SiteFieldSlugRoute
+  '/illustrated/$slug': typeof SiteIllustratedSlugRoute
   '/members/$id': typeof SiteMembersIdRoute
   '/newsletter/$slug': typeof SiteNewsletterSlugRoute
   '/newsletter/privacy': typeof SiteNewsletterPrivacyRoute
@@ -575,6 +590,7 @@ export interface FileRoutesByTo {
   '/ask': typeof SiteAskIndexRoute
   '/countries': typeof SiteCountriesIndexRoute
   '/field': typeof SiteFieldIndexRoute
+  '/illustrated': typeof SiteIllustratedIndexRoute
   '/members': typeof SiteMembersIndexRoute
   '/newsletter': typeof SiteNewsletterIndexRoute
   '/playbook': typeof SitePlaybookIndexRoute
@@ -637,6 +653,7 @@ export interface FileRoutesById {
   '/_site/ask/$slug': typeof SiteAskSlugRoute
   '/_site/countries/$slug': typeof SiteCountriesSlugRoute
   '/_site/field/$slug': typeof SiteFieldSlugRoute
+  '/_site/illustrated/$slug': typeof SiteIllustratedSlugRoute
   '/_site/members/$id': typeof SiteMembersIdRoute
   '/_site/newsletter/$slug': typeof SiteNewsletterSlugRoute
   '/_site/newsletter/privacy': typeof SiteNewsletterPrivacyRoute
@@ -650,6 +667,7 @@ export interface FileRoutesById {
   '/_site/ask/': typeof SiteAskIndexRoute
   '/_site/countries/': typeof SiteCountriesIndexRoute
   '/_site/field/': typeof SiteFieldIndexRoute
+  '/_site/illustrated/': typeof SiteIllustratedIndexRoute
   '/_site/members/': typeof SiteMembersIndexRoute
   '/_site/newsletter/': typeof SiteNewsletterIndexRoute
   '/_site/playbook/': typeof SitePlaybookIndexRoute
@@ -711,6 +729,7 @@ export interface FileRouteTypes {
     | '/ask/$slug'
     | '/countries/$slug'
     | '/field/$slug'
+    | '/illustrated/$slug'
     | '/members/$id'
     | '/newsletter/$slug'
     | '/newsletter/privacy'
@@ -724,6 +743,7 @@ export interface FileRouteTypes {
     | '/ask/'
     | '/countries/'
     | '/field/'
+    | '/illustrated/'
     | '/members/'
     | '/newsletter/'
     | '/playbook/'
@@ -783,6 +803,7 @@ export interface FileRouteTypes {
     | '/ask/$slug'
     | '/countries/$slug'
     | '/field/$slug'
+    | '/illustrated/$slug'
     | '/members/$id'
     | '/newsletter/$slug'
     | '/newsletter/privacy'
@@ -796,6 +817,7 @@ export interface FileRouteTypes {
     | '/ask'
     | '/countries'
     | '/field'
+    | '/illustrated'
     | '/members'
     | '/newsletter'
     | '/playbook'
@@ -857,6 +879,7 @@ export interface FileRouteTypes {
     | '/_site/ask/$slug'
     | '/_site/countries/$slug'
     | '/_site/field/$slug'
+    | '/_site/illustrated/$slug'
     | '/_site/members/$id'
     | '/_site/newsletter/$slug'
     | '/_site/newsletter/privacy'
@@ -870,6 +893,7 @@ export interface FileRouteTypes {
     | '/_site/ask/'
     | '/_site/countries/'
     | '/_site/field/'
+    | '/_site/illustrated/'
     | '/_site/members/'
     | '/_site/newsletter/'
     | '/_site/playbook/'
@@ -1247,6 +1271,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteFieldSlugRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/illustrated/': {
+      id: '/_site/illustrated/'
+      path: '/illustrated'
+      fullPath: '/illustrated/'
+      preLoaderRoute: typeof SiteIllustratedIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/illustrated/$slug': {
+      id: '/_site/illustrated/$slug'
+      path: '/illustrated/$slug'
+      fullPath: '/illustrated/$slug'
+      preLoaderRoute: typeof SiteIllustratedSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/members/': {
       id: '/_site/members/'
       path: '/members'
@@ -1458,6 +1496,7 @@ interface SiteRouteChildren {
   SiteAskSlugRoute: typeof SiteAskSlugRoute
   SiteCountriesSlugRoute: typeof SiteCountriesSlugRoute
   SiteFieldSlugRoute: typeof SiteFieldSlugRoute
+  SiteIllustratedSlugRoute: typeof SiteIllustratedSlugRoute
   SiteMembersIdRoute: typeof SiteMembersIdRoute
   SiteNewsletterSlugRoute: typeof SiteNewsletterSlugRoute
   SiteNewsletterPrivacyRoute: typeof SiteNewsletterPrivacyRoute
@@ -1471,6 +1510,7 @@ interface SiteRouteChildren {
   SiteAskIndexRoute: typeof SiteAskIndexRoute
   SiteCountriesIndexRoute: typeof SiteCountriesIndexRoute
   SiteFieldIndexRoute: typeof SiteFieldIndexRoute
+  SiteIllustratedIndexRoute: typeof SiteIllustratedIndexRoute
   SiteMembersIndexRoute: typeof SiteMembersIndexRoute
   SiteNewsletterIndexRoute: typeof SiteNewsletterIndexRoute
   SitePlaybookIndexRoute: typeof SitePlaybookIndexRoute
@@ -1522,6 +1562,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteAskSlugRoute: SiteAskSlugRoute,
   SiteCountriesSlugRoute: SiteCountriesSlugRoute,
   SiteFieldSlugRoute: SiteFieldSlugRoute,
+  SiteIllustratedSlugRoute: SiteIllustratedSlugRoute,
   SiteMembersIdRoute: SiteMembersIdRoute,
   SiteNewsletterSlugRoute: SiteNewsletterSlugRoute,
   SiteNewsletterPrivacyRoute: SiteNewsletterPrivacyRoute,
@@ -1535,6 +1576,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteAskIndexRoute: SiteAskIndexRoute,
   SiteCountriesIndexRoute: SiteCountriesIndexRoute,
   SiteFieldIndexRoute: SiteFieldIndexRoute,
+  SiteIllustratedIndexRoute: SiteIllustratedIndexRoute,
   SiteMembersIndexRoute: SiteMembersIndexRoute,
   SiteNewsletterIndexRoute: SiteNewsletterIndexRoute,
   SitePlaybookIndexRoute: SitePlaybookIndexRoute,
