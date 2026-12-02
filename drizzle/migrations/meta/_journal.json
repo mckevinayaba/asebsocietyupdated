@@ -127,6 +127,13 @@
       "when": 1796160473729,
       "tag": "0017_apply_pending_0013_to_0016",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796200000000,
+      "tag": "0018_profiles_multiple_field_roles",
+      "breakpoints": true
     }
   ]
 }
