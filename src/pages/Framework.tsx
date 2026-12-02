@@ -3,6 +3,7 @@ import { statements } from "@/content/site";
 import { aeeiCredit } from "@/content/evidence";
 import { PageHero, SectionHead } from "@/components/PageHero";
 import { Btn, TLink } from "@/components/Arrow";
+import { IllustratedCard } from "@/components/illustrated/IllustratedCard";
 
 export default function Framework() {
   return (
@@ -72,6 +73,7 @@ export default function Framework() {
           <p className="mt-6 max-w-3xl text-[0.8125rem] leading-relaxed text-stone">
             {aeeiCredit} The alignment is ASEB Society's own reading and is offered for review by the index authors before it is published as an ASEB Society standard.
           </p>
+          <IllustratedCard slug="all-the-ingredients" layout="band" className="mt-16" />
         </div>
       </section>
 

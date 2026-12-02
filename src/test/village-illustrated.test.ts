@@ -51,6 +51,7 @@ describe("The Village Illustrated", () => {
     expect(read("src/pages/Home.tsx")).toMatch(/IllustratedCard slug="more-than-its-tallest-trees" dark/);
     expect(read("src/components/proposition/ContinuityStory.tsx")).toMatch(/IllustratedCard slug="the-dusty-report"/);
     expect(read("src/pages/WhyAseb.tsx")).toMatch(/IllustratedCard slug="the-invisible-roots" layout="band"/);
+    expect(read("src/pages/Framework.tsx")).toMatch(/IllustratedCard slug="all-the-ingredients" layout="band"/);
   });
 
   it("lists the collection and each piece in the sitemap", () => {
