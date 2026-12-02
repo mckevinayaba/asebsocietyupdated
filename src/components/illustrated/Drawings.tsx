@@ -364,6 +364,71 @@ export function ADirectoryIsNotAMap() {
   );
 }
 
+// One person, many roles. The same person, in the same sand-coloured top, appears three times:
+// asking for advice, mentoring someone newer, and investing in another founder.
+export function OnePersonManyRoles() {
+  const label = { fill: "currentColor", stroke: "none", textAnchor: "middle" as const, style: { fontFamily: "inherit" } };
+  return (
+    <svg viewBox="0 0 400 260" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {[[70, "Yesterday", "a founder asking for advice"], [200, "Today", "a mentor to someone newer"], [330, "Tomorrow", "an investor in others"]].map(([x, when, what]) => (
+        <g key={when as string}>
+          <text x={x as number} y="30" {...label} fontSize={10} fontWeight={600}>{when as string}</text>
+          <text x={x as number} y="246" {...label} fontSize={8.5}>{what as string}</text>
+        </g>
+      ))}
+      {/* Yesterday: asking a question */}
+      <Person x={70} y={148} s={1.2} arms="forward" fill={sand} />
+      <path d="M86 118 Q86 100 104 100 H120 Q132 100 132 112 Q132 124 120 124 H100 L92 132 L94 124 Q86 124 86 118 Z" />
+      <text x="109" y="117" {...label} fontSize={13} fontWeight={600} fill={signal}>?</text>
+      {/* Today: mentoring someone newer */}
+      <Person x={184} y={148} s={1.2} arms="forward" fill={sand} />
+      <Person x={226} y={166} s={0.9} />
+      <path d="M150 112 Q150 98 164 98 H178 Q186 98 186 106 Q186 114 178 114 H172 L176 122 L164 114 Q150 114 150 112 Z" />
+      <path d="M160 106 H176" stroke={signal} />
+      {/* Tomorrow: investing in another founder */}
+      <Person x={318} y={148} s={1.2} arms="forward" fill={sand} />
+      <Person x={360} y={166} s={0.9} />
+      <circle cx={340} cy={186} r={6} fill={signal} stroke="none" />
+      <path d="M337 186 H343" stroke="var(--color-ivory)" strokeWidth={1.2} />
+      {/* The path between roles */}
+      <path d="M110 206 Q133 192 156 206" stroke={teal} />
+      <path d="M150 200 L156 206 L148 209" stroke={teal} />
+      <path d="M244 206 Q267 192 290 206" stroke={teal} />
+      <path d="M284 200 L290 206 L282 209" stroke={teal} />
+      <path d="M20 222 H380" />
+    </svg>
+  );
+}
+
+// The most important chair in the room is empty. A workshop designs support for entrepreneurs,
+// and the chair with the entrepreneur's name card has nobody in it.
+export function TheEmptyChair() {
+  const label = { fill: "currentColor", stroke: "none", textAnchor: "middle" as const, style: { fontFamily: "inherit" } };
+  return (
+    <svg viewBox="0 0 400 260" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* The whiteboard */}
+      <rect x="112" y="18" width="176" height="52" fill="var(--color-ivory)" />
+      <text x="200" y="38" {...label} fontSize={9} fontWeight={600}>What entrepreneurs need</text>
+      <path d="M134 50 H266 M134 60 H232" stroke={sand} />
+      {/* Chair backs */}
+      {[86, 152, 236, 306].map((x) => <path key={x} d={`M${x - 17} 168 V124 Q${x - 17} 114 ${x - 8} 114 H${x + 8} Q${x + 17} 114 ${x + 17} 124 V168`} fill="var(--color-ivory)" />)}
+      {/* Three people talking about entrepreneurs */}
+      <Person x={86} y={126} arms="forward" fill={teal} />
+      <Person x={152} y={126} arms="forward" fill={sand} />
+      <Person x={236} y={126} arms="forward" fill={umber} />
+      <path d="M100 106 Q100 94 114 94 H128 Q136 94 136 102 Q136 110 128 110 H110 L104 116 Z" />
+      <path d="M248 106 Q248 94 262 94 H276 Q284 94 284 102 Q284 110 276 110 H258 L252 116 Z" />
+      {/* The table hides everyone's legs */}
+      <path d="M40 168 H360 V194 H40 Z" fill="var(--color-ivory)" />
+      <path d="M58 194 V226 M342 194 V226" />
+      {/* The empty chair's name card */}
+      <path d="M270 168 L276 150 H336 L342 168 Z" fill="var(--color-ivory)" stroke={signal} />
+      <text x="306" y="163" {...label} fontSize={8} fontWeight={600} fill={signal}>Entrepreneur</text>
+      <path d="M20 226 H380" />
+    </svg>
+  );
+}
+
 export const drawings: Record<string, ComponentType> = {
   "same-seeds-different-soil": SameSeedsDifferentSoil,
   "the-dusty-report": TheDustyReport,
@@ -372,4 +437,6 @@ export const drawings: Record<string, ComponentType> = {
   "more-than-its-tallest-trees": MoreThanItsTallestTrees,
   "all-the-ingredients": AllTheIngredients,
   "a-directory-is-not-a-map": ADirectoryIsNotAMap,
+  "one-person-many-roles": OnePersonManyRoles,
+  "the-empty-chair": TheEmptyChair,
 };

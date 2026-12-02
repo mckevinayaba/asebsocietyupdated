@@ -7,6 +7,7 @@ import { statements } from "@/content/site";
 import { PageHero } from "@/components/PageHero";
 import { Btn, TLink } from "@/components/Arrow";
 import NotFound from "./NotFound";
+import { IllustratedCard } from "@/components/illustrated/IllustratedCard";
 
 // Maps each role to the award names used across editions in the Registry.
 const awardPatterns: Record<string, RegExp> = {
@@ -67,6 +68,7 @@ export function FieldIndex() {
               </ul>
             </div>
           ))}
+          <IllustratedCard slug="one-person-many-roles" layout="band" />
         </div>
       </section>
     </>

@@ -123,6 +123,38 @@ export const illustratedPieces: IllustratedPiece[] = [
       { label: "Roles in the field", to: "/field" },
     ],
   },
+  {
+    slug: "one-person-many-roles",
+    number: "12",
+    title: "One person, many roles",
+    caption: "One person. Many roles. One ecosystem.",
+    lesson: [
+      "Yesterday, a founder asking for advice. Today, a mentor to someone newer. Tomorrow, perhaps an investor in the next generation. People in an ecosystem rarely hold one role for long, and many hold several at once.",
+      "That movement is one of an ecosystem's greatest strengths. People carry knowledge, trust and relationships with them as they change roles and move between institutions. An ecosystem that sorts people into fixed boxes loses much of that value.",
+      "Ecosystem building makes those transitions easier: recognising the different ways people contribute, and making room for them to give back in a new role. It is why a profile on ASEB Society can hold more than one role in the field.",
+    ],
+    alt: "Three scenes along one line, labelled yesterday, today and tomorrow. The same person, in the same sand-coloured top, first asks a question, then mentors a smaller figure, and then offers a coin to another founder. Arrows lead from one scene to the next.",
+    links: [
+      { label: "Roles in the field", to: "/field" },
+      { label: "Professional profiles", to: "/members" },
+    ],
+  },
+  {
+    slug: "the-empty-chair",
+    number: "13",
+    title: "The empty chair",
+    caption: "The most important chair in the room is empty.",
+    lesson: [
+      "Everyone has an opinion about what entrepreneurs need. Programmes, policies and research agendas are often designed in rooms where the people they are meant for are not present.",
+      "The results can look sensible on paper and still miss what founders actually face: the cost of getting to a workshop, the timing of a harvest, the paperwork that takes longer than the business can wait. Those details rarely reach a room that has not asked.",
+      "Good ecosystem building starts by understanding the problem before designing the programme. It means asking entrepreneurs directly, in the places where they work, and keeping a seat for them while decisions are made.",
+    ],
+    alt: "Three people sit at a long table in front of a whiteboard titled what entrepreneurs need, talking. A fourth chair at the end of the table is empty. In front of it, a name card reads entrepreneur.",
+    links: [
+      { label: "ASEB Field Lab", to: "/field-lab" },
+      { label: "Ask the Village", to: "/ask" },
+    ],
+  },
 ];
 
 export const illustratedBySlug = (slug: string) => illustratedPieces.find((p) => p.slug === slug);
