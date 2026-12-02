@@ -19,6 +19,7 @@ import { standing } from "@/content/proposition";
 import { pillars } from "@/content/pillars";
 import { summit2026, speakers } from "@/content/summit";
 import { registry, regions } from "@/content/registry";
+import { profileFieldRoles } from "@/lib/field-roles";
 
 // Member app. Mobile first: the global bottom navigation stays in place after sign in, and the
 // member sections become contextual tabs at the top. On desktop the same sections form a left rail.
@@ -75,7 +76,7 @@ function HomeTab({ name, role, country, edit, applications }: { name: string; ro
           <Label>Your record</Label>
           <span className="text-[0.75rem] font-semibold text-ember">Account profile</span>
         </div>
-        <p className="mt-4 text-[0.9375rem] leading-relaxed">{roleBySlug(role)?.role || "Primary role not selected"}{country ? ` · ${country}` : ""}</p>
+        <p className="mt-4 text-[0.9375rem] leading-relaxed">{role || "Roles in the field not selected"}{country ? ` · ${country}` : ""}</p>
         <Button onClick={edit} className="btn btn-primary h-auto mt-5 min-h-[44px] w-full sm:w-auto">Edit profile <span className="arr" aria-hidden="true">→</span></Button>
         <Link to="/registry/submit" className="tlink mt-5 block w-fit">Submit evidence of practice →</Link>
       </Card>
@@ -244,7 +245,7 @@ export default function AppShell() {
   const fetchAccess = useServerFn(getMyAccess);
   const access = useQuery({ queryKey: ["my-access", user?.id], queryFn: () => fetchAccess(), staleTime: 60_000 });
   const profile = data.profile;
-  const body = editing ? <MemberProfile profile={profile} close={() => setEditing(false)} /> : { home: <HomeTab applications={data.applications} name={profile?.name || ""} role={profile?.primary_role || ""} country={profile?.country || ""} edit={() => setEditing(true)} />, circles: <CirclesTab joined={data.circles} toggle={async (key, join) => { await changeCircle({ data: { key, join } }); await queryClient.invalidateQueries({ queryKey: ["member-data"] }); }} />, academy: <AcademyTab />, fieldlab: <FieldLabTab />, summit: <SummitTab /> }[tab];
+  const body = editing ? <MemberProfile profile={profile} close={() => setEditing(false)} /> : { home: <HomeTab applications={data.applications} name={profile?.name || ""} role={profileFieldRoles(profile ?? {}).map((slug) => roleBySlug(slug)?.role ?? slug).join(", ")} country={profile?.country || ""} edit={() => setEditing(true)} />, circles: <CirclesTab joined={data.circles} toggle={async (key, join) => { await changeCircle({ data: { key, join } }); await queryClient.invalidateQueries({ queryKey: ["member-data"] }); }} />, academy: <AcademyTab />, fieldlab: <FieldLabTab />, summit: <SummitTab /> }[tab];
 
   return (
     <div className="min-h-screen bg-ivory">
@@ -263,7 +264,7 @@ export default function AppShell() {
           </div>
         </div>
         <div className="border-t border-hairline bg-sand/40 px-5 py-2 text-center text-[0.75rem] text-ink/80">
-          {profile?.country && profile?.primary_role ? "Your ASEB Society account · membership is reviewed separately." : "Complete your profile to add your country and primary role."}
+          {profile?.country && profile?.primary_role ? "Your ASEB Society account · membership is reviewed separately." : "Complete your profile to add your country and your roles in the field."}
         </div>
         <nav aria-label="Member sections" className="no-scrollbar flex h-11 gap-6 overflow-x-auto border-t border-hairline px-5 lg:hidden">
           {tabs.map((t) => (

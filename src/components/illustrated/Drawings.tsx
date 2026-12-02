@@ -267,10 +267,58 @@ export function MoreThanItsTallestTrees() {
   );
 }
 
+// Having all the ingredients does not mean you have a cake. The ingredients are the institutions
+// a city already has. The recipe card, how they work together, is blank.
+export function AllTheIngredients() {
+  const label = { fontSize: 8.5, fill: "currentColor", stroke: "none", textAnchor: "middle" as const, style: { fontFamily: "inherit" } };
+  return (
+    <svg viewBox="0 0 400 260" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* The recipe card, titled but blank */}
+      <g transform="rotate(-4 200 64)">
+        <rect x="150" y="28" width="104" height="70" fill="var(--color-ivory)" />
+        <text x="202" y="46" {...label} fontSize={8.5} fontWeight={600}>How they work together</text>
+        <path d="M162 60 H242 M162 72 H242 M162 84 H222" stroke={sand} strokeDasharray="3 4" />
+      </g>
+      {/* A university: a jar of seeds */}
+      <rect x="38" y="144" width="28" height="8" rx="2" />
+      <path d="M34 214 V160 Q34 152 42 152 H62 Q70 152 70 160 V214 Z" />
+      {[[42, 200], [50, 205], [58, 199], [62, 207], [46, 192], [56, 190], [44, 182], [60, 184]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={2.6} fill={sand} stroke="none" />)}
+      {/* Investors: a bowl of coins */}
+      <path d="M86 196 H138 Q134 214 112 214 Q90 214 86 196 Z" />
+      {[[98, 192], [110, 190], [122, 192], [104, 186], [116, 186]].map(([x, y]) => <ellipse key={`${x}-${y}`} cx={x} cy={y} rx={6} ry={2.4} fill={signal} stroke="none" />)}
+      {/* An innovation hub: a bag of flour */}
+      <path d="M154 214 L156 150 L162 144 H188 L194 150 L196 214 Z" />
+      <path d="M156 150 H194" />
+      <path d="M166 176 Q175 170 184 176" stroke={umber} />
+      {/* An accelerator: a box of eggs with its lid open */}
+      <path d="M208 196 L214 172 H268 L262 196" />
+      <path d="M208 214 V196 H262 V214 Z" />
+      {[218, 235, 252].map((x) => <ellipse key={x} cx={x} cy={189} rx={6} ry={8} fill="var(--color-ivory)" />)}
+      {/* Talented founders: a bottle */}
+      <path d="M280 214 V170 Q280 160 286 156 V140 H294 V156 Q300 160 300 170 V214 Z" />
+      <path d="M281 186 H299 V213 H281 Z" fill={teal} fillOpacity={0.25} stroke="none" />
+      {/* The empty cake stand, holding only the outline of a cake */}
+      <path d="M318 172 H392" />
+      <path d="M355 172 V206" />
+      <path d="M338 214 Q355 202 372 214" />
+      <path d="M326 170 V134 Q355 120 384 134 V170" stroke={signal} strokeDasharray="4 4" />
+      <text x="355" y="160" {...label} fontSize={22} fill={signal} fontWeight={600}>?</text>
+      {/* The counter */}
+      <path d="M10 214 H390" />
+      <text x="52" y="230" {...label}>a university</text>
+      <text x="112" y="244" {...label}>investors</text>
+      <text x="175" y="230" {...label}>an innovation hub</text>
+      <text x="235" y="244" {...label}>an accelerator</text>
+      <text x="290" y="230" {...label}>talented founders</text>
+    </svg>
+  );
+}
+
 export const drawings: Record<string, ComponentType> = {
   "same-seeds-different-soil": SameSeedsDifferentSoil,
   "the-dusty-report": TheDustyReport,
   "the-invisible-roots": TheInvisibleRoots,
   "the-village-orchestra": TheVillageOrchestra,
   "more-than-its-tallest-trees": MoreThanItsTallestTrees,
+  "all-the-ingredients": AllTheIngredients,
 };

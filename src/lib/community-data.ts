@@ -5,6 +5,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { toBriefMode, type BriefMode } from "@/lib/brief/brief";
 import { isMissingBackend, publicColumns, type Author, type ContentKind, type ContentRow, type Engagement } from "@/lib/community";
+import { fieldRolesMissing, profileFieldRoles } from "@/lib/field-roles";
 
 // The community tables are added by migration 0007. Until Lovable regenerates the database types,
 // they are reached through an untyped view of the same client. Row level security is unchanged.
@@ -79,9 +80,15 @@ export async function communityMode(): Promise<"pre_moderated" | "automated"> {
   return check<string>(result) === "automated" ? "automated" : "pre_moderated";
 }
 
-export type PublicProfile = { id: string; name: string; headline: string; primary_role: string; organisation: string; country: string; countries_of_operation: string[]; expertise: string[]; bio: string; links: string[] };
-export async function publicProfiles(options: { ids?: string[]; search?: string; limit?: number } = {}): Promise<PublicProfile[]> {
-  return check<PublicProfile[]>(await db().rpc("public_profiles", { ids: options.ids ?? null, search: options.search || null, max_rows: options.limit ?? 40 })) ?? [];
+export type PublicProfile = { id: string; name: string; headline: string; primary_role: string; field_roles: string[]; organisation: string; country: string; countries_of_operation: string[]; expertise: string[]; bio: string; links: string[] };
+export async function publicProfiles(options: { ids?: string[]; search?: string; limit?: number; role?: string } = {}): Promise<PublicProfile[]> {
+  const args = { ids: options.ids ?? null, search: options.search || null, max_rows: options.limit ?? 40 };
+  let result = await db().rpc("public_profiles", options.role ? { ...args, field_role: options.role } : args);
+  // Before migration 0018 the directory cannot filter by role in the database. Filter by main role.
+  let byMainRole = false;
+  if (options.role && fieldRolesMissing(result.error)) { result = await db().rpc("public_profiles", args); byMainRole = true; }
+  const rows = (check<PublicProfile[]>(result) ?? []).map((p) => ({ ...p, field_roles: profileFieldRoles(p) }));
+  return byMainRole ? rows.filter((p) => p.primary_role === options.role) : rows;
 }
 export async function profileContent(profileId: string): Promise<FeedItem[]> {
   const ids = check<string[]>(await db().rpc("profile_content", { profile: profileId, max_rows: 40 })) ?? [];

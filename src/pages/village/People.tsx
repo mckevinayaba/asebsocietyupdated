@@ -12,6 +12,9 @@ import { useCommunity, useEngagement, EngagementProvider } from "@/hooks/use-com
 import { ContentCard } from "@/components/village/ContentCard";
 import { NotYetLive } from "@/components/village/Primitives";
 import { Workspace } from "@/components/village/Workspace";
+import { FieldRolesPicker, fieldRoleLabel } from "@/components/FieldRolesPicker";
+import { constituencies, roles } from "@/content/field";
+import { profileFieldRoles } from "@/lib/field-roles";
 
 export function MemberProfilePage() {
   const { id = "" } = useParams();
@@ -33,6 +36,11 @@ export function MemberProfilePage() {
         <h1 className="mt-5 font-display text-[2.25rem] leading-tight">{p.name}</h1>
         {p.headline && <p className="mt-2 text-[1.125rem]">{p.headline}</p>}
         <p className="mt-2 text-[0.9375rem] text-stone">{[p.organisation, p.country].filter(Boolean).join(" · ")}</p>
+        {p.field_roles.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Roles in the field">
+            {p.field_roles.map((slug) => <li key={slug}><Link to={`/field/role/${slug}`} className="tag hover:border-ink">{fieldRoleLabel(slug)}</Link></li>)}
+          </ul>
+        )}
         <div className="mt-5 flex flex-wrap items-center gap-4">
           {engagement.signedIn && <button type="button" className={`btn ${following ? "btn-line" : "btn-primary"} min-h-[44px]`} aria-pressed={following} onClick={() => void engagement.toggleFollow("profile", p.id, !following)}>{following ? "Following" : "Follow"}</button>}
           {typeof followers.data === "number" && followers.data > 0 && <span className="text-[0.875rem] text-stone">{followers.data} follower{followers.data === 1 ? "" : "s"}</span>}
@@ -63,13 +71,14 @@ export function OnboardingPage({ embedded = false }: { embedded?: boolean }) {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const profile = useQuery({ queryKey: ["village", "my-profile"], queryFn: () => fetchProfile() });
-  const [form, setForm] = useState({ name: "", headline: "", country: "", organisation: "", bio: "", countriesOfOperation: "", expertise: "", participationPaths: [] as string[], links: "", visibility: "private" as "public" | "community" | "private", homePreference: "field" as "field" | "institution", acceptGuidelines: false });
+  const [form, setForm] = useState({ name: "", headline: "", country: "", organisation: "", bio: "", countriesOfOperation: "", expertise: "", participationPaths: [] as string[], fieldRoles: [] as string[], links: "", visibility: "private" as "public" | "community" | "private", homePreference: "field" as "field" | "institution", acceptGuidelines: false });
   const [state, setState] = useState<"idle" | "busy" | "saved">("idle");
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   useEffect(() => {
     const p = profile.data?.profile;
     if (!p) return;
-    setForm((f) => ({ ...f, name: p.name ?? "", headline: p.headline ?? "", country: p.country ?? "", organisation: p.organisation ?? "", bio: p.bio ?? "", countriesOfOperation: (p.countries_of_operation ?? []).join(", "), expertise: (p.expertise ?? []).join(", "), participationPaths: p.participation_paths ?? [], links: (p.links ?? []).join("\n"), visibility: (p.visibility as "public" | "community" | "private") ?? "private", homePreference: (p.home_preference as "field" | "institution") ?? "field", acceptGuidelines: !!p.guidelines_accepted_at }));
+    setForm((f) => ({ ...f, name: p.name ?? "", headline: p.headline ?? "", country: p.country ?? "", organisation: p.organisation ?? "", bio: p.bio ?? "", countriesOfOperation: (p.countries_of_operation ?? []).join(", "), expertise: (p.expertise ?? []).join(", "), participationPaths: p.participation_paths ?? [], fieldRoles: profileFieldRoles(p), links: (p.links ?? []).join("\n"), visibility: (p.visibility as "public" | "community" | "private") ?? "private", homePreference: (p.home_preference as "field" | "institution") ?? "field", acceptGuidelines: !!p.guidelines_accepted_at }));
   }, [profile.data]);
   if (profile.isLoading) return <p className="py-10 text-stone">Loading…</p>;
   if (!profile.data?.available) return <NotYetLive what="Village profiles" />;
@@ -79,8 +88,9 @@ export function OnboardingPage({ embedded = false }: { embedded?: boolean }) {
     <form className="space-y-8" onSubmit={async (e) => {
       e.preventDefault(); setError(""); setState("busy");
       try {
-        await save({ data: { ...form, countriesOfOperation: list(form.countriesOfOperation), expertise: list(form.expertise), participationPaths: form.participationPaths as never, links: list(form.links, "\n") } });
+        const result = await save({ data: { ...form, countriesOfOperation: list(form.countriesOfOperation), expertise: list(form.expertise), participationPaths: form.participationPaths as never, links: list(form.links, "\n") } });
         await queryClient.invalidateQueries({ queryKey: ["village"] });
+        setNotice(result.onlyMainRole ? "For now only your main role is kept. Your other roles can be saved once this feature is switched on." : "");
         setState("saved");
         if (!embedded) await navigate({ href: form.homePreference === "field" ? "/the-field" : "/" });
       } catch (err) { setError(err instanceof Error ? err.message : "Your profile could not be saved."); setState("idle"); }
@@ -95,6 +105,7 @@ export function OnboardingPage({ embedded = false }: { embedded?: boolean }) {
           })}
         </div>
       </fieldset>
+      <FieldRolesPicker value={form.fieldRoles} onChange={(next) => set("fieldRoles", next)} />
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block"><span className="field-label">Name</span><input required className="field-input" maxLength={200} value={form.name} onChange={(e) => set("name", e.target.value)} /></label>
         <label className="block"><span className="field-label">Professional headline</span><input className="field-input" maxLength={160} value={form.headline} onChange={(e) => set("headline", e.target.value)} placeholder="Programme lead, rural enterprise hub" /></label>
@@ -116,7 +127,7 @@ export function OnboardingPage({ embedded = false }: { embedded?: boolean }) {
         <p className="mt-2 text-[0.8125rem] text-stone">These guidelines are a working summary pending formal approval by the Society. <Link to="/community-guidelines" className="underline underline-offset-4">Read more</Link></p>
       </fieldset>
       {error && <p className="text-ember" role="alert">{error}</p>}
-      {state === "saved" && <p className="text-teal" role="status">Saved.</p>}
+      {state === "saved" && <p className="text-teal" role="status">Saved.{notice ? ` ${notice}` : ""}</p>}
       <button type="submit" disabled={state === "busy"} className="btn btn-primary">{state === "busy" ? "Saving…" : embedded ? "Save profile" : "Enter the village"}</button>
       {!embedded && <p className="text-[0.875rem] italic text-stone">{villageLine}</p>}
     </form>
@@ -158,7 +169,8 @@ export function MembersDirectoryPage() {
   const community = useCommunity();
   const [query, setQuery] = useState("");
   const [term, setTerm] = useState("");
-  const list = useQuery({ queryKey: ["village", "directory", term], queryFn: () => publicProfiles({ search: term, limit: 60 }), enabled: community.available });
+  const [role, setRole] = useState("");
+  const list = useQuery({ queryKey: ["village", "directory", term, role], queryFn: () => publicProfiles({ search: term, role, limit: 60 }), enabled: community.available });
   return (
     <Workspace label="People">
       <header>
@@ -169,6 +181,12 @@ export function MembersDirectoryPage() {
           <label className="block flex-1"><span className="sr-only">Search by name, organisation or country</span><input type="search" className="field-input" placeholder="Name, organisation or country" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
           <button type="submit" className="btn btn-primary">Search</button>
         </form>
+        <label className="mt-3 block max-w-xl"><span className="field-label">Role in the field</span>
+          <select className="field-input" value={role} onChange={(e) => setRole(e.target.value)}>
+            <option value="">All roles</option>
+            {constituencies.map((c) => <optgroup key={c.slug} label={c.name}>{roles.filter((r) => r.constituency === c.slug).map((r) => <option key={r.slug} value={r.slug}>{r.role}</option>)}</optgroup>)}
+          </select>
+        </label>
       </header>
       <div className="mt-8">
         {!community.ready || list.isLoading ? <p className="py-8 text-stone" role="status">Loading…</p>
@@ -177,12 +195,12 @@ export function MembersDirectoryPage() {
             <ul className="border-t border-ink">{list.data.map((p) => (
               <li key={p.id}><Link to={`/members/${p.id}`} className="group grid grid-cols-[48px_1fr] items-center gap-4 border-b border-hairline py-4">
                 <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-full bg-night font-display text-[1.25rem] text-ivory">{p.name.slice(0, 1)}</span>
-                <span className="min-w-0"><span className="block font-semibold group-hover:text-ember">{p.name}</span><span className="block truncate text-[0.875rem] text-stone">{[p.headline, p.organisation, p.country].filter(Boolean).join(" · ")}</span></span>
+                <span className="min-w-0"><span className="block font-semibold group-hover:text-ember">{p.name}</span><span className="block truncate text-[0.875rem] text-stone">{[p.headline, p.organisation, p.country].filter(Boolean).join(" · ")}</span>{p.field_roles.length > 0 && <span className="mt-0.5 block truncate text-[0.8125rem] text-umber">{p.field_roles.map(fieldRoleLabel).join(" · ")}</span>}</span>
               </Link></li>
             ))}</ul>
           ) : (
             <div className="border border-dashed border-hairline p-8 text-center">
-              <p className="font-display text-[1.375rem]">{term ? "No public profile matches that search." : "No profiles have been made public yet."}</p>
+              <p className="font-display text-[1.375rem]">{term || role ? "No public profile matches that search." : "No profiles have been made public yet."}</p>
               <p className="mt-2 text-stone">Members choose whether their profile is visible. You can make yours public from your profile settings.</p>
               <div className="mt-5 flex flex-wrap justify-center gap-3"><Link to="/you?tab=profile" className="btn btn-primary">Set up your profile</Link><Link to="/registry" className="btn btn-line">Browse the Field Registry</Link></div>
             </div>

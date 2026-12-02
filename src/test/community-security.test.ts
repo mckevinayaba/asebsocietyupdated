@@ -168,6 +168,25 @@ describe("profiles and the Playbook", () => {
     expect(Object.keys(rows[0] ?? {})).not.toContain("email");
     expect((await anon("SELECT count(*)::int AS n FROM public.profiles")).rows[0]).toEqual({ n: 0 });
   });
+  it("lets a profile hold several roles in the field, kept in step with the primary role", async () => {
+    // Writing the list sets the primary role to its first entry and removes duplicates.
+    await as(AUTHOR, `UPDATE public.profiles SET field_roles = ARRAY['mentor','angel-investor','mentor','ecosystem-builder'] WHERE id = '${AUTHOR}'`);
+    expect((await anon(`SELECT primary_role, field_roles FROM public.public_profiles(ARRAY['${AUTHOR}']::uuid[])`)).rows).toEqual([{ primary_role: "mentor", field_roles: ["mentor", "angel-investor", "ecosystem-builder"] }]);
+    // An older client that writes only the primary role moves it to the front and keeps the rest.
+    await as(AUTHOR, `UPDATE public.profiles SET primary_role = 'ecosystem-builder' WHERE id = '${AUTHOR}'`);
+    expect((await anon(`SELECT field_roles FROM public.public_profiles(ARRAY['${AUTHOR}']::uuid[])`)).rows).toEqual([{ field_roles: ["ecosystem-builder", "mentor", "angel-investor"] }]);
+    // The directory filters by one role.
+    expect((await anon("SELECT name FROM public.public_profiles(NULL, NULL, 40, 'angel-investor')")).rows).toEqual([{ name: "Amina Author" }]);
+    expect((await anon("SELECT name FROM public.public_profiles(NULL, NULL, 40, 'coach')")).rows).toEqual([]);
+    // No more than five roles, and only role slugs.
+    expect((await as(AUTHOR, `UPDATE public.profiles SET field_roles = ARRAY['a1','b2','c3','d4','e5','f6'] WHERE id = '${AUTHOR}'`)).error).toBeNull();
+    expect((await as(AUTHOR, `SELECT cardinality(field_roles) AS n FROM public.profiles WHERE id = '${AUTHOR}'`)).rows).toEqual([{ n: 5 }]);
+    expect((await as(AUTHOR, `UPDATE public.profiles SET field_roles = ARRAY['Not A Slug'] WHERE id = '${AUTHOR}'`)).error).toMatch(/check constraint/);
+    // Nobody can change someone else's roles.
+    expect((await as(READER, `UPDATE public.profiles SET field_roles = ARRAY['coach'] WHERE id = '${AUTHOR}' RETURNING id`)).rows).toEqual([]);
+    // Participation paths stay private.
+    expect(Object.keys((await anon("SELECT * FROM public.public_profiles()")).rows[0] ?? {})).not.toContain("participation_paths");
+  });
   it("lets only editors manage chapters and publish versions", async () => {
     expect((await as(AUTHOR, "UPDATE public.playbook_chapters SET title = 'Hijacked' RETURNING id")).rows).toEqual([]);
     const chapter = (await anon("SELECT id FROM public.playbook_chapters WHERE slug = 'it-takes-a-village'")).rows[0]?.["id"];

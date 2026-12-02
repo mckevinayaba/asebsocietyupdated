@@ -5,6 +5,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { communityKinds, contributionSchema, isMissingBackend, publicColumns, statuses, uniqueSlug, type ContentRow } from "@/lib/community";
+import { roleBySlug } from "@/content/field";
+import { MAX_FIELD_ROLES, fieldRolesMissing, normaliseFieldRoles } from "@/lib/field-roles";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const untyped = (client: unknown) => client as SupabaseClient<any>;
@@ -219,16 +221,20 @@ export const profileSchema = z.object({
   countriesOfOperation: z.array(z.string().trim().min(2).max(100)).max(60),
   expertise: z.array(z.string().trim().min(2).max(60)).max(20),
   participationPaths: z.array(z.enum(["builder", "founder", "institution", "research", "finance", "policy", "expertise", "aspiring", "connect"])).max(9),
+  fieldRoles: z.array(z.string().refine((slug) => !!roleBySlug(slug), "Choose roles from the list.")).max(MAX_FIELD_ROLES).default([]),
   links: z.array(z.string().url().max(300).refine((u) => /^https:\/\//.test(u), "Use https links")).max(5),
   visibility: z.enum(["public", "community", "private"]),
   homePreference: z.enum(["field", "institution"]),
   acceptGuidelines: z.boolean(),
 });
 
-export type VillageProfile = { name: string; headline: string; country: string; organisation: string; bio: string; primary_role: string; countries_of_operation: string[]; expertise: string[]; participation_paths: string[]; links: string[]; visibility: string; home_preference: string; guidelines_accepted_at: string | null; onboarded_at: string | null };
+export type VillageProfile = { name: string; headline: string; country: string; organisation: string; bio: string; primary_role: string; field_roles?: string[]; countries_of_operation: string[]; expertise: string[]; participation_paths: string[]; links: string[]; visibility: string; home_preference: string; guidelines_accepted_at: string | null; onboarded_at: string | null };
 
 export const getMyProfile = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
-  const result = await untyped(context.supabase).from("profiles").select("name,headline,country,organisation,bio,primary_role,countries_of_operation,expertise,participation_paths,links,visibility,home_preference,guidelines_accepted_at,onboarded_at").eq("id", context.userId).maybeSingle();
+  const columns = "name,headline,country,organisation,bio,primary_role,countries_of_operation,expertise,participation_paths,links,visibility,home_preference,guidelines_accepted_at,onboarded_at";
+  let result = await untyped(context.supabase).from("profiles").select(`${columns},field_roles`).eq("id", context.userId).maybeSingle();
+  // Before migration 0018 there is no field_roles column. Read the profile without it.
+  if (fieldRolesMissing(result.error)) result = await untyped(context.supabase).from("profiles").select(columns).eq("id", context.userId).maybeSingle();
   if (result.error && (isMissingBackend(result.error) || /column/i.test(result.error.message ?? ""))) return { available: false as const, profile: null };
   if (result.error) fail(result.error, "Your profile could not be loaded.");
   return { available: true as const, profile: (result.data ?? null) as VillageProfile | null };
@@ -243,9 +249,16 @@ export const saveVillageProfile = createServerFn({ method: "POST" }).middleware(
       links: data.links, visibility: data.visibility, home_preference: data.homePreference, onboarded_at: new Date().toISOString(),
     };
     if (data.acceptGuidelines) update["guidelines_accepted_at"] = new Date().toISOString();
-    const result = await untyped(context.supabase).from("profiles").update(update).eq("id", context.userId).select("id");
+    const fieldRoles = normaliseFieldRoles(data.fieldRoles);
+    let result = await untyped(context.supabase).from("profiles").update({ ...update, field_roles: fieldRoles, primary_role: fieldRoles[0] ?? "" }).eq("id", context.userId).select("id");
+    // Before migration 0018 only one role can be stored. Keep the main role and say so.
+    let onlyMainRole = false;
+    if (fieldRolesMissing(result.error)) {
+      result = await untyped(context.supabase).from("profiles").update({ ...update, primary_role: fieldRoles[0] ?? "" }).eq("id", context.userId).select("id");
+      onlyMainRole = fieldRoles.length > 1;
+    }
     if (result.error || !result.data?.length) fail(result.error, "Your profile could not be saved.");
-    return { success: true };
+    return { success: true, onlyMainRole };
   });
 
 // ---- Editorial and moderation (enforced by can_edit_content() and can_moderate()) ----
