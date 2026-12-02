@@ -14,6 +14,7 @@ All tokens live in `src/styles.css`. Components use tokens, never hardcoded colo
 | `teal`, `teal-soft` | Institutional accents and "operational" status |
 | `umber`, `sand` | Eyebrows and labels on light and dark surfaces |
 | `stone`, `hairline` | Secondary text and rules |
+| `forest-*` | Illustration palette for The Village Illustrated drawings only ("A forest is more than its tallest trees"). Declared in `@theme static` because no utility class uses it. Never use it for interface |
 
 Light surfaces carry reading, research and work. Night surfaces are used only where immersion helps: the opening, the theory of change, the investment section and stories. Every screen is never dark.
 

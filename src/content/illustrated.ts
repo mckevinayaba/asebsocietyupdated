@@ -75,6 +75,22 @@ export const illustratedPieces: IllustratedPiece[] = [
       { label: "The continental network", to: "/countries" },
     ],
   },
+  {
+    slug: "more-than-its-tallest-trees",
+    number: "09",
+    title: "More than its tallest trees",
+    caption: "A forest is more than its tallest trees.",
+    lesson: [
+      "A healthy entrepreneurial ecosystem makes room for different businesses, different capabilities and new growth. Its strength lies not only in what is visible, but in how everything is connected.",
+      "The word ecosystem comes from ecology. Ecologists began using it in the 1930s to describe living things and their surroundings as one connected system, rather than as separate organisms competing alone. Entrepreneurial ecosystems work the same way. Founders, investors, support institutions, markets and policy shape one another, and none of them can be understood in isolation.",
+      "Ecosystem building is the work of tending those connections: making room for new growth, keeping the different layers in contact with one another, and making sure the whole does not depend on a few tall trees.",
+    ],
+    alt: "A forest at dusk. Three tall trees form the canopy, four smaller trees grow beneath them and seedlings sprout along the ground. Below the soil, the roots of the tall trees spread and cross. Labels read diversity, interdependence, new growth, and the connections that sustain the whole.",
+    links: [
+      { label: "Research on enabling entrepreneurial ecosystems", to: "/evidence" },
+      { label: "The seven conditions of the ASEB Society Framework", to: "/framework" },
+    ],
+  },
 ];
 
 export const illustratedBySlug = (slug: string) => illustratedPieces.find((p) => p.slug === slug);

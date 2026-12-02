@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from "react";
+import { useId, type ComponentType, type ReactNode } from "react";
 
 // Interim line illustrations for The Village Illustrated, drawn for ASEB Society. Lines use
 // currentColor, so each drawing works on light and dark sections. Accents use the site's colour
@@ -204,9 +204,73 @@ export function TheVillageOrchestra() {
   );
 }
 
+// A forest is more than its tallest trees. Drawn in full colour from the Founder's design, using
+// the illustration palette tokens. It carries its own night sky, so it reads on any section.
+const forest = (name: string) => `var(--color-forest-${name})`;
+const SAPLING_X = [22, 57, 124, 166, 235, 274, 345, 368];
+const SAPLING_H = [12, 16, 20, 12, 16, 20, 12, 16];
+const UNDERSTORY_X = [[43, 148], [145, 173], [255, 148], [350, 173]] as const;
+
+export function MoreThanItsTallestTrees() {
+  const id = useId().replace(/:/g, "");
+  const sky = `forest-sky-${id}`;
+  const soil = `forest-soil-${id}`;
+  return (
+    <svg viewBox="0 0 380 325" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id={sky} x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: forest("sky") }} /><stop offset="1" style={{ stopColor: forest("sky-2") }} /></linearGradient>
+        <linearGradient id={soil} x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: forest("soil") }} /><stop offset="1" style={{ stopColor: forest("sky") }} /></linearGradient>
+      </defs>
+      <rect width="380" height="325" fill={forest("sky")} />
+      <rect width="380" height="235" fill={`url(#${sky})`} />
+      <circle cx="290" cy="55" r="32" fill={forest("glow")} opacity=".13" />
+      <g fill={forest("distant")} opacity=".5">
+        {[2, 42, 87, 132, 172, 212, 252, 292, 332].map((x, i) => {
+          const top = [70, 90, 110][i % 3]!;
+          return <path key={x} d={`M${x} 235 L${x + 7} ${top} L${x + 23} ${top - 25} L${x + 44} ${top + 5} L${x + 49} 235 Z`} />;
+        })}
+      </g>
+      <path d="M0 231 Q100 220 180 232 T380 230 V325 H0 Z" fill={`url(#${soil})`} />
+      <g fill={forest("bark")}>
+        <path d="M86 232 L91 74 H101 L110 232Z" />
+        <path d="M185 232 L193 45 H205 L216 232Z" />
+        <path d="M301 232 L304 99 H314 L322 232Z" />
+      </g>
+      <g fill={forest("canopy")} stroke={forest("canopy-line")} strokeWidth=".65">
+        <ellipse cx="96" cy="72" rx="62" ry="30" /><ellipse cx="65" cy="85" rx="39" ry="22" /><ellipse cx="129" cy="89" rx="40" ry="24" />
+        <ellipse cx="198" cy="45" rx="80" ry="31" /><ellipse cx="158" cy="62" rx="50" ry="27" /><ellipse cx="243" cy="64" rx="53" ry="26" />
+        <ellipse cx="309" cy="98" rx="62" ry="30" /><ellipse cx="338" cy="113" rx="36" ry="23" />
+      </g>
+      <g fill={forest("understory")} stroke={forest("understory-line")} strokeWidth=".6">
+        {UNDERSTORY_X.map(([x, top]) => (
+          <g key={x}>
+            <path d={`M${x - 2} 235 L${x - 2} ${top} L${x + 3} ${top} L${x + 4} 235 Z`} fill={forest("bark-light")} />
+            <ellipse cx={x} cy={top - 3} rx="24" ry="19" /><ellipse cx={x - 16} cy={top + 11} rx="15" ry="12" /><ellipse cx={x + 16} cy={top + 11} rx="15" ry="12" />
+          </g>
+        ))}
+      </g>
+      <g stroke={forest("root")} strokeWidth="1.4" fill="none" opacity=".8">
+        <path d="M98 232 Q74 253 30 265 T9 295 M98 232 Q135 267 188 274 T260 310 M98 240 Q88 280 108 308" />
+        <path d="M201 232 Q176 253 143 260 T83 293 M201 232 Q242 249 281 267 T351 302 M201 240 Q190 278 204 318" />
+        <path d="M313 232 Q279 254 245 265 T175 292 M313 232 Q340 257 376 264 M313 240 Q301 285 318 310" />
+      </g>
+      <g stroke={forest("sprout")} strokeWidth="1.5" fill="none">
+        {SAPLING_X.map((x, i) => <path key={x} d={`M${x} 234 v-${SAPLING_H[i]} m0 7 q-12 -12 -13 -6 m13 4 q13 -11 13 -8`} />)}
+      </g>
+      <g fontSize="9.5" fontWeight="600" fill={forest("label")} stroke={forest("sky")} strokeWidth="3" strokeLinejoin="round" paintOrder="stroke" letterSpacing="0.06em" style={{ fontFamily: "inherit" }}>
+        <text x="12" y="19">DIVERSITY</text>
+        <text x="12" y="112">INTERDEPENDENCE</text>
+        <text x="12" y="215">NEW GROWTH</text>
+        <text x="190" y="303" textAnchor="middle">THE CONNECTIONS THAT SUSTAIN THE WHOLE</text>
+      </g>
+    </svg>
+  );
+}
+
 export const drawings: Record<string, ComponentType> = {
   "same-seeds-different-soil": SameSeedsDifferentSoil,
   "the-dusty-report": TheDustyReport,
   "the-invisible-roots": TheInvisibleRoots,
   "the-village-orchestra": TheVillageOrchestra,
+  "more-than-its-tallest-trees": MoreThanItsTallestTrees,
 };

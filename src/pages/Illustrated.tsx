@@ -69,7 +69,7 @@ export function IllustratedPiecePage() {
     <article className="pb-20">
       <div className="wrap max-w-[52rem] pt-10 lg:pt-14">
         <BackLink fallback="/illustrated" label="Back" className="mb-4" />
-        <Link to="/illustrated" className="text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-umber hover:text-ember">{illustratedName}</Link>
+        <Link to="/illustrated" className="block w-fit text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-umber hover:text-ember">{illustratedName}</Link>
         <h1 className="mt-4 font-display text-[2.25rem] leading-[1.08] lg:text-[3rem]">{piece.title}</h1>
         <figure className="mt-8">
           <div role="img" aria-label={piece.alt} className="border-y border-hairline bg-ivory px-4 py-8 text-ink sm:px-10 [&_svg]:h-auto [&_svg]:w-full">

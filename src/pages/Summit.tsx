@@ -11,6 +11,7 @@ import { photo, assignments } from "@/content/photography";
 import { summitPositioning, summitGovernance } from "@/content/institution";
 import { summitSocietyRelationship } from "@/content/proposition";
 import { AnnualCycle } from "@/components/proposition/AnnualCycle";
+import { EvidenceNote } from "@/components/EvidenceNote";
 
 export default function Summit() {
   return (
@@ -63,10 +64,13 @@ export default function Summit() {
             <p className="mt-4 max-w-prose text-[1rem] leading-relaxed text-stone">{summitGovernance} Between editions, ASEB Circles, the Academy and the Field Lab carry the work forward. The full Summit and Awards programme lives at asebs.com.</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><Btn to="https://www.asebs.com" variant="line">Visit asebs.com</Btn><TLink to="/governance">How the Summit is governed</TLink></div>
           </div>
-          <div className="on-dark self-start bg-night p-7 text-ivory lg:col-span-4 lg:col-start-9">
-            <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-sand">Next edition · Announced</p>
-            <p className="mt-3 font-display text-[2.25rem] leading-none">{nextSummit.place} {nextSummit.year}</p>
-            <p className="mt-4 text-[0.9375rem] leading-relaxed text-ivory/80">{nextSummit.line}</p>
+          <div className="self-start lg:col-span-4 lg:col-start-9">
+            <div className="on-dark bg-night p-7 text-ivory">
+              <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-sand">Next edition · Announced</p>
+              <p className="mt-3 font-display text-[2.25rem] leading-none">{nextSummit.place} {nextSummit.year}</p>
+              <p className="mt-4 text-[0.9375rem] leading-relaxed text-ivory/80">{nextSummit.line}</p>
+            </div>
+            <EvidenceNote id="convening" className="mt-10 hidden lg:block" />
           </div>
         </div>
       </section>

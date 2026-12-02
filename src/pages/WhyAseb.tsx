@@ -11,6 +11,7 @@ import { TheoryOfChange } from "@/components/TheoryOfChange";
 import { investPath } from "@/content/navigation";
 import { mandates, positioning, problemThemes, publishedEvidence, supportSystem } from "@/content/case";
 import { photo, assignments } from "@/content/photography";
+import { EvidenceNote } from "@/components/EvidenceNote";
 
 // Why We Exist: the institutional case in full. Structural challenges are described as the
 // Society's intervention focus, never as claims about every African country.
@@ -103,7 +104,7 @@ export default function WhyAseb() {
 
       <section className="on-dark section bg-night text-ivory" aria-labelledby="toc-title">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5"><p className="eyebrow text-sand">Theory of change</p><h2 id="toc-title" className="mt-5 text-display-sm">From investment to economic contribution.</h2><p className="mt-6 text-ivory/75">Intended outcomes, not measured impact. The Society will report results as evidence is gathered, through its Progress page and future impact reports.</p></div>
+          <div className="lg:col-span-5"><p className="eyebrow text-sand">Theory of change</p><h2 id="toc-title" className="mt-5 text-display-sm">From investment to economic contribution.</h2><p className="mt-6 text-ivory/75">Intended outcomes, not measured impact. The Society will report results as evidence is gathered, through its Progress page and future impact reports.</p><EvidenceNote id="measurement" dark className="mt-10 hidden max-w-[28rem] lg:block" /></div>
           <div className="lg:col-span-6 lg:col-start-7"><TheoryOfChange /></div>
         </div>
       </section>
