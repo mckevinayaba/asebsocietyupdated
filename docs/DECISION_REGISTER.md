@@ -33,6 +33,15 @@
 | Lexicon suggestions are built and tested behind a database gate that stays closed in production | Gate closed by default. Opening requires the Privacy Notice and an Information Officer |
 | Migration numbering: 0013 is the enquiry origin (Part B), so the Lexicon is 0014 | Verified against the journal |
 
+## Measurement approach, approved 2 December 2026
+
+| Decision | Status |
+| --- | --- |
+| The Founder & Chief Executive Officer approved the Society's measurement approach: three rules (activity reported as activity, change reported as a contribution, categories never merged) and four levels (the practitioner, the institution, the ecosystem, the field and the profession), each with what is measured now, what comes later and what is never claimed | Published at /state-of-the-field/how-we-measure (`src/content/measurement.ts`) |
+| The Society applies the institution level to itself first, through a first annual account of its own results and institutional health | Planned, listed in the progress register |
+| No new continental index. No certification, accreditation or rankings built on self reported data. No count of ecosystem builders in Africa | Enforced by `src/test/measurement.test.ts` |
+| The evidence behind the approach is an internal research report. Public copy restates it in the Society's own words, with no outside names and no unverified figures | Decided |
+
 ## The Village Brief, approved 1 December 2026
 
 | Decision | Status |

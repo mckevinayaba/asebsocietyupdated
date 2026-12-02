@@ -72,6 +72,8 @@ export const progressRegister: ProgressItem[] = [
   { area: "Knowledge products", name: "Ask the Village", status: "Operational", detail: PUBLISHING, to: "/ask" },
   { area: "Knowledge products", name: "State of the Field", status: "Operational", detail: "Evidence can be submitted with its method and coverage and is reviewed by an editor. The first continental report is subject to funding.", to: "/state-of-the-field" },
   { area: "Knowledge products", name: "Automated community publishing", status: "Subject to institutional approval", detail: AUTOMATED },
+  { area: "Knowledge", name: "How we measure", status: "Operational", detail: "The Society's measurement approach is published: three rules and four levels, from the practitioner to the profession, with what it will never claim.", to: "/state-of-the-field/how-we-measure" },
+  { area: "Secretariat", name: "First annual account of the Society's own results", status: "Planned", detail: "The Society will report its own activities, outputs and observed outcomes, and its institutional health, before asking the same of others." },
   { area: "Knowledge", name: "Ecosystem mapping template", status: "Operational", detail: "A free workbook for mapping the participants in an ecosystem, the relationships between them and where support breaks down. Download it from the Field Registry.", to: "/registry" },
   { area: "Knowledge", name: "Saved content", status: "Operational", detail: "Members save contributions to their account. Visitors can save on their device." },
   { area: "Communications", name: "In-app notifications", status: "Operational", detail: "Activity on your contributions appears inside the platform." },
