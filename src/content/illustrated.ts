@@ -155,6 +155,38 @@ export const illustratedPieces: IllustratedPiece[] = [
       { label: "Ask the Village", to: "/ask" },
     ],
   },
+  {
+    slug: "room-to-grow",
+    number: "14",
+    title: "Room to grow",
+    caption: "Even a good seed needs room to grow.",
+    lesson: [
+      "A young tree in the shade of an older one can be perfectly healthy and still struggle. The problem is not the seed. It is the light.",
+      "New enterprises often face the same thing. When established businesses already hold the customers, the contracts, the relationships and the rules written around them, a capable entrepreneur can work very hard and still not grow. The limit may not be their ability, but the conditions in which they compete.",
+      "Ecosystem building includes making room: opening procurement to smaller suppliers, connecting new enterprises to buyers, and questioning rules that protect established firms more than they serve the public.",
+    ],
+    alt: "A large established tree spreads its canopy, labelled established firms, and catches the sun's rays, labelled customers, contracts and relationships. A small sapling in its shade barely grows. To the right, a sapling in a clearing where the light reaches the ground grows strongly.",
+    links: [
+      { label: "The seven conditions of the ASEB Society Framework", to: "/framework" },
+      { label: "The African Ecosystem Building Playbook", to: "/playbook" },
+    ],
+  },
+  {
+    slug: "same-ambition-different-starting-points",
+    number: "15",
+    title: "Different starting points",
+    caption: "Same ambition. Different starting points.",
+    lesson: [
+      "Two ecosystems can share the same ambition, stronger enterprises and more good work, and still need very different things to get there. A city technology ecosystem may need investment, specialised talent, help turning technology into products and routes to international markets. A rural enterprise ecosystem may need transport, processing facilities, connections to markets and finance that suits seasonal income.",
+      "Measuring both against the same checklist would say little about either. Good measurement starts from a clear baseline in the ecosystem being measured, stays close to the conditions entrepreneurs actually face there, and is updated as those conditions change.",
+      "A shared professional language does not require identical measures everywhere. It requires being clear about what is measured, where, and why. The two ecosystems in this drawing are illustrative. Real priorities come from local evidence.",
+    ],
+    alt: "Two scenes divided by a dashed line, both pointing up to one banner that reads one ambition, a stronger ecosystem. On the left, a city skyline labelled a city technology ecosystem, with the priorities investment, specialised talent, turning technology into products and international markets. On the right, hills, a road and a small processing shed labelled a rural enterprise ecosystem, with the priorities transport, processing facilities, connections to markets and finance that suits seasonal income.",
+    links: [
+      { label: "The seven conditions of the ASEB Society Framework", to: "/framework" },
+      { label: "The ecosystem mapping template", to: "/registry" },
+    ],
+  },
 ];
 
 export const illustratedBySlug = (slug: string) => illustratedPieces.find((p) => p.slug === slug);
