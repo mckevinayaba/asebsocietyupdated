@@ -75,6 +75,21 @@ export const illustratedPieces: IllustratedPiece[] = [
       { label: "The continental network", to: "/countries" },
     ],
   },
+  {
+    slug: "the-village-tree",
+    number: "20",
+    title: "The village tree",
+    caption: "Each part holds up the next.",
+    lesson: [
+      "Communities need thriving economies. Economies need productive enterprises. Enterprises need enabling ecosystems. Ecosystems need capable builders. And builders need a recognised and supported profession. Like a tree, every part depends on the part beneath it, and weakness anywhere is eventually felt everywhere.",
+      "People who study entrepreneurial ecosystems often borrow this picture from ecology. Philip E. Auerswald\u2019s paper Enabling Entrepreneurial Ecosystems, published by the Kauffman Foundation in 2015, describes the challenge as bringing every level of an economy \u201cinto an ecosystem where they\u2019re working and reinforcing one another\u201d. ASEB Society works on the roots: the people who build ecosystems, and the profession that sustains them.",
+    ],
+    alt: "A tree drawn in layers and labelled from top to bottom: its canopy thriving economies, its fruit productive enterprises, its branches enabling ecosystems, its trunk capable builders and its roots a recognised profession. People from the community stand in its shade.",
+    links: [
+      { label: "Why ASEB Society exists", to: "/why-aseb" },
+      { label: "The seven conditions of the ASEB Society Framework", to: "/framework" },
+    ],
+  },
 ];
 
 export const illustratedBySlug = (slug: string) => illustratedPieces.find((p) => p.slug === slug);

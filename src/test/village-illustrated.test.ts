@@ -48,6 +48,7 @@ describe("The Village Illustrated", () => {
   it("fills the agreed gaps without creating new ones", () => {
     expect(read("src/pages/Home.tsx")).toMatch(/IllustratedCard slug="same-seeds-different-soil"/);
     expect(read("src/pages/Home.tsx")).toMatch(/IllustratedCard slug="the-village-orchestra"/);
+    expect(read("src/pages/Home.tsx")).toMatch(/IllustratedCard slug="the-village-tree" dark/);
     expect(read("src/components/proposition/ContinuityStory.tsx")).toMatch(/IllustratedCard slug="the-dusty-report"/);
     expect(read("src/pages/WhyAseb.tsx")).toMatch(/IllustratedCard slug="the-invisible-roots" layout="band"/);
   });
