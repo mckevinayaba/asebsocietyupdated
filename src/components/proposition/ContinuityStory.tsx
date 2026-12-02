@@ -1,4 +1,5 @@
 import { Photo } from "@/components/Photo";
+import { IllustratedCard } from "@/components/illustrated/IllustratedCard";
 import { continuity } from "@/content/proposition";
 import { photo, assignments } from "@/content/photography";
 
@@ -15,6 +16,7 @@ export function ContinuityStory() {
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <Photo src={p.src} alt={p.alt} caption="Ecosystem builders at the ASEB Summit & Awards 2026, Johannesburg" ratio="aspect-[1600/1384]" position="center" />
+            <IllustratedCard slug="the-dusty-report" className="mt-12 hidden lg:block" />
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="text-[1.125rem] leading-relaxed">{continuity.opening}</p>
