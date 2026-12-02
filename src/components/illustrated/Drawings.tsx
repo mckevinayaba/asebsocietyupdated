@@ -204,9 +204,52 @@ export function TheVillageOrchestra() {
   );
 }
 
+
+// The five lines of "It Takes a Village", drawn as one tree: each part holds up the next.
+// Labels sit in their own column, joined to the part they name, so nothing overlaps.
+export function TheVillageTree() {
+  const parts: [number, number, number, string][] = [
+    [128, 44, 44, "thriving economies"],
+    [132, 96, 96, "productive enterprises"],
+    [124, 150, 150, "enabling ecosystems"],
+    [108, 226, 214, "capable builders"],
+    [150, 262, 262, "our communities"],
+    [124, 330, 330, "a recognised profession"],
+  ];
+  return (
+    <svg viewBox="0 0 372 400" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* Canopy: thriving economies */}
+      <path d="M96 24 C124 18 150 32 152 50 C176 52 186 74 176 90 C170 102 150 106 138 102 C126 114 66 114 54 102 C42 106 22 102 16 90 C6 74 18 52 40 50 C42 32 68 18 96 24 Z" fill={teal} fillOpacity="0.22" />
+      {/* Fruit: productive enterprises */}
+      {([[60, 62], [92, 48], [126, 62], [148, 82], [74, 90], [112, 88], [36, 80]] as [number, number][]).map(([cx, cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="5.5" fill={signal} stroke="none" />)}
+      {/* Branches: enabling ecosystems */}
+      <path d="M92 190 C80 166 64 146 52 110 M100 190 C112 166 124 146 136 110 M96 186 L96 112 M88 172 C76 164 70 154 68 146 M104 172 C116 164 122 156 124 146" />
+      {/* Trunk: capable builders */}
+      <path d="M88 262 C90 236 88 212 92 190 M104 262 C102 236 104 212 100 190" />
+      {/* Ground, with the community in the shade */}
+      <path d="M6 262 L190 262" />
+      <rect x="0" y="262" width="190" height="138" fill="currentColor" stroke="none" opacity="0.06" />
+      <Person x={30} y={214} s={0.6} arms="forward" />
+      <Person x={150} y={214} s={0.6} arms="forward" fill={sand} />
+      <Person x={170} y={222} s={0.46} arms="down" />
+      {/* Roots: a recognised and supported profession */}
+      <path d="M92 264 C88 294 64 316 40 332 M100 264 C104 294 128 316 152 332 M96 266 L96 370 M90 276 C74 286 56 290 36 292 M102 276 C118 286 136 290 156 292" stroke={sand} strokeWidth={2} />
+      {/* Labels */}
+      {parts.map(([x, y, ly, text]) => (
+        <g key={text}>
+          <path d={`M${x} ${y} L196 ${ly}`} strokeWidth={0.9} strokeDasharray="2 3" opacity="0.6" />
+          <circle cx="200" cy={ly} r="3.2" fill={signal} stroke="none" />
+          <text x="208" y={ly + 4} fontSize="12.5" fill="currentColor" stroke="none" fontFamily="var(--font-sans)">{text}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export const drawings: Record<string, ComponentType> = {
   "same-seeds-different-soil": SameSeedsDifferentSoil,
   "the-dusty-report": TheDustyReport,
   "the-invisible-roots": TheInvisibleRoots,
   "the-village-orchestra": TheVillageOrchestra,
+  "the-village-tree": TheVillageTree,
 };
