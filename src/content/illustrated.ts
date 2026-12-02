@@ -87,8 +87,8 @@ export const illustratedPieces: IllustratedPiece[] = [
     ],
     alt: "A forest at dusk. Three tall trees form the canopy, four smaller trees grow beneath them and seedlings sprout along the ground. Below the soil, the roots of the tall trees spread and cross. Labels read diversity, interdependence, new growth, and the connections that sustain the whole.",
     links: [
-      { label: "Research on enabling entrepreneurial ecosystems", to: "/evidence" },
       { label: "The seven conditions of the ASEB Society Framework", to: "/framework" },
+      { label: "Roles in the field", to: "/field" },
     ],
   },
   {
@@ -98,13 +98,13 @@ export const illustratedPieces: IllustratedPiece[] = [
     caption: "Having all the ingredients doesn't mean you have a cake.",
     lesson: [
       "A city can have universities, investors, innovation hubs, accelerators and talented founders, and still struggle to grow enterprises. What matters is how well they work together: who refers founders to whom, who shares what they learn, and whether the support on offer adds up to a path or a maze.",
-      "Researchers who study entrepreneurial ecosystems make the same point with a recipe. Knowing how to bake a cake is not the same as owning flour, eggs and an oven. The knowledge lies in how the ingredients are combined, in what order and with what care, and that knowledge is hard to copy.",
+      "Every cook knows this. Knowing how to bake a cake is not the same as owning flour, eggs and an oven. The knowledge lies in how the ingredients are combined, in what order and with what care, and that knowledge is hard to copy.",
       "Ecosystem building is the work of turning available resources into productive relationships. It is less often about adding another ingredient, and more often about learning how to combine the ones already there.",
     ],
     alt: "A kitchen counter holds a jar labelled a university, a bowl of coins labelled investors, a flour bag labelled an innovation hub, a box of eggs labelled an accelerator and a bottle labelled talented founders. Above them, a recipe card titled how they work together is blank. Beside them, an empty cake stand holds only the dashed outline of a cake and a question mark.",
     links: [
-      { label: "Research on enabling entrepreneurial ecosystems", to: "/evidence" },
       { label: "The African Ecosystem Building Playbook", to: "/playbook" },
+      { label: "Work with ASEB Society", to: "/work-with-us" },
     ],
   },
 ];

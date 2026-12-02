@@ -29,6 +29,10 @@ describe("public narrative independence", () => {
     expect(scan([/\bANDE\b/, /andeglobal/i, /Aspen Network/i, /USAID/, /wind[- ]down/i])).toEqual([]);
   });
 
+  it("presents the Society's thinking in its own voice, without naming the outside programmes or authors it learned from", () => {
+    expect(scan([/kauffman/i, /\bESHIP\b/i, /auerswald/i, /motoyama/i])).toEqual([]);
+  });
+
   it("keeps the approved brand statements and title", () => {
     expect(scan([/Chief Ecosystem Officer/i, /It Takes an Ecosystem/i, /Stronger African Economies/i])).toEqual([]);
   });

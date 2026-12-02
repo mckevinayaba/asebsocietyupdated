@@ -9,7 +9,7 @@ import { accountability, investmentAreas, positioning, problemThemes, publishedE
 import { partnerTypes } from "@/content/institution";
 import { programmeReadiness } from "@/content/platform";
 import { photo, pillarPhoto, assignments } from "@/content/photography";
-import { EvidenceNote } from "@/components/EvidenceNote";
+import { PracticeNote } from "@/components/PracticeNote";
 
 const readinessRows = [
   { k: "ASEB Summit & Awards", v: "Operational since 2022, five editions in four host countries." },
@@ -45,7 +45,7 @@ export default function Invest() {
           <div className="lg:col-span-5">
             <p className="eyebrow">The structural problem</p>
             <h2 id="case-title" className="mt-5 text-title">Entrepreneurs depend on support systems that are rarely funded as systems.</h2>
-            <EvidenceNote id="systems" className="mt-10 hidden max-w-[28rem] lg:block" />
+            <PracticeNote id="systems" className="mt-10 hidden max-w-[28rem] lg:block" />
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="text-[1.0625rem] leading-relaxed">Programmes fund founders and cohorts. Far less reaches the practitioners who design and run those programmes, the coordination between institutions, or the knowledge that should outlast each funding cycle.</p>
@@ -57,7 +57,7 @@ export default function Invest() {
 
       <section className="on-dark section bg-night text-ivory" aria-labelledby="logic-title">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5"><p className="eyebrow text-sand">The proposed intervention</p><h2 id="logic-title" className="mt-5 text-title">How investment travels outward.</h2><p className="mt-6 text-ivory/75">Each step is an intended outcome. The Society commits to reporting measured results only when evidence exists, and to separating its contribution from that of other actors.</p><EvidenceNote id="measurement" dark className="mt-10 hidden max-w-[28rem] lg:block" /></div>
+          <div className="lg:col-span-5"><p className="eyebrow text-sand">The proposed intervention</p><h2 id="logic-title" className="mt-5 text-title">How investment travels outward.</h2><p className="mt-6 text-ivory/75">Each step is an intended outcome. The Society commits to reporting measured results only when evidence exists, and to separating its contribution from that of other actors.</p><PracticeNote id="measurement" dark className="mt-10 hidden max-w-[28rem] lg:block" /></div>
           <div className="lg:col-span-6 lg:col-start-7"><TheoryOfChange /></div>
         </div>
       </section>
