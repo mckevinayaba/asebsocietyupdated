@@ -30,7 +30,7 @@ export function StateOfFieldPage() {
       <header className="border-b border-ink">
         <div className="wrap grid gap-10 pb-12 pt-12 lg:grid-cols-12 lg:pb-16 lg:pt-16">
           <div className="lg:col-span-7"><p className="eyebrow">{products.state.name}</p><h1 className="mt-5 text-display-lg">{products.state.line}</h1><p className="mt-5 max-w-prose text-[1rem] leading-relaxed text-stone">{productProblems.state}</p></div>
-          <div className="flex flex-col justify-end lg:col-span-5"><p className="lede">ASEB Society's evidence and ecosystem intelligence destination. Research, surveys, country observations and cases, each with its source, method and coverage stated.</p><div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><Btn to="/contribute?kind=research">Submit evidence</Btn><Btn to="/evidence" variant="line">Evidence Library</Btn></div></div>
+          <div className="flex flex-col justify-end lg:col-span-5"><p className="lede">ASEB Society's evidence and ecosystem intelligence destination. Research, surveys, country observations and cases, each with its source, method and coverage stated.</p><div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><Btn to="/contribute?kind=research">Submit evidence</Btn><Btn to="/evidence" variant="line">Evidence Library</Btn></div><div className="mt-5"><TLink to="/state-of-the-field/how-we-measure">How we measure</TLink></div></div>
         </div>
       </header>
       <section className="section-tight border-b border-hairline bg-paper" aria-labelledby="classes-title">

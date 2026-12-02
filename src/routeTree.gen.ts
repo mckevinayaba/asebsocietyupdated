@@ -78,6 +78,7 @@ import { Route as SiteRegistrySlugRouteImport } from './routes/_site.registry.$s
 import { Route as SiteRegistrySubmitRouteImport } from './routes/_site.registry_.submit'
 import { Route as SiteStateOfTheFieldIndexRouteImport } from './routes/_site.state-of-the-field.index'
 import { Route as SiteStateOfTheFieldSlugRouteImport } from './routes/_site.state-of-the-field.$slug'
+import { Route as SiteStateOfTheFieldHowWeMeasureRouteImport } from './routes/_site.state-of-the-field.how-we-measure'
 import { Route as SiteTheFieldIndexRouteImport } from './routes/_site.the-field.index'
 import { Route as SiteTheFieldSlugRouteImport } from './routes/_site.the-field.$slug'
 import { Route as SiteVoicesIndexRouteImport } from './routes/_site.voices.index'
@@ -433,6 +434,12 @@ const SiteStateOfTheFieldSlugRoute = SiteStateOfTheFieldSlugRouteImport.update({
   path: '/state-of-the-field/$slug',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteStateOfTheFieldHowWeMeasureRoute =
+  SiteStateOfTheFieldHowWeMeasureRouteImport.update({
+    id: '/state-of-the-field/how-we-measure',
+    path: '/state-of-the-field/how-we-measure',
+    getParentRoute: () => SiteRoute,
+  } as any)
 const SiteTheFieldIndexRoute = SiteTheFieldIndexRouteImport.update({
   id: '/the-field/',
   path: '/the-field/',
@@ -539,6 +546,7 @@ export interface FileRoutesByFullPath {
   '/registry/$slug': typeof SiteRegistrySlugRoute
   '/registry/submit': typeof SiteRegistrySubmitRoute
   '/state-of-the-field/$slug': typeof SiteStateOfTheFieldSlugRoute
+  '/state-of-the-field/how-we-measure': typeof SiteStateOfTheFieldHowWeMeasureRoute
   '/the-field/$slug': typeof SiteTheFieldSlugRoute
   '/voices/$slug': typeof SiteVoicesSlugRoute
   '/ask/': typeof SiteAskIndexRoute
@@ -617,6 +625,7 @@ export interface FileRoutesByTo {
   '/registry/$slug': typeof SiteRegistrySlugRoute
   '/registry/submit': typeof SiteRegistrySubmitRoute
   '/state-of-the-field/$slug': typeof SiteStateOfTheFieldSlugRoute
+  '/state-of-the-field/how-we-measure': typeof SiteStateOfTheFieldHowWeMeasureRoute
   '/the-field/$slug': typeof SiteTheFieldSlugRoute
   '/voices/$slug': typeof SiteVoicesSlugRoute
   '/ask': typeof SiteAskIndexRoute
@@ -698,6 +707,7 @@ export interface FileRoutesById {
   '/_site/registry/$slug': typeof SiteRegistrySlugRoute
   '/_site/registry_/submit': typeof SiteRegistrySubmitRoute
   '/_site/state-of-the-field/$slug': typeof SiteStateOfTheFieldSlugRoute
+  '/_site/state-of-the-field/how-we-measure': typeof SiteStateOfTheFieldHowWeMeasureRoute
   '/_site/the-field/$slug': typeof SiteTheFieldSlugRoute
   '/_site/voices/$slug': typeof SiteVoicesSlugRoute
   '/_site/ask/': typeof SiteAskIndexRoute
@@ -778,6 +788,7 @@ export interface FileRouteTypes {
     | '/registry/$slug'
     | '/registry/submit'
     | '/state-of-the-field/$slug'
+    | '/state-of-the-field/how-we-measure'
     | '/the-field/$slug'
     | '/voices/$slug'
     | '/ask/'
@@ -856,6 +867,7 @@ export interface FileRouteTypes {
     | '/registry/$slug'
     | '/registry/submit'
     | '/state-of-the-field/$slug'
+    | '/state-of-the-field/how-we-measure'
     | '/the-field/$slug'
     | '/voices/$slug'
     | '/ask'
@@ -936,6 +948,7 @@ export interface FileRouteTypes {
     | '/_site/registry/$slug'
     | '/_site/registry_/submit'
     | '/_site/state-of-the-field/$slug'
+    | '/_site/state-of-the-field/how-we-measure'
     | '/_site/the-field/$slug'
     | '/_site/voices/$slug'
     | '/_site/ask/'
@@ -1452,6 +1465,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteStateOfTheFieldSlugRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/state-of-the-field/how-we-measure': {
+      id: '/_site/state-of-the-field/how-we-measure'
+      path: '/state-of-the-field/how-we-measure'
+      fullPath: '/state-of-the-field/how-we-measure'
+      preLoaderRoute: typeof SiteStateOfTheFieldHowWeMeasureRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/the-field/': {
       id: '/_site/the-field/'
       path: '/the-field'
@@ -1585,6 +1605,7 @@ interface SiteRouteChildren {
   SiteRegistrySlugRoute: typeof SiteRegistrySlugRoute
   SiteRegistrySubmitRoute: typeof SiteRegistrySubmitRoute
   SiteStateOfTheFieldSlugRoute: typeof SiteStateOfTheFieldSlugRoute
+  SiteStateOfTheFieldHowWeMeasureRoute: typeof SiteStateOfTheFieldHowWeMeasureRoute
   SiteTheFieldSlugRoute: typeof SiteTheFieldSlugRoute
   SiteVoicesSlugRoute: typeof SiteVoicesSlugRoute
   SiteAskIndexRoute: typeof SiteAskIndexRoute
@@ -1655,6 +1676,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteRegistrySlugRoute: SiteRegistrySlugRoute,
   SiteRegistrySubmitRoute: SiteRegistrySubmitRoute,
   SiteStateOfTheFieldSlugRoute: SiteStateOfTheFieldSlugRoute,
+  SiteStateOfTheFieldHowWeMeasureRoute: SiteStateOfTheFieldHowWeMeasureRoute,
   SiteTheFieldSlugRoute: SiteTheFieldSlugRoute,
   SiteVoicesSlugRoute: SiteVoicesSlugRoute,
   SiteAskIndexRoute: SiteAskIndexRoute,
