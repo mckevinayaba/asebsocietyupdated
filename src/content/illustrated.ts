@@ -107,6 +107,22 @@ export const illustratedPieces: IllustratedPiece[] = [
       { label: "Work with ASEB Society", to: "/work-with-us" },
     ],
   },
+  {
+    slug: "a-directory-is-not-a-map",
+    number: "11",
+    title: "A directory is not a map",
+    caption: "Knowing everybody in the village is not the same as having a village that works together.",
+    lesson: [
+      "Most ecosystems can produce a list of who is there: the hubs, the investors, the universities, the programmes. Far fewer can show how those organisations actually work together, who refers founders to whom, who funds, mentors or buys from whom, and where founders fall between the cracks.",
+      "A list tells you who exists. A map tells you how support moves, where it is strong, and where it breaks down. The most useful thing a map reveals is often a gap: a group of enterprises that nobody is connected to yet.",
+      "Mapping relationships is everyday ecosystem building work. It starts simply, with what you have seen rather than what you assume, and it becomes useful once the people on the map recognise it and help correct it.",
+    ],
+    alt: "Two panels. On the left, titled a directory, eight kinds of participant are listed one under another: a hub, investors, a university, an accelerator, a bank, government, mentors and rural enterprises. On the right, titled a map, the same eight appear as points joined by lines showing who works with whom, with the strongest links running through mentors. Rural enterprises stand alone, circled, with the words no connection yet.",
+    links: [
+      { label: "The Field Registry", to: "/registry" },
+      { label: "Roles in the field", to: "/field" },
+    ],
+  },
 ];
 
 export const illustratedBySlug = (slug: string) => illustratedPieces.find((p) => p.slug === slug);

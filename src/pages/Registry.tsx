@@ -8,6 +8,8 @@ import { PageHero } from "@/components/PageHero";
 import { Btn, TLink } from "@/components/Arrow";
 import NotFound from "./NotFound";
 import { Sheet } from "@/components/shell/Sheet";
+import { asset } from "@/lib/asset";
+import { IllustratedCard } from "@/components/illustrated/IllustratedCard";
 
 const PAGE = 24;
 
@@ -148,6 +150,27 @@ export function RegistryIndex() {
           <p className="mt-12 max-w-3xl text-[0.8125rem] leading-relaxed text-stone">
             Every record links to its public source. Submit a proposed record or request to claim an existing profile for Secretariat review. Registry inclusion does not establish Society membership or professional accreditation.
           </p>
+        </div>
+      </section>
+
+      <section className="section border-t border-hairline bg-paper" aria-labelledby="map-title">
+        <div className="wrap">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-5">
+              <p className="eyebrow">From a directory to a map</p>
+              <h2 id="map-title" className="mt-5 text-display-sm">Knowing who is there is the start. Knowing how they work together is the map.</h2>
+            </div>
+            <div className="lg:col-span-6 lg:col-start-7">
+              <p className="text-[1.0625rem] leading-relaxed">The Field Registry records who builds Africa's ecosystems. It does not yet show how they work together: who refers founders to whom, who funds, mentors or buys from whom, and where support breaks down. That knowledge sits with the people who do the work, in every city and region.</p>
+              <p className="mt-4 text-[1.0625rem] leading-relaxed">The ASEB Society Ecosystem Mapping Template helps you map it for your own ecosystem. List the participants, record the relationships you have actually seen, and mark the gaps. Then check the map with the people on it.</p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <a href={asset("downloads/aseb-society-ecosystem-mapping-template.xlsx")} download className="btn btn-primary">Download the mapping template <span className="arr" aria-hidden="true">↓</span></a>
+                <span className="text-[0.8125rem] text-stone">Excel workbook, 22 KB. Free to use and adapt.</span>
+              </div>
+              <p className="mt-5 text-[0.8125rem] leading-relaxed text-stone">A working tool, not a standard or an assessment. It asks for organisations and public roles only, never personal contact details.</p>
+            </div>
+          </div>
+          <IllustratedCard slug="a-directory-is-not-a-map" layout="band" className="mt-16" />
         </div>
       </section>
     </>

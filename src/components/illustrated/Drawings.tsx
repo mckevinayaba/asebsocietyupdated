@@ -314,6 +314,56 @@ export function AllTheIngredients() {
   );
 }
 
+// A directory is not a map. The same eight kinds of participant appear twice: once as a list, and
+// once as a network of working relationships, with one group nobody is connected to yet.
+// [label, x, y, label position]
+const MAP_NODES: [string, number, number, "above" | "below"][] = [
+  ["a hub", 240, 74, "above"], ["investors", 340, 62, "above"], ["a university", 362, 136, "below"], ["an accelerator", 256, 150, "below"],
+  ["a bank", 236, 206, "below"], ["government", 312, 196, "below"], ["mentors", 296, 108, "above"], ["rural enterprises", 364, 196, "below"],
+];
+const MAP_LINKS: [number, number, boolean][] = [
+  [0, 6, true], [6, 1, true], [1, 2, false], [6, 3, false], [3, 0, false], [2, 3, false], [4, 5, false], [5, 0, false], [6, 2, false], [1, 3, false],
+];
+
+export function ADirectoryIsNotAMap() {
+  const label = { fontSize: 8, fill: "currentColor", stroke: "none", style: { fontFamily: "inherit" } };
+  // A soft outline in the page colour keeps labels readable where they cross a line.
+  const halo = { stroke: "var(--color-paper)", strokeWidth: 3, paintOrder: "stroke" as const };
+  return (
+    <svg viewBox="0 0 400 260" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      <text x="20" y="30" {...label} fontSize={10} fontWeight={600}>A directory</text>
+      <text x="220" y="30" {...label} fontSize={10} fontWeight={600}>A map</text>
+      <path d="M200 20 V244" stroke={sand} strokeDasharray="3 5" />
+      {/* The directory: everyone listed, nobody connected */}
+      <path d="M20 40 H180" strokeWidth={1} />
+      {MAP_NODES.map(([name], i) => (
+        <g key={name}>
+          <rect x="22" y={52 + i * 23} width="8" height="8" fill="var(--color-ivory)" />
+          <text x="40" y={60 + i * 23} {...label} fontSize={9}>{name}</text>
+          <path d={`M20 ${68 + i * 23} H180`} strokeWidth={0.6} stroke={sand} />
+        </g>
+      ))}
+      {/* The map: who actually works with whom */}
+      {MAP_LINKS.map(([a, b, strong]) => {
+        const [, x1, y1] = MAP_NODES[a]!;
+        const [, x2, y2] = MAP_NODES[b]!;
+        return <path key={`${a}-${b}`} d={`M${x1} ${y1} L${x2} ${y2}`} stroke={strong ? signal : "currentColor"} strokeWidth={strong ? 2.4 : 1.1} />;
+      })}
+      {MAP_NODES.map(([name, x, y, place], i) => {
+        const gap = i === 7;
+        return (
+          <g key={name}>
+            {gap && <circle cx={x} cy={y} r={14} stroke={signal} strokeDasharray="3 3" />}
+            <circle cx={x} cy={y} r={7} fill={gap ? "var(--color-ivory)" : "var(--color-teal-soft)"} />
+            <text x={x} y={place === "above" ? y - 12 : y + (gap ? 26 : 19)} {...label} {...halo} textAnchor="middle">{name}</text>
+          </g>
+        );
+      })}
+      <text x="364" y="236" {...label} {...halo} textAnchor="middle" fill={signal} fontWeight={600}>no connection yet</text>
+    </svg>
+  );
+}
+
 export const drawings: Record<string, ComponentType> = {
   "same-seeds-different-soil": SameSeedsDifferentSoil,
   "the-dusty-report": TheDustyReport,
@@ -321,4 +371,5 @@ export const drawings: Record<string, ComponentType> = {
   "the-village-orchestra": TheVillageOrchestra,
   "more-than-its-tallest-trees": MoreThanItsTallestTrees,
   "all-the-ingredients": AllTheIngredients,
+  "a-directory-is-not-a-map": ADirectoryIsNotAMap,
 };
