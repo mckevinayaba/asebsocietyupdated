@@ -93,4 +93,34 @@ export const evidence: EvidenceItem[] = [
     href: "https://www.asebs.com/speakers",
     conditions: ["Policy and Regulatory Environments", "Trust, Coordination and Data"],
   },
+  {
+    kind: "Paper",
+    title: "Enabling Entrepreneurial Ecosystems: Insights from Ecology to Inform Effective Entrepreneurship Policy",
+    authors: "Philip E. Auerswald, George Mason University. Kauffman Foundation Research Series on City, Metro, and Regional Entrepreneurship",
+    year: "2015",
+    summary:
+      "Takes the ecosystem metaphor seriously and draws on ecology to argue that entrepreneurship is the creation of new combinations, that crises open space for new ventures, and that support focused only on financing or training founders, without attention to their surroundings, falls short. It proposes six principles: favour incumbents less, listen to entrepreneurs, map the ecosystem, think big but start small and move fast, avoid artificially segmenting the community, and prepare to capitalise on crises.",
+    forPractice:
+      "Map who is in your ecosystem and how they connect, then check the map with the people on it. Expect the same person to be a founder, mentor, investor and customer at different times. Measure against a clear baseline drawn from your own ecosystem and update it regularly, rather than waiting for a gold standard study. The evidence is drawn mainly from the United States, so test it against African conditions before relying on it.",
+    href: "https://www.kauffman.org/wp-content/uploads/2019/12/enabling_entrepreneurial_ecosystems.pdf",
+    conditions: ["Policy and Regulatory Environments", "Trust, Coordination and Data", "Environmental and Contextual Constraints"],
+  },
 ];
+
+// Short, verbatim quotations from the Evidence Library, placed beside the argument they support.
+// Quotations keep their original spelling. Each names its source and links to the library.
+export type EvidenceNote = { quote: string; source: string; context?: string };
+export const evidenceNotes = {
+  systems: {
+    quote: "Experience with programs that support entrepreneurs has called into question the effectiveness of interventions that focus solely on financing entrepreneurs or developing their personal abilities without paying specific attention to the operational context.",
+    source: "Philip E. Auerswald, Enabling Entrepreneurial Ecosystems, Kauffman Foundation, 2015",
+  },
+  measurement: {
+    quote: "Quality assessments will be those that are carried out according to a clearly defined baseline, connected to the reality of the particular ecosystem (or ecosystems) in question, and updated on a regular basis.",
+    source: "Philip E. Auerswald, Enabling Entrepreneurial Ecosystems, Kauffman Foundation, 2015",
+  },
+  convening: {
+    quote: "If the public sector or entrepreneurship support organizations attempt to engage entrepreneurs, they should target local sources and in-person events.",
+    source: "Motoyama et al., quoted in Philip E. Auerswald, Enabling Entrepreneurial Ecosystems, Kauffman Foundation, 2015",
+  },
+} satisfies Record<string, EvidenceNote>;
