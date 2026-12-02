@@ -11,6 +11,7 @@ import { ActionBar } from "@/components/village/ActionBar";
 import { NotYetLive, Prose, timeAgo } from "@/components/village/Primitives";
 import { Btn, TLink } from "@/components/Arrow";
 import { productProblems } from "@/content/proposition";
+import { IllustratedCard } from "@/components/illustrated/IllustratedCard";
 
 const classes = [
   ["Research evidence", "Peer-reviewed or methodologically documented research."],
@@ -38,6 +39,9 @@ export function StateOfFieldPage() {
           <dl className="mt-5 grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">{classes.map(([k, v]) => <div key={k} className="bg-ivory p-5"><dt className="font-semibold">{k}</dt><dd className="mt-1 text-[0.9375rem] text-stone">{v}</dd></div>)}</dl>
           <p className="mt-4 text-[0.875rem] text-stone">No national statistics are estimated here. The first continental State of the Field report will be published when its research is complete.</p>
         </div>
+      </section>
+      <section className="section-tight" aria-label="Measuring ecosystems">
+        <div className="wrap"><IllustratedCard slug="same-ambition-different-starting-points" layout="band" /></div>
       </section>
       <section className="section-tight">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-10">

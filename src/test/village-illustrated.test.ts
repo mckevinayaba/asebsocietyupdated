@@ -53,6 +53,11 @@ describe("The Village Illustrated", () => {
     expect(read("src/pages/WhyAseb.tsx")).toMatch(/IllustratedCard slug="the-invisible-roots" layout="band"/);
     expect(read("src/pages/Framework.tsx")).toMatch(/IllustratedCard slug="all-the-ingredients" layout="band"/);
     expect(read("src/pages/Registry.tsx")).toMatch(/IllustratedCard slug="a-directory-is-not-a-map" layout="band"/);
+    expect(read("src/pages/Field.tsx")).toMatch(/IllustratedCard slug="one-person-many-roles" layout="band"/);
+    expect(read("src/pages/ProgrammePage.tsx")).toMatch(/programme === "field-lab" && <IllustratedCard slug="the-empty-chair"/);
+    expect(read("src/pages/WhyAseb.tsx")).toMatch(/IllustratedCard slug="room-to-grow" layout="band"/);
+    expect(read("src/pages/village/StateOfField.tsx")).toMatch(/IllustratedCard slug="same-ambition-different-starting-points" layout="band"/);
+    expect(read("src/pages/village/Playbook.tsx")).toMatch(/IllustratedCard slug="the-dusty-report"/);
   });
 
   it("lists the collection and each piece in the sitemap", () => {

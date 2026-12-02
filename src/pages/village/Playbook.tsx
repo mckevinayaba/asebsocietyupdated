@@ -6,11 +6,12 @@ import { playbookChapters, products, tagline } from "@/content/products";
 import { useCommunity, useEngagement, EngagementProvider } from "@/hooks/use-community";
 import { ContentCard } from "@/components/village/ContentCard";
 import { NotYetLive, Prose, timeAgo } from "@/components/village/Primitives";
-import { Btn } from "@/components/Arrow";
+import { Btn, TLink } from "@/components/Arrow";
 import { productProblems } from "@/content/proposition";
 import { ContributionPrompts } from "@/components/proposition/ContributionPrompts";
 import { IllustratedCard } from "@/components/illustrated/IllustratedCard";
 import { PracticeNote } from "@/components/PracticeNote";
+import { principlesNote, workingPrinciples } from "@/content/principles";
 
 const statusText: Record<string, string> = {
   proposed: "Proposed topic", open: "Open for contributions", drafting: "Being drafted", in_review: "In editorial review", published: "Published edition", archived: "Archived",
@@ -63,6 +64,28 @@ export function PlaybookPage() {
           </ol>
         </div>
         {!community.available && community.ready && <div className="wrap mt-10"><NotYetLive what="Playbook contributions" /></div>}
+      </section>
+      <section className="section border-t border-hairline bg-paper" aria-labelledby="principles-title">
+        <div className="wrap">
+          <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-6">
+              <p className="eyebrow">Working principles</p>
+              <h2 id="principles-title" className="mt-5 text-display-sm">Six principles for ecosystem builders.</h2>
+            </div>
+            <p className="text-[1rem] leading-relaxed text-stone lg:col-span-5 lg:col-start-8 lg:self-end">{principlesNote}</p>
+          </div>
+          <ul className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+            {workingPrinciples.map((p) => (
+              <li key={p.title} className="flex flex-col justify-between gap-6 bg-ivory p-6">
+                <div>
+                  <h3 className="font-display text-[1.375rem] leading-snug">{p.title}</h3>
+                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-stone">{p.line}</p>
+                </div>
+                <TLink to={p.to}>{p.label}</TLink>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
       <section className="section-tight border-t border-hairline" aria-labelledby="lexicon-title">
         <div className="wrap grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">

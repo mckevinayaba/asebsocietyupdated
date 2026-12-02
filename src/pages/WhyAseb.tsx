@@ -120,6 +120,7 @@ export default function WhyAseb() {
             <Source><Ext href="https://www.standardbank.co.za/static_file/South%20Africa/PDF/Township%20Informal%20Economy%20Insights%20Report%202025/Standard%20Bank%20Township%20Informal%20Economy%20Report%20October%202025%20Final.pdf">Standard Bank, Township Informal Economy Report, 2025</Ext></Source>
           </div>
         </div>
+        <div className="wrap mt-16"><IllustratedCard slug="room-to-grow" layout="band" /></div>
       </section>
 
       <section className="section border-t border-hairline bg-paper" aria-labelledby="endure-title">

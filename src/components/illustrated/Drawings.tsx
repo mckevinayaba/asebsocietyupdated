@@ -364,6 +364,140 @@ export function ADirectoryIsNotAMap() {
   );
 }
 
+// One person, many roles. The same person, in the same sand-coloured top, appears three times:
+// asking for advice, mentoring someone newer, and investing in another founder.
+export function OnePersonManyRoles() {
+  const label = { fill: "currentColor", stroke: "none", textAnchor: "middle" as const, style: { fontFamily: "inherit" } };
+  return (
+    <svg viewBox="0 0 400 260" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {[[70, "Yesterday", "a founder asking for advice"], [200, "Today", "a mentor to someone newer"], [330, "Tomorrow", "an investor in others"]].map(([x, when, what]) => (
+        <g key={when as string}>
+          <text x={x as number} y="30" {...label} fontSize={10} fontWeight={600}>{when as string}</text>
+          <text x={x as number} y="246" {...label} fontSize={8.5}>{what as string}</text>
+        </g>
+      ))}
+      {/* Yesterday: asking a question */}
+      <Person x={70} y={148} s={1.2} arms="forward" fill={sand} />
+      <path d="M86 118 Q86 100 104 100 H120 Q132 100 132 112 Q132 124 120 124 H100 L92 132 L94 124 Q86 124 86 118 Z" />
+      <text x="109" y="117" {...label} fontSize={13} fontWeight={600} fill={signal}>?</text>
+      {/* Today: mentoring someone newer */}
+      <Person x={184} y={148} s={1.2} arms="forward" fill={sand} />
+      <Person x={226} y={166} s={0.9} />
+      <path d="M150 112 Q150 98 164 98 H178 Q186 98 186 106 Q186 114 178 114 H172 L176 122 L164 114 Q150 114 150 112 Z" />
+      <path d="M160 106 H176" stroke={signal} />
+      {/* Tomorrow: investing in another founder */}
+      <Person x={318} y={148} s={1.2} arms="forward" fill={sand} />
+      <Person x={360} y={166} s={0.9} />
+      <circle cx={340} cy={186} r={6} fill={signal} stroke="none" />
+      <path d="M337 186 H343" stroke="var(--color-ivory)" strokeWidth={1.2} />
+      {/* The path between roles */}
+      <path d="M110 206 Q133 192 156 206" stroke={teal} />
+      <path d="M150 200 L156 206 L148 209" stroke={teal} />
+      <path d="M244 206 Q267 192 290 206" stroke={teal} />
+      <path d="M284 200 L290 206 L282 209" stroke={teal} />
+      <path d="M20 222 H380" />
+    </svg>
+  );
+}
+
+// The most important chair in the room is empty. A workshop designs support for entrepreneurs,
+// and the chair with the entrepreneur's name card has nobody in it.
+export function TheEmptyChair() {
+  const label = { fill: "currentColor", stroke: "none", textAnchor: "middle" as const, style: { fontFamily: "inherit" } };
+  return (
+    <svg viewBox="0 0 400 260" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* The whiteboard */}
+      <rect x="112" y="18" width="176" height="52" fill="var(--color-ivory)" />
+      <text x="200" y="38" {...label} fontSize={9} fontWeight={600}>What entrepreneurs need</text>
+      <path d="M134 50 H266 M134 60 H232" stroke={sand} />
+      {/* Chair backs */}
+      {[86, 152, 236, 306].map((x) => <path key={x} d={`M${x - 17} 168 V124 Q${x - 17} 114 ${x - 8} 114 H${x + 8} Q${x + 17} 114 ${x + 17} 124 V168`} fill="var(--color-ivory)" />)}
+      {/* Three people talking about entrepreneurs */}
+      <Person x={86} y={126} arms="forward" fill={teal} />
+      <Person x={152} y={126} arms="forward" fill={sand} />
+      <Person x={236} y={126} arms="forward" fill={umber} />
+      <path d="M100 106 Q100 94 114 94 H128 Q136 94 136 102 Q136 110 128 110 H110 L104 116 Z" />
+      <path d="M248 106 Q248 94 262 94 H276 Q284 94 284 102 Q284 110 276 110 H258 L252 116 Z" />
+      {/* The table hides everyone's legs */}
+      <path d="M40 168 H360 V194 H40 Z" fill="var(--color-ivory)" />
+      <path d="M58 194 V226 M342 194 V226" />
+      {/* The empty chair's name card */}
+      <path d="M270 168 L276 150 H336 L342 168 Z" fill="var(--color-ivory)" stroke={signal} />
+      <text x="306" y="163" {...label} fontSize={8} fontWeight={600} fill={signal}>Entrepreneur</text>
+      <path d="M20 226 H380" />
+    </svg>
+  );
+}
+
+// Even a good seed needs room to grow. An established tree's canopy takes the light, so the
+// sapling beneath it struggles, while a sapling in a clearing grows.
+export function RoomToGrow() {
+  const label = { fill: "currentColor", stroke: "none", textAnchor: "middle" as const, style: { fontFamily: "inherit" } };
+  return (
+    <svg viewBox="0 0 400 260" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* The sun and its light: customers, contracts, relationships */}
+      <circle cx={352} cy={40} r={16} fill={signal} fillOpacity={0.85} stroke="none" />
+      {[[262, 78], [256, 104], [246, 128]].map(([x, y]) => <path key={`${x}-${y}`} d={`M336 48 L${x} ${y}`} stroke={signal} strokeDasharray="4 4" />)}
+      <path d="M340 58 L312 196" stroke={signal} strokeDasharray="4 4" />
+      <text x="372" y="74" {...label} fontSize={8} fill={signal}>customers</text>
+      <text x="372" y="85" {...label} fontSize={8} fill={signal}>contracts</text>
+      <text x="372" y="96" {...label} fontSize={8} fill={signal}>relationships</text>
+      {/* The established tree */}
+      <path d="M144 214 L148 120 H160 L164 214 Z" fill={umber} fillOpacity={0.55} />
+      <ellipse cx={152} cy={96} rx={112} ry={48} fill="var(--color-teal-soft)" />
+      <ellipse cx={112} cy={84} rx={52} ry={30} fill="var(--color-teal-soft)" />
+      <ellipse cx={196} cy={82} rx={56} ry={30} fill="var(--color-teal-soft)" />
+      <text x="152" y="102" {...label} fontSize={9} fontWeight={600}>established firms</text>
+      {/* Shade under the canopy */}
+      <path d="M48 214 Q152 196 258 214" stroke={sand} strokeDasharray="2 5" />
+      {/* The sapling in the shade */}
+      <path d="M96 214 Q94 200 99 190" />
+      <path d="M99 190 Q92 186 88 192 M99 192 Q104 188 108 194" stroke={teal} />
+      {/* The sapling in the clearing */}
+      <path d="M312 214 V170" />
+      <path d="M312 186 Q298 172 292 182 Q302 190 312 186 M312 178 Q326 164 332 174 Q322 182 312 178 M312 172 Q306 158 314 154 Q318 164 312 172" fill={teal} fillOpacity={0.35} stroke={teal} />
+      <path d="M20 214 H380" />
+      <text x="96" y="234" {...label} fontSize={8.5}>a new enterprise in the shade</text>
+      <text x="312" y="234" {...label} fontSize={8.5}>a new enterprise with room to grow</text>
+    </svg>
+  );
+}
+
+// Same ambition, different starting points. A city technology ecosystem and a rural enterprise
+// ecosystem share one goal and need different things to reach it. Illustrative priorities only.
+export function DifferentStartingPoints() {
+  const label = { fill: "currentColor", stroke: "none", textAnchor: "middle" as const, style: { fontFamily: "inherit" } };
+  const city = ["investment", "specialised talent", "turning technology into products", "international markets"];
+  const rural = ["transport", "processing facilities", "connections to markets", "finance that suits seasonal income"];
+  return (
+    <svg viewBox="0 0 400 260" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* The shared ambition */}
+      <rect x="70" y="12" width="260" height="26" fill="var(--color-ivory)" stroke={signal} />
+      <text x="200" y="29" {...label} fontSize={9.5} fontWeight={600}>One ambition: a stronger ecosystem</text>
+      <path d="M100 66 V44 M94 50 L100 44 L106 50 M300 66 V44 M294 50 L300 44 L306 50" stroke={signal} />
+      <path d="M200 52 V252" stroke={sand} strokeDasharray="3 5" />
+      {/* A city technology ecosystem */}
+      {[[28, 96, 24, 44], [56, 76, 22, 64], [82, 104, 26, 36], [112, 70, 20, 70], [136, 100, 30, 40]].map(([x, y, w, h]) => (
+        <g key={`${x}`}>
+          <rect x={x} y={y} width={w} height={h} fill="var(--color-teal-soft)" />
+          {Array.from({ length: Math.floor((h as number) / 14) }, (_, i) => <path key={i} d={`M${(x as number) + 5} ${(y as number) + 8 + i * 14} H${(x as number) + (w as number) - 5}`} strokeWidth={1} stroke={teal} />)}
+        </g>
+      ))}
+      {/* A rural enterprise ecosystem */}
+      <path d="M216 140 Q256 102 296 140 Q336 112 384 140" fill="var(--color-teal-soft)" />
+      <path d="M268 140 Q276 122 300 116 Q320 112 334 104" stroke={sand} strokeWidth={3} />
+      <path d="M330 140 V114 L346 102 L362 114 V140" fill="var(--color-ivory)" />
+      <path d="M342 140 V126 H350 V140" />
+      {[228, 238, 248].map((x) => <path key={x} d={`M${x} 140 V130 M${x} 134 Q${x - 4} 128 ${x - 6} 130 M${x} 132 Q${x + 4} 126 ${x + 6} 128`} stroke={teal} strokeWidth={1.2} />)}
+      <path d="M16 140 H184 M216 140 H384" />
+      <text x="100" y="160" {...label} fontSize={9} fontWeight={600}>A city technology ecosystem</text>
+      <text x="300" y="160" {...label} fontSize={9} fontWeight={600}>A rural enterprise ecosystem</text>
+      {city.map((t, i) => <text key={t} x="100" y={180 + i * 15} {...label} fontSize={8.5}>{t}</text>)}
+      {rural.map((t, i) => <text key={t} x="300" y={180 + i * 15} {...label} fontSize={8.5}>{t}</text>)}
+    </svg>
+  );
+}
+
 export const drawings: Record<string, ComponentType> = {
   "same-seeds-different-soil": SameSeedsDifferentSoil,
   "the-dusty-report": TheDustyReport,
@@ -372,4 +506,8 @@ export const drawings: Record<string, ComponentType> = {
   "more-than-its-tallest-trees": MoreThanItsTallestTrees,
   "all-the-ingredients": AllTheIngredients,
   "a-directory-is-not-a-map": ADirectoryIsNotAMap,
+  "one-person-many-roles": OnePersonManyRoles,
+  "the-empty-chair": TheEmptyChair,
+  "room-to-grow": RoomToGrow,
+  "same-ambition-different-starting-points": DifferentStartingPoints,
 };
