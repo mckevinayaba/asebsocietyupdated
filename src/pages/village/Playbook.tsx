@@ -9,6 +9,8 @@ import { NotYetLive, Prose, timeAgo } from "@/components/village/Primitives";
 import { Btn } from "@/components/Arrow";
 import { productProblems } from "@/content/proposition";
 import { ContributionPrompts } from "@/components/proposition/ContributionPrompts";
+import { IllustratedCard } from "@/components/illustrated/IllustratedCard";
+import { PracticeNote } from "@/components/PracticeNote";
 
 const statusText: Record<string, string> = {
   proposed: "Proposed topic", open: "Open for contributions", drafting: "Being drafted", in_review: "In editorial review", published: "Published edition", archived: "Archived",
@@ -45,7 +47,9 @@ export function PlaybookPage() {
               <li><span className="block font-semibold text-ink">Editors review</span>They may ask for evidence or clarification. Your original contribution is always preserved.</li>
               <li><span className="block font-semibold text-ink">Chapters evolve</span>Approved material informs versioned chapter drafts, with contributors credited and sources cited.</li>
             </ol>
-            <p className="mt-6 border-l-2 border-signal pl-4 text-[0.875rem] text-stone">These are proposed editorial topics. No chapter is an institutional standard until it is published as one. The Playbook draws on the 2017 Kauffman ESHIP Playbook only as a historical reference. It is written from African practice.</p>
+            <p className="mt-6 border-l-2 border-signal pl-4 text-[0.875rem] text-stone">These are proposed editorial topics. No chapter is an institutional standard until it is published as one. The Playbook is written from African practice, by the people who do the work.</p>
+            <IllustratedCard slug="the-dusty-report" className="mt-12 hidden lg:block" />
+            <PracticeNote id="knowledge" className="mt-12 hidden lg:block" />
           </div>
           <ol className="border-t border-ink lg:col-span-7 lg:col-start-6">
             {list.map((c) => (

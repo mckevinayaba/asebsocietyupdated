@@ -11,7 +11,7 @@ import { photo, assignments } from "@/content/photography";
 import { summitPositioning, summitGovernance } from "@/content/institution";
 import { summitSocietyRelationship } from "@/content/proposition";
 import { AnnualCycle } from "@/components/proposition/AnnualCycle";
-import { EvidenceNote } from "@/components/EvidenceNote";
+import { PracticeNote } from "@/components/PracticeNote";
 
 export default function Summit() {
   return (
@@ -70,7 +70,7 @@ export default function Summit() {
               <p className="mt-3 font-display text-[2.25rem] leading-none">{nextSummit.place} {nextSummit.year}</p>
               <p className="mt-4 text-[0.9375rem] leading-relaxed text-ivory/80">{nextSummit.line}</p>
             </div>
-            <EvidenceNote id="convening" className="mt-10 hidden lg:block" />
+            <PracticeNote id="convening" className="mt-10 hidden lg:block" />
           </div>
         </div>
       </section>
