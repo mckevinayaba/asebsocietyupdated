@@ -62,7 +62,7 @@ export default function Home() {
             <p className="eyebrow text-sand">The economics of interdependence</p>
             <h2 id="village-title" className="mt-5 font-display text-title italic">It Takes a Village.</h2>
             <p className="mt-6 text-[0.9375rem] leading-relaxed text-ivory/70">One way to see why ecosystem builders matter. Economic development has many drivers, and enterprise is one of them.</p>
-            <IllustratedCard slug="the-invisible-roots" dark className="mt-12 hidden lg:block" />
+            <IllustratedCard slug="more-than-its-tallest-trees" dark className="mt-12 hidden lg:block" />
           </div>
           <ol className="lg:col-span-7 lg:col-start-6">
             {interdependence.map((line, i) => (

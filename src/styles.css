@@ -60,6 +60,25 @@
   --ease-quiet: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* Illustration palette: used only inside The Village Illustrated drawings, never for interface.
+   "static" keeps these variables in the stylesheet, because no utility class uses them. */
+@theme static {
+  --color-forest-sky: #0c201d;
+  --color-forest-sky-2: #25463a;
+  --color-forest-glow: #c99b51;
+  --color-forest-distant: #325848;
+  --color-forest-soil: #574834;
+  --color-forest-bark: #a78253;
+  --color-forest-bark-light: #b99867;
+  --color-forest-canopy: #557a59;
+  --color-forest-canopy-line: #a5ad73;
+  --color-forest-understory: #8e9c65;
+  --color-forest-understory-line: #c3b480;
+  --color-forest-root: #d0ab72;
+  --color-forest-sprout: #a7b77b;
+  --color-forest-label: #e8d4b0;
+}
+
 @utility max-w-site { max-width: 1240px; }
 @utility max-w-prose { max-width: 40rem; }
 @utility rounded { border-radius: 2px; }
