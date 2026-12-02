@@ -43,7 +43,7 @@ export function VoicesPage() {
             <div className="lg:col-span-5">
               <p className="text-[1.0625rem] leading-relaxed text-stone">Behind every ecosystem are stories the world has never heard. The people who built institutions, the founders whose lives were changed, the communities that created opportunities, the failures nobody talks about and the lessons Africa cannot afford to lose.</p>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-stone">{productProblems.voices} Stories are personal accounts, reviewed and published with consent. They are not independently verified evidence.</p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row"><Btn to="/contribute?kind=voice">We want your story</Btn><Btn to="/voices?category=founders" variant="line">Founders' Voices</Btn></div>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><Btn to="/contribute?kind=voice">We want your story</Btn><Btn to="/voices?category=founders" variant="line">Founders' Voices</Btn></div>
             </div>
           </div>
         </div>

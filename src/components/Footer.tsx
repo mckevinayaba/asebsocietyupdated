@@ -2,6 +2,7 @@ import { Link } from "@/lib/router";
 import { Logo } from "./Logo";
 import { footerNav } from "@/content/site";
 import { positioning } from "@/content/case";
+import { PolicyLinks } from "./PolicyNotice";
 
 export function Footer() {
   return (
@@ -30,6 +31,7 @@ export function Footer() {
         </div>
         <div className="rule mt-20 flex flex-col gap-4 pt-8 text-[0.8125rem] text-stone-light md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} ASEB Society. Johannesburg, South Africa. A mandate across Africa’s 54 nations.</p>
+          <PolicyLinks />
           <p>Photography from ASEB Summit and Awards editions. Photos: ASEB Society. <a className="underline underline-offset-4 hover:text-ivory" href="https://www.asebs.com" target="_blank" rel="noreferrer">asebs.com ↗</a></p>
         </div>
       </div>

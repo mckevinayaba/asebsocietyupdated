@@ -16,6 +16,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { MemberProvider } from "@/hooks/use-member";
 import { ServiceWorker } from "@/components/shell/ServiceWorker";
+import { defaultShareImage, siteOrigin } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -75,6 +76,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { name: "apple-mobile-web-app-title", content: "ASEB Society" },
       { property: "og:site_name", content: "ASEB Society" },
+      // Fallback share preview for routes that set no image of their own. A route's own og:image
+      // and twitter:card win, because the deepest route's tag of the same name is kept.
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: `${siteOrigin}${defaultShareImage}` },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       {

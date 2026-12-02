@@ -24,8 +24,10 @@ import { Route as SiteCollaborateRouteImport } from './routes/_site.collaborate'
 import { Route as SiteCommunitiesRouteImport } from './routes/_site.communities'
 import { Route as SiteCommunityGuidelinesRouteImport } from './routes/_site.community-guidelines'
 import { Route as SiteContributeRouteImport } from './routes/_site.contribute'
+import { Route as SiteContributorTermsRouteImport } from './routes/_site.contributor-terms'
 import { Route as SiteCountryPartnersRouteImport } from './routes/_site.country-partners'
 import { Route as SiteDiscoverRouteImport } from './routes/_site.discover'
+import { Route as SiteEditorialPolicyRouteImport } from './routes/_site.editorial-policy'
 import { Route as SiteEvidenceRouteImport } from './routes/_site.evidence'
 import { Route as SiteFieldLabRouteImport } from './routes/_site.field-lab'
 import { Route as SiteFounderVoicesRouteImport } from './routes/_site.founder-voices'
@@ -40,10 +42,12 @@ import { Route as SiteLearningRouteImport } from './routes/_site.learning'
 import { Route as SiteOnboardingRouteImport } from './routes/_site.onboarding'
 import { Route as SitePartnersRouteImport } from './routes/_site.partners'
 import { Route as SitePeopleRouteImport } from './routes/_site.people'
+import { Route as SitePrivacyRouteImport } from './routes/_site.privacy'
 import { Route as SiteProgressRouteImport } from './routes/_site.progress'
 import { Route as SiteSdgsRouteImport } from './routes/_site.sdgs'
 import { Route as SiteStoriesFromTheFieldRouteImport } from './routes/_site.stories-from-the-field'
 import { Route as SiteSummitRouteImport } from './routes/_site.summit'
+import { Route as SiteTermsRouteImport } from './routes/_site.terms'
 import { Route as SiteWhatWeBuildRouteImport } from './routes/_site.what-we-build'
 import { Route as SiteWhyAsebRouteImport } from './routes/_site.why-aseb'
 import { Route as SiteWorkWithUsRouteImport } from './routes/_site.work-with-us'
@@ -158,6 +162,11 @@ const SiteContributeRoute = SiteContributeRouteImport.update({
   path: '/contribute',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteContributorTermsRoute = SiteContributorTermsRouteImport.update({
+  id: '/contributor-terms',
+  path: '/contributor-terms',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteCountryPartnersRoute = SiteCountryPartnersRouteImport.update({
   id: '/country-partners',
   path: '/country-partners',
@@ -166,6 +175,11 @@ const SiteCountryPartnersRoute = SiteCountryPartnersRouteImport.update({
 const SiteDiscoverRoute = SiteDiscoverRouteImport.update({
   id: '/discover',
   path: '/discover',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteEditorialPolicyRoute = SiteEditorialPolicyRouteImport.update({
+  id: '/editorial-policy',
+  path: '/editorial-policy',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteEvidenceRoute = SiteEvidenceRouteImport.update({
@@ -238,6 +252,11 @@ const SitePeopleRoute = SitePeopleRouteImport.update({
   path: '/people',
   getParentRoute: () => SiteRoute,
 } as any)
+const SitePrivacyRoute = SitePrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteProgressRoute = SiteProgressRouteImport.update({
   id: '/progress',
   path: '/progress',
@@ -256,6 +275,11 @@ const SiteStoriesFromTheFieldRoute = SiteStoriesFromTheFieldRouteImport.update({
 const SiteSummitRoute = SiteSummitRouteImport.update({
   id: '/summit',
   path: '/summit',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteTermsRoute = SiteTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteWhatWeBuildRoute = SiteWhatWeBuildRouteImport.update({
@@ -470,8 +494,10 @@ export interface FileRoutesByFullPath {
   '/communities': typeof SiteCommunitiesRoute
   '/community-guidelines': typeof SiteCommunityGuidelinesRoute
   '/contribute': typeof SiteContributeRoute
+  '/contributor-terms': typeof SiteContributorTermsRoute
   '/country-partners': typeof SiteCountryPartnersRoute
   '/discover': typeof SiteDiscoverRoute
+  '/editorial-policy': typeof SiteEditorialPolicyRoute
   '/evidence': typeof SiteEvidenceRoute
   '/field-lab': typeof SiteFieldLabRoute
   '/founder-voices': typeof SiteFounderVoicesRoute
@@ -486,10 +512,12 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof SiteOnboardingRoute
   '/partners': typeof SitePartnersRoute
   '/people': typeof SitePeopleRoute
+  '/privacy': typeof SitePrivacyRoute
   '/progress': typeof SiteProgressRoute
   '/sdgs': typeof SiteSdgsRoute
   '/stories-from-the-field': typeof SiteStoriesFromTheFieldRoute
   '/summit': typeof SiteSummitRoute
+  '/terms': typeof SiteTermsRoute
   '/what-we-build': typeof SiteWhatWeBuildRoute
   '/why-aseb': typeof SiteWhyAsebRoute
   '/work-with-us': typeof SiteWorkWithUsRoute
@@ -544,8 +572,10 @@ export interface FileRoutesByTo {
   '/communities': typeof SiteCommunitiesRoute
   '/community-guidelines': typeof SiteCommunityGuidelinesRoute
   '/contribute': typeof SiteContributeRoute
+  '/contributor-terms': typeof SiteContributorTermsRoute
   '/country-partners': typeof SiteCountryPartnersRoute
   '/discover': typeof SiteDiscoverRoute
+  '/editorial-policy': typeof SiteEditorialPolicyRoute
   '/evidence': typeof SiteEvidenceRoute
   '/field-lab': typeof SiteFieldLabRoute
   '/founder-voices': typeof SiteFounderVoicesRoute
@@ -560,10 +590,12 @@ export interface FileRoutesByTo {
   '/onboarding': typeof SiteOnboardingRoute
   '/partners': typeof SitePartnersRoute
   '/people': typeof SitePeopleRoute
+  '/privacy': typeof SitePrivacyRoute
   '/progress': typeof SiteProgressRoute
   '/sdgs': typeof SiteSdgsRoute
   '/stories-from-the-field': typeof SiteStoriesFromTheFieldRoute
   '/summit': typeof SiteSummitRoute
+  '/terms': typeof SiteTermsRoute
   '/what-we-build': typeof SiteWhatWeBuildRoute
   '/why-aseb': typeof SiteWhyAsebRoute
   '/work-with-us': typeof SiteWorkWithUsRoute
@@ -620,8 +652,10 @@ export interface FileRoutesById {
   '/_site/communities': typeof SiteCommunitiesRoute
   '/_site/community-guidelines': typeof SiteCommunityGuidelinesRoute
   '/_site/contribute': typeof SiteContributeRoute
+  '/_site/contributor-terms': typeof SiteContributorTermsRoute
   '/_site/country-partners': typeof SiteCountryPartnersRoute
   '/_site/discover': typeof SiteDiscoverRoute
+  '/_site/editorial-policy': typeof SiteEditorialPolicyRoute
   '/_site/evidence': typeof SiteEvidenceRoute
   '/_site/field-lab': typeof SiteFieldLabRoute
   '/_site/founder-voices': typeof SiteFounderVoicesRoute
@@ -636,10 +670,12 @@ export interface FileRoutesById {
   '/_site/onboarding': typeof SiteOnboardingRoute
   '/_site/partners': typeof SitePartnersRoute
   '/_site/people': typeof SitePeopleRoute
+  '/_site/privacy': typeof SitePrivacyRoute
   '/_site/progress': typeof SiteProgressRoute
   '/_site/sdgs': typeof SiteSdgsRoute
   '/_site/stories-from-the-field': typeof SiteStoriesFromTheFieldRoute
   '/_site/summit': typeof SiteSummitRoute
+  '/_site/terms': typeof SiteTermsRoute
   '/_site/what-we-build': typeof SiteWhatWeBuildRoute
   '/_site/why-aseb': typeof SiteWhyAsebRoute
   '/_site/work-with-us': typeof SiteWorkWithUsRoute
@@ -697,8 +733,10 @@ export interface FileRouteTypes {
     | '/communities'
     | '/community-guidelines'
     | '/contribute'
+    | '/contributor-terms'
     | '/country-partners'
     | '/discover'
+    | '/editorial-policy'
     | '/evidence'
     | '/field-lab'
     | '/founder-voices'
@@ -713,10 +751,12 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/partners'
     | '/people'
+    | '/privacy'
     | '/progress'
     | '/sdgs'
     | '/stories-from-the-field'
     | '/summit'
+    | '/terms'
     | '/what-we-build'
     | '/why-aseb'
     | '/work-with-us'
@@ -771,8 +811,10 @@ export interface FileRouteTypes {
     | '/communities'
     | '/community-guidelines'
     | '/contribute'
+    | '/contributor-terms'
     | '/country-partners'
     | '/discover'
+    | '/editorial-policy'
     | '/evidence'
     | '/field-lab'
     | '/founder-voices'
@@ -787,10 +829,12 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/partners'
     | '/people'
+    | '/privacy'
     | '/progress'
     | '/sdgs'
     | '/stories-from-the-field'
     | '/summit'
+    | '/terms'
     | '/what-we-build'
     | '/why-aseb'
     | '/work-with-us'
@@ -846,8 +890,10 @@ export interface FileRouteTypes {
     | '/_site/communities'
     | '/_site/community-guidelines'
     | '/_site/contribute'
+    | '/_site/contributor-terms'
     | '/_site/country-partners'
     | '/_site/discover'
+    | '/_site/editorial-policy'
     | '/_site/evidence'
     | '/_site/field-lab'
     | '/_site/founder-voices'
@@ -862,10 +908,12 @@ export interface FileRouteTypes {
     | '/_site/onboarding'
     | '/_site/partners'
     | '/_site/people'
+    | '/_site/privacy'
     | '/_site/progress'
     | '/_site/sdgs'
     | '/_site/stories-from-the-field'
     | '/_site/summit'
+    | '/_site/terms'
     | '/_site/what-we-build'
     | '/_site/why-aseb'
     | '/_site/work-with-us'
@@ -1026,6 +1074,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteContributeRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/contributor-terms': {
+      id: '/_site/contributor-terms'
+      path: '/contributor-terms'
+      fullPath: '/contributor-terms'
+      preLoaderRoute: typeof SiteContributorTermsRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/country-partners': {
       id: '/_site/country-partners'
       path: '/country-partners'
@@ -1038,6 +1093,13 @@ declare module '@tanstack/react-router' {
       path: '/discover'
       fullPath: '/discover'
       preLoaderRoute: typeof SiteDiscoverRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/editorial-policy': {
+      id: '/_site/editorial-policy'
+      path: '/editorial-policy'
+      fullPath: '/editorial-policy'
+      preLoaderRoute: typeof SiteEditorialPolicyRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/evidence': {
@@ -1138,6 +1200,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitePeopleRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/privacy': {
+      id: '/_site/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof SitePrivacyRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/progress': {
       id: '/_site/progress'
       path: '/progress'
@@ -1164,6 +1233,13 @@ declare module '@tanstack/react-router' {
       path: '/summit'
       fullPath: '/summit'
       preLoaderRoute: typeof SiteSummitRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/terms': {
+      id: '/_site/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof SiteTermsRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/what-we-build': {
@@ -1464,8 +1540,10 @@ interface SiteRouteChildren {
   SiteCommunitiesRoute: typeof SiteCommunitiesRoute
   SiteCommunityGuidelinesRoute: typeof SiteCommunityGuidelinesRoute
   SiteContributeRoute: typeof SiteContributeRoute
+  SiteContributorTermsRoute: typeof SiteContributorTermsRoute
   SiteCountryPartnersRoute: typeof SiteCountryPartnersRoute
   SiteDiscoverRoute: typeof SiteDiscoverRoute
+  SiteEditorialPolicyRoute: typeof SiteEditorialPolicyRoute
   SiteEvidenceRoute: typeof SiteEvidenceRoute
   SiteFieldLabRoute: typeof SiteFieldLabRoute
   SiteFounderVoicesRoute: typeof SiteFounderVoicesRoute
@@ -1480,10 +1558,12 @@ interface SiteRouteChildren {
   SiteOnboardingRoute: typeof SiteOnboardingRoute
   SitePartnersRoute: typeof SitePartnersRoute
   SitePeopleRoute: typeof SitePeopleRoute
+  SitePrivacyRoute: typeof SitePrivacyRoute
   SiteProgressRoute: typeof SiteProgressRoute
   SiteSdgsRoute: typeof SiteSdgsRoute
   SiteStoriesFromTheFieldRoute: typeof SiteStoriesFromTheFieldRoute
   SiteSummitRoute: typeof SiteSummitRoute
+  SiteTermsRoute: typeof SiteTermsRoute
   SiteWhatWeBuildRoute: typeof SiteWhatWeBuildRoute
   SiteWhyAsebRoute: typeof SiteWhyAsebRoute
   SiteWorkWithUsRoute: typeof SiteWorkWithUsRoute
@@ -1530,8 +1610,10 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteCommunitiesRoute: SiteCommunitiesRoute,
   SiteCommunityGuidelinesRoute: SiteCommunityGuidelinesRoute,
   SiteContributeRoute: SiteContributeRoute,
+  SiteContributorTermsRoute: SiteContributorTermsRoute,
   SiteCountryPartnersRoute: SiteCountryPartnersRoute,
   SiteDiscoverRoute: SiteDiscoverRoute,
+  SiteEditorialPolicyRoute: SiteEditorialPolicyRoute,
   SiteEvidenceRoute: SiteEvidenceRoute,
   SiteFieldLabRoute: SiteFieldLabRoute,
   SiteFounderVoicesRoute: SiteFounderVoicesRoute,
@@ -1546,10 +1628,12 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteOnboardingRoute: SiteOnboardingRoute,
   SitePartnersRoute: SitePartnersRoute,
   SitePeopleRoute: SitePeopleRoute,
+  SitePrivacyRoute: SitePrivacyRoute,
   SiteProgressRoute: SiteProgressRoute,
   SiteSdgsRoute: SiteSdgsRoute,
   SiteStoriesFromTheFieldRoute: SiteStoriesFromTheFieldRoute,
   SiteSummitRoute: SiteSummitRoute,
+  SiteTermsRoute: SiteTermsRoute,
   SiteWhatWeBuildRoute: SiteWhatWeBuildRoute,
   SiteWhyAsebRoute: SiteWhyAsebRoute,
   SiteWorkWithUsRoute: SiteWorkWithUsRoute,
