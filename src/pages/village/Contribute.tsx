@@ -62,7 +62,7 @@ export default function Contribute() {
           <Link to="/contribute" className="text-[0.875rem] text-stone hover:text-ink">← All ways to contribute</Link>
           <p className="eyebrow mt-8">{kind === "voice" ? products.voices.name : kind === "brief_issue" ? "Editors only" : kind === "playbook_contribution" || kind === "lexicon_suggestion" ? "The Playbook" : kind === "question" ? products.ask.name : kind === "research" ? products.state.name : products.field.name}</p>
           <h1 className="mt-4 text-display-sm">{kind === "brief_issue" ? "Village Brief issue" : kind === "lexicon_suggestion" ? "Suggest a Lexicon term" : choices.find((c) => c.kind === kind)?.label ?? kindLabel[kind]}</h1>
-          <p className="mt-2 text-stone">{kind === "brief_issue" ? "Only editors write Village Brief issues. Submitted issues go to the editorial queue, where an editor publishes the web copy after the issue is sent from beehiiv." : choices.find((c) => c.kind === kind)?.line}</p>
+          <p className="mt-2 text-stone">{kind === "brief_issue" ? "Only editors write Village Brief issues. Submitted issues go to the editorial queue. Once an editor publishes an issue, it appears at /newsletter and a Secretariat administrator can send it to confirmed subscribers from the editorial workspace." : choices.find((c) => c.kind === kind)?.line}</p>
           {kind === "lexicon_suggestion" && !lexiconOpen.data ? (
             <div className="mt-8 border border-dashed border-hairline p-6">
               <p className="font-display text-[1.375rem]">Lexicon suggestions are not open yet.</p>
