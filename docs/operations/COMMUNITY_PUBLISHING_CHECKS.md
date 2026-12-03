@@ -25,7 +25,7 @@ Before the branch is merged:
 | Requirement | Why it applies | Status |
 | --- | --- | --- |
 | Privacy Notice approved and published (B3) | Accounts, profiles, applications, enquiries and contributions are already collected. Automated moderation sends contribution content to an external processor | Draft in `docs/legal/PRIVACY_NOTICE_DRAFT.md` |
-| Information Officer appointed and registered with the Information Regulator | Required of a responsible party under POPIA | Not appointed |
+| Information Officer appointed and registered with the Information Regulator | Required of a responsible party under POPIA | Completed, confirmed by the Founder on 3 December 2026 |
 | Cross-border transfer basis (POPIA section 72) for OpenAI processing in the United States | Contribution text and photographs are sent to OpenAI | Not confirmed. Check OpenAI's current data usage and retention terms for the Moderation API |
 | Operator agreement or terms review for OpenAI (POPIA sections 20 and 21) | OpenAI processes personal information on the Society's behalf | Not reviewed |
 | Contributor Terms (B4) | Licence, consent and withdrawal for contributions | Draft |

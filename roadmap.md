@@ -15,7 +15,7 @@
 - [x] Upgrade institutional design, scroll motion and interactive pillar exploration; replace public readiness badges with mandates, preserve authentic photos and accurate next steps; verify desktop and mobile.
 
 ## Village Brief native activation
-- [ ] Add the approved postal address, approve Privacy Notice 1.1 for native sending, open native subscriptions and verify the reader journey.
+- [x] Add the approved postal address, approve Privacy Notice 1.1 for native sending, open native subscriptions and verify the reader journey.
 
 ## Limitations
 - [x] Replace external sign-in buttons with ASEB email access and connect application confirmation to account creation.
