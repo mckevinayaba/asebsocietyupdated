@@ -147,7 +147,7 @@ export async function fetchSnsCertificate(url: string): Promise<string> {
   const hit = cache.get(url);
   if (hit && Date.now() - hit.at < 3_600_000) return hit.pem;
   if (!trustedCertUrl(url)) throw new Error("untrusted");
-  const res = await fetch(url, { signal: AbortSignal.timeout(5_000), redirect: "error" });
+  const res = await fetch(url, { signal: AbortSignal.timeout(5_000), redirect: "manual" });
   if (!res.ok) throw new Error("fetch");
   const pem = (await res.text()).slice(0, 20_000);
   if (cache.size > 20) cache.clear();

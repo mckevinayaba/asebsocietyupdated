@@ -23,7 +23,7 @@ async function call(input: Input[], timeoutMs: number): Promise<ProviderResult> 
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
       body: JSON.stringify({ model: MODERATION_MODEL, input }),
       signal: AbortSignal.timeout(timeoutMs),
-      redirect: "error",
+      redirect: "manual",
     });
   } catch {
     throw new ModerationUnavailable("The moderation service did not respond.");

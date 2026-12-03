@@ -43,14 +43,16 @@ export async function sendEmail(message: { to: string; subject: string; html: st
   try {
     const headers = await signRequest({ method: "POST", url, headers: { "content-type": "application/json" }, body, region: briefSender.region, service: "ses", accessKeyId, secretAccessKey, now: new Date() });
     const { host: _host, ...sendHeaders } = headers;
-    const response = await fetch(url, { method: "POST", headers: sendHeaders, body, signal: AbortSignal.timeout(10_000), redirect: "error" });
+    const response = await fetch(url, { method: "POST", headers: sendHeaders, body, signal: AbortSignal.timeout(10_000), redirect: "manual" });
     if (response.ok) {
       const json = (await response.json().catch(() => ({}))) as { MessageId?: unknown };
       return { ok: true, messageId: typeof json.MessageId === "string" ? json.MessageId.slice(0, 200) : null };
     }
+    console.error(`[brief] SES send refused: HTTP ${response.status}`);
     // Throttling and Amazon's own errors are worth retrying later. Anything else is not.
     return { ok: false, retry: response.status === 429 || response.status >= 500 };
-  } catch {
+  } catch (error) {
+    console.error(`[brief] SES send error: ${error instanceof Error ? error.name : "unknown"}`);
     return { ok: false, retry: true };
   }
 }

@@ -24,7 +24,7 @@ export const Route = createFileRoute("/api/brief/ses-events")({
         if (envelope.Type === "SubscriptionConfirmation") {
           const url = sns.trustedSubscribeUrl(envelope);
           if (!url) return new Response("Rejected.", { status: 403 });
-          const res = await fetch(url, { signal: AbortSignal.timeout(10_000), redirect: "error" }).catch(() => null);
+          const res = await fetch(url, { signal: AbortSignal.timeout(10_000), redirect: "manual" }).catch(() => null);
           return res?.ok ? new Response("Subscribed.", { status: 200 }) : new Response("Confirmation failed.", { status: 502 });
         }
         if (envelope.Type !== "Notification") return new Response("Ignored.", { status: 200 });

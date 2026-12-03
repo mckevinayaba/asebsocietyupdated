@@ -23,7 +23,7 @@ export async function createBeehiivSubscription(email: string, source: string): 
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
       body: JSON.stringify(beehiivSubscriptionBody(email, source)),
       signal: AbortSignal.timeout(10_000),
-      redirect: "error",
+      redirect: "manual",
     });
     if (!response.ok) return { ok: false };
     const json = (await response.json().catch(() => ({}))) as { data?: { id?: unknown } };
