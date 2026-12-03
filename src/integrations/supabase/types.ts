@@ -1064,7 +1064,6 @@ export type Database = {
           country: string
           created_at: string
           expertise: string[]
-          field_roles: string[]
           guidelines_accepted_at: string | null
           headline: string
           home_preference: string
@@ -1084,7 +1083,6 @@ export type Database = {
           country?: string
           created_at?: string
           expertise?: string[]
-          field_roles?: string[]
           guidelines_accepted_at?: string | null
           headline?: string
           home_preference?: string
@@ -1103,7 +1101,6 @@ export type Database = {
           country?: string
           created_at?: string
           expertise?: string[]
-          field_roles?: string[]
           guidelines_accepted_at?: string | null
           headline?: string
           home_preference?: string
@@ -1662,13 +1659,12 @@ export type Database = {
         Returns: string[]
       }
       public_profiles: {
-        Args: { field_role?: string; ids?: string[]; max_rows?: number; search?: string }
+        Args: { ids?: string[]; max_rows?: number; search?: string }
         Returns: {
           bio: string
           countries_of_operation: string[]
           country: string
           expertise: string[]
-          field_roles: string[]
           headline: string
           id: string
           links: string[]
