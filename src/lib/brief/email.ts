@@ -3,6 +3,8 @@
 // reason the reader receives it and a working unsubscribe link.
 import { siteOrigin } from "@/lib/seo";
 import { briefDescription } from "./brief";
+import { illustratedEmbed, inlineSegments } from "@/lib/inline-links";
+import { illustratedBySlug, illustratedCredit } from "@/content/illustrated";
 
 const privacyUrl = `${siteOrigin}/newsletter/privacy`;
 
@@ -26,21 +28,35 @@ const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "
 
 // The same blocks the site's Prose component understands: paragraphs, "## " headings, "> " quotes
 // and "- " lists.
+const absolute = (href: string) => (href.startsWith("/") ? `${siteOrigin}${href}` : href);
+const inlineHtml = (text: string) => inlineSegments(text).map((s) => (s.href ? `<a href="${escapeHtml(absolute(s.href))}" style="color:${palette.forest};text-decoration:underline">${escapeHtml(s.text)}</a>` : escapeHtml(s.text))).join("");
+const inlineText = (text: string) => inlineSegments(text).map((s) => (s.href ? `${s.text} (${absolute(s.href)})` : s.text)).join("");
+
 export function bodyToHtml(body: string): string {
   const blocks = body.replace(/\r/g, "").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
   const p = `margin:0 0 18px;font-size:17px;line-height:1.65;color:${palette.ink}`;
   return blocks.map((block) => {
+    const piece = illustratedEmbed(block) ? illustratedBySlug(illustratedEmbed(block)!) : undefined;
+    if (piece) return illustrationHtml(piece);
     if (block.startsWith("## ")) return `<h2 style="margin:32px 0 14px;padding-top:14px;border-top:2px solid ${palette.gold};font-family:Georgia,serif;font-size:23px;line-height:1.3;font-weight:normal;color:${palette.forest}">${escapeHtml(block.slice(3))}</h2>`;
-    if (block.startsWith("> ")) return `<blockquote style="margin:0 0 18px;padding-left:16px;border-left:2px solid ${palette.signal};font-family:Georgia,serif;font-style:italic;font-size:19px;line-height:1.5;color:${palette.ink}">${escapeHtml(block.replace(/^> ?/gm, ""))}</blockquote>`;
-    if (block.split("\n").every((line) => line.startsWith("- "))) return `<ul style="margin:0 0 18px;padding-left:20px">${block.split("\n").map((line) => `<li style="margin:0 0 8px;font-size:17px;line-height:1.6;color:${palette.ink}">${escapeHtml(line.slice(2))}</li>`).join("")}</ul>`;
-    return `<p style="${p}">${escapeHtml(block).replace(/\n/g, "<br>")}</p>`;
+    if (block.startsWith("> ")) return `<blockquote style="margin:0 0 18px;padding-left:16px;border-left:2px solid ${palette.signal};font-family:Georgia,serif;font-style:italic;font-size:19px;line-height:1.5;color:${palette.ink}">${inlineHtml(block.replace(/^> ?/gm, ""))}</blockquote>`;
+    if (block.split("\n").every((line) => line.startsWith("- "))) return `<ul style="margin:0 0 18px;padding-left:20px">${block.split("\n").map((line) => `<li style="margin:0 0 8px;font-size:17px;line-height:1.6;color:${palette.ink}">${inlineHtml(line.slice(2))}</li>`).join("")}</ul>`;
+    return `<p style="${p}">${inlineHtml(block).replace(/\n/g, "<br>")}</p>`;
   }).join("\n");
 }
 
 export function bodyToText(body: string): string {
   return body.replace(/\r/g, "").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean)
-    .map((block) => (block.startsWith("## ") ? block.slice(3).toUpperCase() : block.replace(/^> ?/gm, "")))
+    .map((block) => {
+      const piece = illustratedEmbed(block) ? illustratedBySlug(illustratedEmbed(block)!) : undefined;
+      if (piece) return `[Illustration: ${piece.alt}] ${piece.caption} ${illustratedCredit}`;
+      return block.startsWith("## ") ? block.slice(3).toUpperCase() : inlineText(block.replace(/^> ?/gm, ""));
+    })
     .join("\n\n");
+}
+
+function illustrationHtml(piece: { slug: string; alt: string; caption: string }) {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 24px"><tr><td><img src="${siteOrigin}/og/illustrated/${piece.slug}.png" width="544" alt="${escapeHtml(piece.alt)}" style="display:block;width:100%;max-width:544px;height:auto;border:1px solid ${palette.hairline}"><p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:${palette.stone}">${escapeHtml(piece.caption)} ${escapeHtml(illustratedCredit)}</p></td></tr></table>`;
 }
 
 function frame(inner: string, footer: string, preheader: string) {
@@ -87,18 +103,27 @@ ASEB Society`;
   return { subject, html: frame(inner, footer, "Confirm your subscription to The Village Brief."), text };
 }
 
-export type IssueContent = { title: string; summary: string; body: string; slug: string };
+// An issue can carry its own email edition: a subject, preview text and an excerpt with an
+// invitation to read the full issue on the site, plus an optional second invitation.
+export type IssueEmailEdition = { subject?: string; preheader?: string; excerpt?: string; secondary?: { label: string; path: string; line?: string } };
+export type IssueContent = { title: string; summary: string; body: string; slug: string; email?: IssueEmailEdition | null };
 
 // One issue of the Brief. Refuses to render without a postal address, so an issue can never go out
 // without it.
 export function issueEmail(issue: IssueContent, links: { read: string; unsubscribe: string }, sender: typeof briefSender = briefSender): RenderedEmail {
   if (!sender.postalAddress) throw new Error("Set the postal address in briefSender before sending an issue.");
-  const subject = issue.title;
+  const edition = issue.email ?? null;
+  const subject = edition?.subject || issue.title;
+  const preheader = edition?.preheader || issue.summary || issue.title;
+  const body = edition?.excerpt || issue.body;
+  const readLabel = edition?.excerpt ? "Read the complete issue" : "Read it on asebsociety.org";
+  const secondary = edition?.secondary ? { ...edition.secondary, url: absolute(edition.secondary.path) } : null;
   const inner = `
 <h1 style="margin:8px 0 16px;font-family:Georgia,serif;font-size:32px;line-height:1.15;font-weight:normal;color:${palette.forest}">${escapeHtml(issue.title)}</h1>
 ${issue.summary ? `<p style="margin:0 0 26px;padding-left:14px;border-left:2px solid ${palette.gold};font-family:Georgia,serif;font-style:italic;font-size:19px;line-height:1.55;color:${palette.stone}">${escapeHtml(issue.summary)}</p>` : ""}
-${bodyToHtml(issue.body)}
-${button(links.read, "Read it on asebsociety.org")}
+${bodyToHtml(body)}
+${button(links.read, readLabel)}
+${secondary ? `<p style="margin:0 0 8px;font-size:15px;line-height:1.6;color:${palette.ink}">${escapeHtml(secondary.line ?? "")}</p><p style="margin:0 0 28px"><a href="${escapeHtml(secondary.url)}" style="color:${palette.forest};font-size:16px;font-weight:bold;text-decoration:underline">${escapeHtml(secondary.label)}</a></p>` : ""}
 <p style="margin:0;font-family:Georgia,serif;font-style:italic;font-size:20px;color:${palette.umber}">${escapeHtml(briefDescription.signature)}</p>`;
   const footer = `
 <p style="${small}">You receive The Village Brief because you subscribed at asebsociety.org and confirmed by email. It is separate from ASEB Society membership and accounts.</p>
@@ -106,17 +131,17 @@ ${button(links.read, "Read it on asebsociety.org")}
 <p style="${small}">ASEB Society · ${escapeHtml(sender.postalAddress)}</p>`;
   const text = `${issue.title}
 
-${issue.summary ? `${issue.summary}\n\n` : ""}${bodyToText(issue.body)}
+${issue.summary ? `${issue.summary}\n\n` : ""}${bodyToText(body)}
 
-Read it on asebsociety.org: ${links.read}
-
+${readLabel}: ${links.read}
+${secondary ? `\n${secondary.line ? `${secondary.line}\n` : ""}${secondary.label}: ${secondary.url}\n` : ""}
 ${briefDescription.signature}
 
 You receive The Village Brief because you subscribed at asebsociety.org and confirmed by email. It is separate from ASEB Society membership and accounts.
 Unsubscribe: ${links.unsubscribe}
 Privacy Notice: ${privacyUrl}
 ASEB Society, ${sender.postalAddress}`;
-  return { subject, html: frame(inner, footer, issue.summary || issue.title), text };
+  return { subject, html: frame(inner, footer, preheader), text };
 }
 
 // The headers that let Gmail, Yahoo and others offer one-click unsubscribe.

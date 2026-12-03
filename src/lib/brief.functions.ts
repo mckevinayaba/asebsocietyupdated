@@ -8,7 +8,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { isMissingBackend } from "@/lib/community";
 import { briefChannels, briefModes, parseAddressList, runSubscription, subscribeSchema, toBriefMode, type BriefMode, type SubscribeOutcome } from "@/lib/brief/brief";
-import { briefSender, confirmationEmail, issueEmail, unsubscribeHeaders, type IssueContent } from "@/lib/brief/email";
+import { briefSender, confirmationEmail, issueEmail, unsubscribeHeaders, type IssueContent, type IssueEmailEdition } from "@/lib/brief/email";
 import { linkToken, verifyLinkToken } from "@/lib/brief/sigv4";
 import { siteOrigin } from "@/lib/seo";
 
@@ -67,7 +67,7 @@ export type BriefWorkspace =
       failed: number;
       counts: { active: number; awaitingConfirmation: number; withdrawn: number; suppressed: number } | null;
       postalAddressSet: boolean;
-      issues: { id: string; title: string; slug: string; publishedAt: string | null; send: { recipients: number; startedAt: string; completedAt: string | null; id: string } | null }[];
+      issues: { id: string; title: string; slug: string; draft: boolean; publishedAt: string | null; send: { recipients: number; startedAt: string; completedAt: string | null; id: string } | null }[];
       checks: { checked_at: string; addresses_compared: number; withdrawals_recorded: number }[];
     };
 
@@ -97,7 +97,7 @@ export const getBriefWorkspace = createServerFn({ method: "GET" }).middleware([r
     // Counts and sends need migration 0019. Before it, the workspace shows neither.
     const [counts, issues, sends] = await Promise.all([
       client.rpc("village_brief_counts"),
-      client.from("content_items").select("id, title, slug, published_at").eq("kind", "brief_issue").eq("status", "published").order("published_at", { ascending: false }).limit(12),
+      client.from("content_items").select("id, title, slug, status, published_at").eq("kind", "brief_issue").in("status", ["published", "draft"]).order("published_at", { ascending: false }).limit(12),
       client.from("village_brief_sends").select("id, issue_id, recipients, started_at, completed_at"),
     ]);
     const c = Array.isArray(counts.data) ? (counts.data[0] as { active: number; awaiting_confirmation: number; withdrawn: number; suppressed: number } | undefined) : undefined;
@@ -112,9 +112,9 @@ export const getBriefWorkspace = createServerFn({ method: "GET" }).middleware([r
       failed: failed.count ?? 0,
       counts: c ? { active: c.active, awaitingConfirmation: c.awaiting_confirmation, withdrawn: c.withdrawn, suppressed: c.suppressed } : null,
       postalAddressSet: Boolean(briefSender.postalAddress),
-      issues: sends.error ? [] : ((issues.data ?? []) as { id: string; title: string; slug: string; published_at: string | null }[]).map((i) => {
+      issues: sends.error ? [] : ((issues.data ?? []) as { id: string; title: string; slug: string; status: string; published_at: string | null }[]).map((i) => {
         const send = sendRows.find((r) => r.issue_id === i.id);
-        return { id: i.id, title: i.title, slug: i.slug, publishedAt: i.published_at, send: send ? { id: send.id, recipients: send.recipients, startedAt: send.started_at, completedAt: send.completed_at } : null };
+        return { id: i.id, title: i.title, slug: i.slug, draft: i.status === "draft", publishedAt: i.published_at, send: send ? { id: send.id, recipients: send.recipients, startedAt: send.started_at, completedAt: send.completed_at } : null };
       }),
       checks: (checks.data ?? []) as { checked_at: string; addresses_compared: number; withdrawals_recorded: number }[],
     };
@@ -174,9 +174,13 @@ export const unsubscribeFromBrief = createServerFn({ method: "POST" })
   });
 
 // Sending an issue. Only Secretariat administrators, checked by the database with their own token.
-async function loadIssue(client: SupabaseClient, id: string): Promise<IssueContent | null> {
-  const r = await untyped(client).from("content_items").select("title, summary, body, slug").eq("id", id).eq("kind", "brief_issue").eq("status", "published").maybeSingle();
-  return r.data ? (r.data as IssueContent) : null;
+// Tests may use a draft the editor can read. Real sends need a published issue, which the
+// database also enforces.
+async function loadIssue(client: SupabaseClient, id: string, allowDraft = false): Promise<IssueContent | null> {
+  const r = await untyped(client).from("content_items").select("title, summary, body, slug, details").eq("id", id).eq("kind", "brief_issue").in("status", allowDraft ? ["published", "draft"] : ["published"]).maybeSingle();
+  if (!r.data) return null;
+  const row = r.data as IssueContent & { details?: { email?: IssueEmailEdition } | null };
+  return { title: row.title, summary: row.summary, body: row.body, slug: row.slug, email: row.details?.email ?? null };
 }
 
 function sendingReady(ses: { sesConfigured: () => boolean }): string | null {
@@ -185,9 +189,10 @@ function sendingReady(ses: { sesConfigured: () => boolean }): string | null {
   return null;
 }
 
-// A test copy to the signed-in administrator's own address, marked as a test.
+// A test copy, marked as a test, to the signed-in administrator's own address or to one address
+// the administrator types in and authorises. It never touches the subscriber list.
 export const sendBriefTest = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator((input) => z.object({ issueId: z.string().uuid() }).parse(input))
+  .inputValidator((input) => z.object({ issueId: z.string().uuid(), to: z.string().trim().toLowerCase().email().max(254).optional() }).parse(input))
   .handler(async ({ data, context }) => {
     const client = untyped(context.supabase);
     const admin = await client.rpc("is_secretariat_admin");
@@ -195,10 +200,10 @@ export const sendBriefTest = createServerFn({ method: "POST" }).middleware([requ
     const ses = await import("@/lib/brief/ses.server");
     const blocked = sendingReady(ses);
     if (blocked) throw new Error(blocked);
-    const email = typeof context.claims["email"] === "string" ? context.claims["email"] : "";
+    const email = data.to ?? (typeof context.claims["email"] === "string" ? context.claims["email"] : "");
     if (!email) throw new Error("Your account has no email address to send the test to.");
-    const issue = await loadIssue(client, data.issueId);
-    if (!issue) throw new Error("Only a published Brief issue can be sent.");
+    const issue = await loadIssue(client, data.issueId, true);
+    if (!issue) throw new Error("This issue could not be found.");
     const message = issueEmail(issue, { read: `${siteOrigin}/newsletter/${issue.slug}`, unsubscribe: `${siteOrigin}/newsletter/unsubscribe` });
     const sent = await ses.sendEmail({ to: email, subject: `[Test] ${message.subject}`, html: message.html, text: message.text });
     if (!sent.ok) throw new Error("The test email could not be sent. Check the Amazon SES settings.");

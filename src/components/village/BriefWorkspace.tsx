@@ -66,9 +66,16 @@ export function BriefWorkspace() {
       if (r.paused) await new Promise((resolve) => setTimeout(resolve, 5000));
     }
   };
-  const test = async (issueId: string) => {
+  const test = async (issueId: string, toOther = false) => {
+    let to: string | undefined;
+    if (toOther) {
+      const typed = window.prompt("Send one test copy to which address? Only send to someone who has agreed to receive it.")?.trim();
+      if (!typed) return;
+      if (!window.confirm(`Send one test copy to ${typed}? This address has agreed to receive it.`)) return;
+      to = typed;
+    }
     setBusy(true); setMessage("");
-    try { const r = await testSend({ data: { issueId } }); setMessage(`A test copy was sent to ${r.to}. Check it before sending to subscribers.`); }
+    try { const r = await testSend({ data: { issueId, to } }); setMessage(`A test copy was sent to ${r.to}. Check it before sending to subscribers.`); }
     catch (e) { setMessage(e instanceof Error ? e.message : "The test could not be sent."); } finally { setBusy(false); }
   };
   const send = async (issueId: string, title: string) => {
@@ -136,11 +143,12 @@ export function BriefWorkspace() {
               <li key={issue.id} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <Link to={`/newsletter/${issue.slug}`} className="font-semibold underline-offset-4 hover:underline">{issue.title}</Link>
-                  <p className="text-[0.8125rem] text-stone">{issue.send ? (issue.send.completedAt ? `Sent to ${issue.send.recipients} on ${fmt(issue.send.completedAt)}` : `Sending started ${fmt(issue.send.startedAt)}, not finished`) : issue.publishedAt ? `Published ${fmt(issue.publishedAt)}, not sent` : "Not sent"}</p>
+                  <p className="text-[0.8125rem] text-stone">{issue.send ? (issue.send.completedAt ? `Sent to ${issue.send.recipients} on ${fmt(issue.send.completedAt)}` : `Sending started ${fmt(issue.send.startedAt)}, not finished`) : issue.draft ? "Draft, not published. Tests only." : issue.publishedAt ? `Published ${fmt(issue.publishedAt)}, not sent` : "Not sent"}</p>
                 </div>
-                <div className="flex shrink-0 gap-2">
+                <div className="flex shrink-0 flex-wrap gap-2">
                   {!issue.send && <button type="button" disabled={busy} onClick={() => void test(issue.id)} className="btn btn-line min-h-[40px] text-[0.875rem]">Send a test to me</button>}
-                  {!issue.send && <button type="button" disabled={busy || !data.providerConfigured || !data.postalAddressSet} onClick={() => void send(issue.id, issue.title)} className="btn btn-primary min-h-[40px] text-[0.875rem]">Send to subscribers</button>}
+                  {!issue.send && <button type="button" disabled={busy} onClick={() => void test(issue.id, true)} className="btn btn-line min-h-[40px] text-[0.875rem]">Test to another address</button>}
+                  {!issue.send && !issue.draft && <button type="button" disabled={busy || !data.providerConfigured || !data.postalAddressSet} onClick={() => void send(issue.id, issue.title)} className="btn btn-primary min-h-[40px] text-[0.875rem]">Send to subscribers</button>}
                   {issue.send && !issue.send.completedAt && <button type="button" disabled={busy} onClick={() => void resume(issue.send!.id)} className="btn btn-primary min-h-[40px] text-[0.875rem]">Resume sending</button>}
                 </div>
               </li>

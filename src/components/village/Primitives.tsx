@@ -2,6 +2,12 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "@/lib/router";
 import { mediaUrls } from "@/lib/community-data";
 import type { MediaItem } from "@/lib/community";
+import { illustratedEmbed, inlineSegments } from "@/lib/inline-links";
+import { illustratedBySlug, illustratedCredit } from "@/content/illustrated";
+
+function Inline({ text }: { text: string }) {
+  return <>{inlineSegments(text).map((s, i) => !s.href ? s.text : s.href.startsWith("/") ? <Link key={i} to={s.href} className="underline decoration-ember underline-offset-4 hover:text-ember">{s.text}</Link> : <a key={i} href={s.href} rel="noopener noreferrer" className="underline decoration-ember underline-offset-4 hover:text-ember">{s.text}</a>)}</>;
+}
 
 // Plain text with paragraphs, headings ("## "), quotes ("> ") and bullet lists ("- ").
 // React escapes everything, so contributor text can never inject markup.
@@ -10,10 +16,18 @@ export function Prose({ text, className = "" }: { text: string; className?: stri
   return (
     <div className={`space-y-5 ${className}`}>
       {blocks.map((block, i) => {
+        const embed = illustratedEmbed(block);
+        const piece = embed ? illustratedBySlug(embed) : undefined;
+        if (piece) return (
+          <figure key={i} className="my-8">
+            <img src={`/og/illustrated/${piece.slug}.png`} width={1200} height={630} loading="lazy" decoding="async" alt={piece.alt} className="aspect-[1200/630] w-full rounded-sm border border-hairline bg-paper object-contain" />
+            <figcaption className="mt-3 text-[0.8125rem] text-stone">{piece.caption} {illustratedCredit}</figcaption>
+          </figure>
+        );
         if (block.startsWith("## ")) return <h2 key={i} className="pt-3 font-display text-[1.625rem] leading-snug">{block.slice(3)}</h2>;
-        if (block.startsWith("> ")) return <blockquote key={i} className="border-l-2 border-signal pl-5 font-display text-[1.375rem] italic leading-snug">{block.replace(/^> ?/gm, "")}</blockquote>;
-        if (block.split("\n").every((line) => line.startsWith("- "))) return <ul key={i} className="space-y-2">{block.split("\n").map((line, j) => <li key={j} className="flex gap-3"><span className="mt-[0.7em] h-px w-4 shrink-0 bg-ember" aria-hidden="true" />{line.slice(2)}</li>)}</ul>;
-        return <p key={i} className="whitespace-pre-line">{block}</p>;
+        if (block.startsWith("> ")) return <blockquote key={i} className="border-l-2 border-signal pl-5 font-display text-[1.375rem] italic leading-snug"><Inline text={block.replace(/^> ?/gm, "")} /></blockquote>;
+        if (block.split("\n").every((line) => line.startsWith("- "))) return <ul key={i} className="space-y-2">{block.split("\n").map((line, j) => <li key={j} className="flex gap-3"><span className="mt-[0.7em] h-px w-4 shrink-0 bg-ember" aria-hidden="true" /><span><Inline text={line.slice(2)} /></span></li>)}</ul>;
+        return <p key={i} className="whitespace-pre-line"><Inline text={block} /></p>;
       })}
     </div>
   );
