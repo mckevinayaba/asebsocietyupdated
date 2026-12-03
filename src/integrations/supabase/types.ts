@@ -831,6 +831,7 @@ export type Database = {
       }
       newsletter_consents: {
         Row: {
+          confirmed_at: string | null
           consent_version: string
           consented_at: string
           email: string
@@ -838,10 +839,13 @@ export type Database = {
           provider_reference: string | null
           provider_status: string
           source_page: string
+          suppressed_at: string | null
+          suppressed_reason: string | null
           withdrawn_at: string | null
         }
         ComputedFields: never
         Insert: {
+          confirmed_at?: string | null
           consent_version: string
           consented_at?: string
           email: string
@@ -849,9 +853,12 @@ export type Database = {
           provider_reference?: string | null
           provider_status?: string
           source_page: string
+          suppressed_at?: string | null
+          suppressed_reason?: string | null
           withdrawn_at?: string | null
         }
         Update: {
+          confirmed_at?: string | null
           consent_version?: string
           consented_at?: string
           email?: string
@@ -859,6 +866,8 @@ export type Database = {
           provider_reference?: string | null
           provider_status?: string
           source_page?: string
+          suppressed_at?: string | null
+          suppressed_reason?: string | null
           withdrawn_at?: string | null
         }
         Relationships: []
@@ -1064,6 +1073,7 @@ export type Database = {
           country: string
           created_at: string
           expertise: string[]
+          field_roles: string[]
           guidelines_accepted_at: string | null
           headline: string
           home_preference: string
@@ -1083,6 +1093,7 @@ export type Database = {
           country?: string
           created_at?: string
           expertise?: string[]
+          field_roles?: string[]
           guidelines_accepted_at?: string | null
           headline?: string
           home_preference?: string
@@ -1101,6 +1112,7 @@ export type Database = {
           country?: string
           created_at?: string
           expertise?: string[]
+          field_roles?: string[]
           guidelines_accepted_at?: string | null
           headline?: string
           home_preference?: string
@@ -1346,6 +1358,46 @@ export type Database = {
         }
         Relationships: []
       }
+      village_brief_deliveries: {
+        Row: {
+          attempted_at: string | null
+          consent_id: string
+          message_id: string | null
+          send_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempted_at?: string | null
+          consent_id: string
+          message_id?: string | null
+          send_id: string
+          status?: string
+        }
+        Update: {
+          attempted_at?: string | null
+          consent_id?: string
+          message_id?: string | null
+          send_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "village_brief_deliveries_consent_id_fkey"
+            columns: ["consent_id"]
+            isOneToOne: false
+            referencedRelation: "newsletter_consents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "village_brief_deliveries_send_id_fkey"
+            columns: ["send_id"]
+            isOneToOne: false
+            referencedRelation: "village_brief_sends"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       village_brief_gate_owner: {
         Row: {
           designated_at: string
@@ -1364,6 +1416,42 @@ export type Database = {
           owner_id?: string
         }
         Relationships: []
+      }
+      village_brief_sends: {
+        Row: {
+          completed_at: string | null
+          id: string
+          issue_id: string
+          recipients: number
+          started_at: string
+          started_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          id?: string
+          issue_id: string
+          recipients: number
+          started_at?: string
+          started_by: string
+        }
+        Update: {
+          completed_at?: string | null
+          id?: string
+          issue_id?: string
+          recipients?: number
+          started_at?: string
+          started_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "village_brief_sends_issue_id_fkey"
+            columns: ["issue_id"]
+            isOneToOne: true
+            referencedRelation: "content_items"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       voices_categories: {
         Row: {
@@ -1659,12 +1747,18 @@ export type Database = {
         Returns: string[]
       }
       public_profiles: {
-        Args: { ids?: string[]; max_rows?: number; search?: string }
+        Args: {
+          field_role?: string
+          ids?: string[]
+          max_rows?: number
+          search?: string
+        }
         Returns: {
           bio: string
           countries_of_operation: string[]
           country: string
           expertise: string[]
+          field_roles: string[]
           headline: string
           id: string
           links: string[]
@@ -1695,11 +1789,37 @@ export type Database = {
           primary_role: string
         }[]
       }
+      village_brief_confirm: { Args: { p_id: string }; Returns: boolean }
+      village_brief_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          active: number
+          awaiting_confirmation: number
+          suppressed: number
+          withdrawn: number
+        }[]
+      }
       village_brief_mode: { Args: Record<PropertyKey, never>; Returns: string }
+      village_brief_next_deliveries: {
+        Args: { p_limit: number; p_send: string }
+        Returns: {
+          consent_id: string
+          email: string
+        }[]
+      }
       village_brief_open: { Args: Record<PropertyKey, never>; Returns: boolean }
       village_brief_record_consent: {
         Args: { p_consent_version: string; p_email: string; p_source: string }
         Returns: string
+      }
+      village_brief_record_delivery: {
+        Args: {
+          p_consent: string
+          p_message_id: string
+          p_send: string
+          p_status: string
+        }
+        Returns: undefined
       }
       village_brief_record_result: {
         Args: { p_id: string; p_reference: string; p_status: string }
@@ -1711,6 +1831,12 @@ export type Database = {
       }
       village_brief_set_gate: { Args: { p_open: boolean }; Returns: string }
       village_brief_set_mode: { Args: { p_mode: string }; Returns: string }
+      village_brief_start_send: { Args: { p_issue: string }; Returns: string }
+      village_brief_suppress: {
+        Args: { p_email: string; p_reason: string }
+        Returns: number
+      }
+      village_brief_unsubscribe: { Args: { p_id: string }; Returns: boolean }
     }
     Enums: {
       secretariat_role:
