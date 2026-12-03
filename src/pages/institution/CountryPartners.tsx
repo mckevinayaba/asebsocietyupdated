@@ -8,20 +8,14 @@ import { illustratedBySlug } from "@/content/illustrated";
 import { cumulativeFigures, nextSummit } from "@/content/case";
 import { photo, assignments, type PhotoKey } from "@/content/photography";
 import { asset } from "@/lib/asset";
+import { StatusBadge } from "@/components/institution/PartnerStatus";
 import {
-  appointmentSteps, benefits, buildAreas, definition, faqs, hosting, journey, money, opening, partnerStatusLabel, recognition,
+  appointmentSteps, benefits, buildAreas, definition, faqs, hosting, journey, money, opening, recognition,
   tiers, transparency, weAsk, weCommit, whoWeWelcome, workBehind, type PartnerStatus,
 } from "@/content/country-partners";
 
-const statusTone: Record<PartnerStatus, string> = {
-  today: "border-teal text-teal",
-  developing: "border-umber text-umber",
-  proposed: "border-signal text-ember",
-  funded: "border-stone text-stone",
-};
-
 function Status({ status }: { status: PartnerStatus }) {
-  return <span className={`inline-block border px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] ${statusTone[status]}`}>{partnerStatusLabel[status]}</span>;
+  return <StatusBadge status={status} />;
 }
 
 // A drawing from The Village Illustrated, sized for a column, with its caption and lesson link.

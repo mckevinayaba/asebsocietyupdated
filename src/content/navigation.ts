@@ -28,7 +28,7 @@ export const desktopNav: NavGroup[] = [
     { label: "Institutions", to: "/registry?type=organisation", note: "Support organisations in the archive" },
     { label: "Countries", to: "/countries", note: "All 54 African states and representation" },
     { label: "Country Partners", to: "/country-partners", note: "Locally rooted institutional representation" },
-    { label: "Ambassadors", to: "/ambassadors", note: "Individual advocacy mandates" },
+    { label: "Ambassadors", to: "/ambassadors", note: "Professional expertise and influence" },
     { label: "Roles in the field", to: "/field", note: "Find the work you do" },
   ] },
   { label: "The Village", to: "/the-field", items: [

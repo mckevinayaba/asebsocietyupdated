@@ -668,6 +668,120 @@ export function LocalEcosystemWiderOpportunities() {
   );
 }
 
+// A small house, base at (x, y).
+function Home({ x, y, s = 1, fill = "none" }: { x: number; y: number; s?: number; fill?: string }) {
+  return <path d={`M${x - 10 * s} ${y} L${x - 10 * s} ${y - 14 * s} L${x} ${y - 24 * s} L${x + 10 * s} ${y - 14 * s} L${x + 10 * s} ${y} Z`} fill={fill} />;
+}
+
+export function KnowledgeShouldTravel() {
+  return (
+    <svg viewBox="0 84 400 100" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* The path light has already travelled, from one village to another */}
+      <path d="M52 146 Q200 40 348 146" strokeDasharray="4 6" stroke={signal} opacity="0.6" />
+      <Home x={40} y={172} s={0.8} /><Home x={64} y={172} s={0.7} fill={sand} />
+      <Home x={336} y={172} s={0.7} fill={sand} /><Home x={360} y={172} s={0.8} />
+      {/* One practitioner hands the lantern to another */}
+      <circle cx="190" cy="150" r="24" fill={signal} fillOpacity="0.14" stroke="none" />
+      <Person x={160} y={110} arms="forward" />
+      <Person x={220} y={110} arms="forward" fill={sand} />
+      <path d="M178 138 Q190 126 202 138" />
+      <rect x="183" y="140" width="14" height="20" rx="2" fill={sand} fillOpacity="0.5" />
+      <path d="M190 156 q5 -6 0 -12 q-5 6 0 12 Z" fill={signal} stroke={signal} />
+      <path d="M10 172 L390 172" />
+    </svg>
+  );
+}
+
+export function TheMissingRelationship() {
+  const group = (xs: number[], fills: string[]) => xs.map((x, i) => <Person key={x} x={x} y={133} s={0.6} fill={fills[i] ?? "none"} />);
+  return (
+    <svg viewBox="0 84 400 100" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* One group holds an idea, the other holds the means to grow it */}
+      <circle cx="62" cy="104" r="9" fill={sand} />
+      <path d="M58 116 L66 116 M59 120 L65 120 M62 90 L62 86 M48 104 L44 104 M76 104 L80 104" />
+      <ellipse cx="338" cy="114" rx="11" ry="3.5" fill={signal} fillOpacity="0.7" />
+      <ellipse cx="338" cy="107" rx="11" ry="3.5" fill={signal} fillOpacity="0.7" />
+      <ellipse cx="338" cy="100" rx="11" ry="3.5" fill={signal} fillOpacity="0.7" />
+      {group([40, 62, 84], ["none", sand, "none"])}
+      {group([316, 338, 360], [sand, "none", sand])}
+      {/* Someone who knows both, and makes the introduction */}
+      <path d="M98 140 Q140 106 184 110" strokeDasharray="4 5" stroke={teal} strokeWidth={2} />
+      <path d="M216 110 Q260 106 302 140" strokeDasharray="4 5" stroke={teal} strokeWidth={2} />
+      <Person x={200} y={108} arms="up" fill={sand} />
+      <path d="M10 170 L390 170" />
+    </svg>
+  );
+}
+
+export function NobodyCarriesTheWholeSolution() {
+  return (
+    <svg viewBox="0 56 400 168" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* The shared problem, three pieces already in place */}
+      <rect x="160" y="70" width="40" height="40" fill={signal} fillOpacity="0.75" />
+      <rect x="200" y="70" width="40" height="40" fill={teal} fillOpacity="0.6" />
+      <rect x="160" y="110" width="40" height="40" fill={umber} fillOpacity="0.6" />
+      <circle cx="200" cy="90" r="6" fill={signal} stroke="none" opacity="0.9" />
+      <circle cx="180" cy="110" r="6" fill={umber} stroke="none" opacity="0.9" />
+      <rect x="200" y="110" width="40" height="40" strokeDasharray="4 4" />
+      {/* Each person brought one */}
+      <path d="M74 150 L158 86" strokeDasharray="3 5" opacity="0.5" />
+      <path d="M134 150 L158 130" strokeDasharray="3 5" opacity="0.5" />
+      <path d="M268 150 L232 112" strokeDasharray="3 5" opacity="0.5" />
+      <Person x={60} y={154} s={0.9} arms="forward" />
+      <Person x={120} y={154} s={0.9} arms="forward" fill={sand} />
+      <Person x={270} y={154} s={0.9} arms="forward" />
+      {/* And the last piece is still on its way */}
+      <rect x="320" y="116" width="40" height="40" fill={sand} />
+      <circle cx="320" cy="136" r="6" fill={sand} />
+      <Person x={340} y={154} s={0.9} arms="up" fill={sand} />
+      <path d="M20 210 L380 210" />
+    </svg>
+  );
+}
+
+export function ACandleLosesNothing() {
+  const candles = [70, 130, 190, 250, 310];
+  return (
+    <svg viewBox="0 100 400 100" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* Every flame as bright as the first */}
+      {candles.map((x, i) => (
+        <g key={x}>
+          <rect x={x - 7} y="140" width="14" height="50" fill={sand} fillOpacity="0.45" />
+          <path d={`M${x} 140 L${x} 134`} />
+          {i < 4 && <circle cx={x} cy="126" r="14" fill={signal} fillOpacity="0.14" stroke="none" />}
+          {i < 4 && <path d={`M${x} 134 q6 -9 0 -20 q-6 11 0 20 Z`} fill={signal} stroke={signal} />}
+        </g>
+      ))}
+      {/* A taper, lit from the others, reaching the next candle */}
+      <Person x={360} y={128} arms="forward" />
+      <path d="M342 156 L318 136" strokeWidth={2.2} />
+      <circle cx="316" cy="128" r="12" fill={signal} fillOpacity="0.14" stroke="none" />
+      <path d="M316 134 q5 -7 0 -15 q-5 8 0 15 Z" fill={signal} stroke={signal} />
+      <path d="M20 190 L390 190" />
+    </svg>
+  );
+}
+
+export function ExperienceHasRoots() {
+  const reach: [number, number, string][] = [[40, 44, signal], [360, 40, teal], [372, 120, umber], [28, 118, sand]];
+  return (
+    <svg viewBox="0 20 400 214" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* Branches reaching towards places the tree will never stand in */}
+      {reach.map(([x, y, c]) => <path key={`${x}-${y}`} d={`M${x < 200 ? 162 : 238} 72 Q${(x + 200) / 2} ${y - 8} ${x} ${y}`} strokeDasharray="4 6" stroke={c} />)}
+      <circle cx="40" cy="44" r="7" fill={signal} stroke="none" />
+      <circle cx="360" cy="40" r="7" fill={teal} stroke="none" />
+      <Home x={372} y={130} s={0.7} fill={umber} />
+      <Home x={28} y={128} s={0.7} fill={sand} />
+      {/* The tree, and the experience it grew from */}
+      <circle cx="200" cy="72" r="38" fill={teal} fillOpacity="0.18" />
+      <path d="M200 150 L200 96 M200 118 L184 100 M200 110 L216 94" strokeWidth={2.4} />
+      <path d="M200 150 C196 172 172 186 150 206 M200 150 C204 176 230 190 256 214 M200 150 C200 180 196 204 200 226 M200 156 C184 168 160 168 130 176 M200 156 C218 168 244 170 272 178" stroke={umber} />
+      <Person x={248} y={106.6} s={0.7} fill={sand} />
+      <path d="M10 150 L390 150" />
+    </svg>
+  );
+}
+
 export const drawings: Record<string, ComponentType> = {
   "same-seeds-different-soil": SameSeedsDifferentSoil,
   "the-dusty-report": TheDustyReport,
@@ -686,4 +800,9 @@ export const drawings: Record<string, ComponentType> = {
   "we-grow-together": WeGrowTogether,
   "many-conversations-one-ambition": ManyConversationsOneAmbition,
   "local-ecosystem-wider-opportunities": LocalEcosystemWiderOpportunities,
+  "knowledge-should-travel": KnowledgeShouldTravel,
+  "the-missing-relationship": TheMissingRelationship,
+  "nobody-carries-the-whole-solution": NobodyCarriesTheWholeSolution,
+  "a-candle-loses-nothing": ACandleLosesNothing,
+  "experience-has-roots": ExperienceHasRoots,
 };
