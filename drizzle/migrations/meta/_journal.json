@@ -134,6 +134,13 @@
       "when": 1796200000000,
       "tag": "0018_profiles_multiple_field_roles",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796300000000,
+      "tag": "0019_village_brief_own_sending",
+      "breakpoints": true
     }
   ]
 }

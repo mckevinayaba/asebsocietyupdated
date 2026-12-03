@@ -172,7 +172,7 @@ describe("the monthly withdrawal check", () => {
 describe("subscribers stay separate from members", () => {
   it("has no column or foreign key linking a consent to an account, profile or record", async () => {
     const cols = (await db.query<{ column_name: string }>(`SELECT column_name FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'newsletter_consents' ORDER BY ordinal_position`)).rows.map((r) => r.column_name);
-    expect(cols).toEqual(["id", "email", "consent_version", "consented_at", "source_page", "provider_status", "provider_reference", "withdrawn_at"]);
+    expect(cols).toEqual(["id", "email", "consent_version", "consented_at", "source_page", "provider_status", "provider_reference", "withdrawn_at", "confirmed_at", "suppressed_at", "suppressed_reason"]);
     const fks = (await db.query(`SELECT conname FROM pg_constraint WHERE conrelid = 'public.newsletter_consents'::regclass AND contype = 'f'`)).rows;
     expect(fks).toEqual([]);
   });

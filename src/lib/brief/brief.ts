@@ -1,6 +1,6 @@
 // The Village Brief: consent wording, validation and the subscription steps. No network access
-// here, so every rule can be tested on its own. The server wires the real database and beehiiv in
-// src/lib/brief.functions.ts and src/lib/brief/beehiiv.server.ts.
+// here, so every rule can be tested on its own. The server wires the real database and Amazon SES in
+// src/lib/brief.functions.ts and src/lib/brief/ses.server.ts.
 import { z } from "zod";
 
 // PROPOSED wording, awaiting approval with the Privacy Notice. Changing the wording means a new
@@ -31,8 +31,10 @@ export const briefCard = {
   footer: "Free to receive. Unsubscribe at any time.",
 };
 
-// How readers subscribe. The Founder chooses the mode in /editorial (migration 0016). beehiiv is
-// the subscriber list in every mode, so changing mode never asks readers to subscribe again.
+// How readers subscribe. The Founder chooses the mode in /editorial (migration 0016).
+//   embedded, hosted  beehiiv holds the list and sends the Brief.
+//   native            the Society's own form and list. Since migration 0019 the Society sends the
+//                     confirmation email and every issue itself, through its Amazon SES account.
 export const briefModes = ["closed", "embedded", "hosted", "native"] as const;
 export type BriefMode = (typeof briefModes)[number];
 export const toBriefMode = (value: unknown): BriefMode => (briefModes as readonly unknown[]).includes(value) ? (value as BriefMode) : "closed";
@@ -52,6 +54,10 @@ export const briefChannels = {
   hostedUrl: null as string | null,
   // The approved Privacy Notice. No subscription form is shown until this is set.
   privacyNoticePath: "/newsletter/privacy" as string | null,
+  // The approved notice (version 1.0) describes beehiiv only. The Society's own form, which sends
+  // through Amazon SES, stays closed until the Founder approves version 1.1 and this is set to true
+  // in a reviewed pull request, never as a setting.
+  nativeNoticeApproved: false,
 };
 
 // The consent wording customised in beehiiv for the embedded form. beehiiv shows it and keeps the
@@ -71,7 +77,7 @@ export function briefChannel(mode: BriefMode, config: typeof briefChannels = bri
   if (mode === "closed" || !config.privacyNoticePath) return { kind: "closed" };
   if (mode === "embedded") return { kind: "embedded", formId: config.embedFormId, loaderSrc: config.embedLoaderSrc, attributionSrc: config.attributionEnabled ? config.attributionSrc : null, fallbackUrl: config.hostedUrl };
   if (mode === "hosted") return config.hostedUrl ? { kind: "hosted", url: config.hostedUrl } : { kind: "closed" };
-  return { kind: "native" };
+  return config.nativeNoticeApproved ? { kind: "native" } : { kind: "closed" };
 }
 
 // Pages that may carry the form. Anything else is recorded as the newsletter page.
@@ -111,7 +117,8 @@ export type SubscribeDeps = {
   gateOpen: () => Promise<boolean>;
   providerConfigured: () => boolean;
   recordConsent: (email: string, version: string, source: string) => Promise<{ id: string } | { closed: true } | { limited: string }>;
-  createSubscription: (email: string, source: string) => Promise<{ ok: true; reference: string | null } | { ok: false }>;
+  // In native mode this sends the confirmation email for the consent record just created.
+  createSubscription: (email: string, source: string, consentId: string) => Promise<{ ok: true; reference: string | null } | { ok: false }>;
   recordResult: (id: string, status: "sent" | "failed", reference: string | null) => Promise<void>;
 };
 
@@ -125,7 +132,7 @@ export async function runSubscription(input: z.output<typeof subscribeSchema>, d
   const recorded = await deps.recordConsent(input.email, BRIEF_CONSENT_VERSION, input.source);
   if ("closed" in recorded) return { state: "closed" };
   if ("limited" in recorded) return { state: "limited", message: recorded.limited };
-  const sent = await deps.createSubscription(input.email, input.source);
+  const sent = await deps.createSubscription(input.email, input.source, recorded.id);
   await deps.recordResult(recorded.id, sent.ok ? "sent" : "failed", sent.ok ? sent.reference : null);
   return sent.ok ? { state: "subscribed" } : { state: "failed" };
 }

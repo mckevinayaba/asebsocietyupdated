@@ -69,7 +69,9 @@ import { Route as SiteMembersIndexRouteImport } from './routes/_site.members.ind
 import { Route as SiteMembersIdRouteImport } from './routes/_site.members.$id'
 import { Route as SiteNewsletterIndexRouteImport } from './routes/_site.newsletter.index'
 import { Route as SiteNewsletterSlugRouteImport } from './routes/_site.newsletter.$slug'
+import { Route as SiteNewsletterConfirmRouteImport } from './routes/_site.newsletter.confirm'
 import { Route as SiteNewsletterPrivacyRouteImport } from './routes/_site.newsletter.privacy'
+import { Route as SiteNewsletterUnsubscribeRouteImport } from './routes/_site.newsletter.unsubscribe'
 import { Route as SitePlaybookIndexRouteImport } from './routes/_site.playbook.index'
 import { Route as SitePlaybookSlugRouteImport } from './routes/_site.playbook.$slug'
 import { Route as SitePreviewVillageRouteImport } from './routes/_site.preview.village'
@@ -83,6 +85,8 @@ import { Route as SiteTheFieldIndexRouteImport } from './routes/_site.the-field.
 import { Route as SiteTheFieldSlugRouteImport } from './routes/_site.the-field.$slug'
 import { Route as SiteVoicesIndexRouteImport } from './routes/_site.voices.index'
 import { Route as SiteVoicesSlugRouteImport } from './routes/_site.voices.$slug'
+import { Route as ApiBriefSesEventsRouteImport } from './routes/api/brief/ses-events'
+import { Route as ApiBriefUnsubscribeRouteImport } from './routes/api/brief/unsubscribe'
 import { Route as SiteFieldRoleSlugRouteImport } from './routes/_site.field.role.$slug'
 import { Route as SitePlaybookLexiconIndexRouteImport } from './routes/_site.playbook.lexicon.index'
 import { Route as SitePlaybookLexiconSlugRouteImport } from './routes/_site.playbook.lexicon.$slug'
@@ -388,11 +392,22 @@ const SiteNewsletterSlugRoute = SiteNewsletterSlugRouteImport.update({
   path: '/newsletter/$slug',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteNewsletterConfirmRoute = SiteNewsletterConfirmRouteImport.update({
+  id: '/newsletter/confirm',
+  path: '/newsletter/confirm',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteNewsletterPrivacyRoute = SiteNewsletterPrivacyRouteImport.update({
   id: '/newsletter/privacy',
   path: '/newsletter/privacy',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteNewsletterUnsubscribeRoute =
+  SiteNewsletterUnsubscribeRouteImport.update({
+    id: '/newsletter/unsubscribe',
+    path: '/newsletter/unsubscribe',
+    getParentRoute: () => SiteRoute,
+  } as any)
 const SitePlaybookIndexRoute = SitePlaybookIndexRouteImport.update({
   id: '/playbook/',
   path: '/playbook/',
@@ -459,6 +474,16 @@ const SiteVoicesSlugRoute = SiteVoicesSlugRouteImport.update({
   id: '/voices/$slug',
   path: '/voices/$slug',
   getParentRoute: () => SiteRoute,
+} as any)
+const ApiBriefSesEventsRoute = ApiBriefSesEventsRouteImport.update({
+  id: '/api/brief/ses-events',
+  path: '/api/brief/ses-events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBriefUnsubscribeRoute = ApiBriefUnsubscribeRouteImport.update({
+  id: '/api/brief/unsubscribe',
+  path: '/api/brief/unsubscribe',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const SiteFieldRoleSlugRoute = SiteFieldRoleSlugRouteImport.update({
   id: '/field/role/$slug',
@@ -540,7 +565,9 @@ export interface FileRoutesByFullPath {
   '/illustrated/$slug': typeof SiteIllustratedSlugRoute
   '/members/$id': typeof SiteMembersIdRoute
   '/newsletter/$slug': typeof SiteNewsletterSlugRoute
+  '/newsletter/confirm': typeof SiteNewsletterConfirmRoute
   '/newsletter/privacy': typeof SiteNewsletterPrivacyRoute
+  '/newsletter/unsubscribe': typeof SiteNewsletterUnsubscribeRoute
   '/playbook/$slug': typeof SitePlaybookSlugRoute
   '/preview/village': typeof SitePreviewVillageRoute
   '/registry/$slug': typeof SiteRegistrySlugRoute
@@ -549,6 +576,8 @@ export interface FileRoutesByFullPath {
   '/state-of-the-field/how-we-measure': typeof SiteStateOfTheFieldHowWeMeasureRoute
   '/the-field/$slug': typeof SiteTheFieldSlugRoute
   '/voices/$slug': typeof SiteVoicesSlugRoute
+  '/api/brief/ses-events': typeof ApiBriefSesEventsRoute
+  '/api/brief/unsubscribe': typeof ApiBriefUnsubscribeRoute
   '/ask/': typeof SiteAskIndexRoute
   '/countries/': typeof SiteCountriesIndexRoute
   '/field/': typeof SiteFieldIndexRoute
@@ -619,7 +648,9 @@ export interface FileRoutesByTo {
   '/illustrated/$slug': typeof SiteIllustratedSlugRoute
   '/members/$id': typeof SiteMembersIdRoute
   '/newsletter/$slug': typeof SiteNewsletterSlugRoute
+  '/newsletter/confirm': typeof SiteNewsletterConfirmRoute
   '/newsletter/privacy': typeof SiteNewsletterPrivacyRoute
+  '/newsletter/unsubscribe': typeof SiteNewsletterUnsubscribeRoute
   '/playbook/$slug': typeof SitePlaybookSlugRoute
   '/preview/village': typeof SitePreviewVillageRoute
   '/registry/$slug': typeof SiteRegistrySlugRoute
@@ -628,6 +659,8 @@ export interface FileRoutesByTo {
   '/state-of-the-field/how-we-measure': typeof SiteStateOfTheFieldHowWeMeasureRoute
   '/the-field/$slug': typeof SiteTheFieldSlugRoute
   '/voices/$slug': typeof SiteVoicesSlugRoute
+  '/api/brief/ses-events': typeof ApiBriefSesEventsRoute
+  '/api/brief/unsubscribe': typeof ApiBriefUnsubscribeRoute
   '/ask': typeof SiteAskIndexRoute
   '/countries': typeof SiteCountriesIndexRoute
   '/field': typeof SiteFieldIndexRoute
@@ -701,7 +734,9 @@ export interface FileRoutesById {
   '/_site/illustrated/$slug': typeof SiteIllustratedSlugRoute
   '/_site/members/$id': typeof SiteMembersIdRoute
   '/_site/newsletter/$slug': typeof SiteNewsletterSlugRoute
+  '/_site/newsletter/confirm': typeof SiteNewsletterConfirmRoute
   '/_site/newsletter/privacy': typeof SiteNewsletterPrivacyRoute
+  '/_site/newsletter/unsubscribe': typeof SiteNewsletterUnsubscribeRoute
   '/_site/playbook/$slug': typeof SitePlaybookSlugRoute
   '/_site/preview/village': typeof SitePreviewVillageRoute
   '/_site/registry/$slug': typeof SiteRegistrySlugRoute
@@ -710,6 +745,8 @@ export interface FileRoutesById {
   '/_site/state-of-the-field/how-we-measure': typeof SiteStateOfTheFieldHowWeMeasureRoute
   '/_site/the-field/$slug': typeof SiteTheFieldSlugRoute
   '/_site/voices/$slug': typeof SiteVoicesSlugRoute
+  '/api/brief/ses-events': typeof ApiBriefSesEventsRoute
+  '/api/brief/unsubscribe': typeof ApiBriefUnsubscribeRoute
   '/_site/ask/': typeof SiteAskIndexRoute
   '/_site/countries/': typeof SiteCountriesIndexRoute
   '/_site/field/': typeof SiteFieldIndexRoute
@@ -782,7 +819,9 @@ export interface FileRouteTypes {
     | '/illustrated/$slug'
     | '/members/$id'
     | '/newsletter/$slug'
+    | '/newsletter/confirm'
     | '/newsletter/privacy'
+    | '/newsletter/unsubscribe'
     | '/playbook/$slug'
     | '/preview/village'
     | '/registry/$slug'
@@ -791,6 +830,8 @@ export interface FileRouteTypes {
     | '/state-of-the-field/how-we-measure'
     | '/the-field/$slug'
     | '/voices/$slug'
+    | '/api/brief/ses-events'
+    | '/api/brief/unsubscribe'
     | '/ask/'
     | '/countries/'
     | '/field/'
@@ -861,7 +902,9 @@ export interface FileRouteTypes {
     | '/illustrated/$slug'
     | '/members/$id'
     | '/newsletter/$slug'
+    | '/newsletter/confirm'
     | '/newsletter/privacy'
+    | '/newsletter/unsubscribe'
     | '/playbook/$slug'
     | '/preview/village'
     | '/registry/$slug'
@@ -870,6 +913,8 @@ export interface FileRouteTypes {
     | '/state-of-the-field/how-we-measure'
     | '/the-field/$slug'
     | '/voices/$slug'
+    | '/api/brief/ses-events'
+    | '/api/brief/unsubscribe'
     | '/ask'
     | '/countries'
     | '/field'
@@ -942,7 +987,9 @@ export interface FileRouteTypes {
     | '/_site/illustrated/$slug'
     | '/_site/members/$id'
     | '/_site/newsletter/$slug'
+    | '/_site/newsletter/confirm'
     | '/_site/newsletter/privacy'
+    | '/_site/newsletter/unsubscribe'
     | '/_site/playbook/$slug'
     | '/_site/preview/village'
     | '/_site/registry/$slug'
@@ -951,6 +998,8 @@ export interface FileRouteTypes {
     | '/_site/state-of-the-field/how-we-measure'
     | '/_site/the-field/$slug'
     | '/_site/voices/$slug'
+    | '/api/brief/ses-events'
+    | '/api/brief/unsubscribe'
     | '/_site/ask/'
     | '/_site/countries/'
     | '/_site/field/'
@@ -976,6 +1025,8 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   StoriesRoute: typeof StoriesRoute
   PreviewSecretariatRoute: typeof PreviewSecretariatRoute
+  ApiBriefSesEventsRoute: typeof ApiBriefSesEventsRoute
+  ApiBriefUnsubscribeRoute: typeof ApiBriefUnsubscribeRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
 }
@@ -1402,11 +1453,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteNewsletterSlugRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/newsletter/confirm': {
+      id: '/_site/newsletter/confirm'
+      path: '/newsletter/confirm'
+      fullPath: '/newsletter/confirm'
+      preLoaderRoute: typeof SiteNewsletterConfirmRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/newsletter/privacy': {
       id: '/_site/newsletter/privacy'
       path: '/newsletter/privacy'
       fullPath: '/newsletter/privacy'
       preLoaderRoute: typeof SiteNewsletterPrivacyRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/newsletter/unsubscribe': {
+      id: '/_site/newsletter/unsubscribe'
+      path: '/newsletter/unsubscribe'
+      fullPath: '/newsletter/unsubscribe'
+      preLoaderRoute: typeof SiteNewsletterUnsubscribeRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/playbook/': {
@@ -1499,6 +1564,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/voices/$slug'
       preLoaderRoute: typeof SiteVoicesSlugRouteImport
       parentRoute: typeof SiteRoute
+    }
+    '/api/brief/ses-events': {
+      id: '/api/brief/ses-events'
+      path: '/api/brief/ses-events'
+      fullPath: '/api/brief/ses-events'
+      preLoaderRoute: typeof ApiBriefSesEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/brief/unsubscribe': {
+      id: '/api/brief/unsubscribe'
+      path: '/api/brief/unsubscribe'
+      fullPath: '/api/brief/unsubscribe'
+      preLoaderRoute: typeof ApiBriefUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_site/field/role/$slug': {
       id: '/_site/field/role/$slug'
@@ -1599,7 +1678,9 @@ interface SiteRouteChildren {
   SiteIllustratedSlugRoute: typeof SiteIllustratedSlugRoute
   SiteMembersIdRoute: typeof SiteMembersIdRoute
   SiteNewsletterSlugRoute: typeof SiteNewsletterSlugRoute
+  SiteNewsletterConfirmRoute: typeof SiteNewsletterConfirmRoute
   SiteNewsletterPrivacyRoute: typeof SiteNewsletterPrivacyRoute
+  SiteNewsletterUnsubscribeRoute: typeof SiteNewsletterUnsubscribeRoute
   SitePlaybookSlugRoute: typeof SitePlaybookSlugRoute
   SitePreviewVillageRoute: typeof SitePreviewVillageRoute
   SiteRegistrySlugRoute: typeof SiteRegistrySlugRoute
@@ -1670,7 +1751,9 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteIllustratedSlugRoute: SiteIllustratedSlugRoute,
   SiteMembersIdRoute: SiteMembersIdRoute,
   SiteNewsletterSlugRoute: SiteNewsletterSlugRoute,
+  SiteNewsletterConfirmRoute: SiteNewsletterConfirmRoute,
   SiteNewsletterPrivacyRoute: SiteNewsletterPrivacyRoute,
+  SiteNewsletterUnsubscribeRoute: SiteNewsletterUnsubscribeRoute,
   SitePlaybookSlugRoute: SitePlaybookSlugRoute,
   SitePreviewVillageRoute: SitePreviewVillageRoute,
   SiteRegistrySlugRoute: SiteRegistrySlugRoute,
@@ -1704,6 +1787,8 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   StoriesRoute: StoriesRoute,
   PreviewSecretariatRoute: PreviewSecretariatRoute,
+  ApiBriefSesEventsRoute: ApiBriefSesEventsRoute,
+  ApiBriefUnsubscribeRoute: ApiBriefUnsubscribeRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
 }
