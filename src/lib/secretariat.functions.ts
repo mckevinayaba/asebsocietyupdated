@@ -106,6 +106,6 @@ export const recordSecretariatExport = createServerFn({ method: "POST" }).middle
 
 // Lightweight access check for navigation. Reads as "no access" if the migration is not applied.
 export const getMyAccess = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
-  const { data, error } = await context.supabase.rpc("is_secretariat");
-  return { secretariat: !error && data === true };
+  const [sec, ed] = await Promise.all([context.supabase.rpc("is_secretariat"), context.supabase.rpc("can_edit_content")]);
+  return { secretariat: !sec.error && sec.data === true, editor: !ed.error && ed.data === true };
 });

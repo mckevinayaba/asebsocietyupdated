@@ -5,6 +5,7 @@ import { getMyWork } from "@/lib/community.functions";
 import { lexiconSuggestionsOpen } from "@/lib/community-data";
 import { useCommunity } from "@/hooks/use-community";
 import { useMember } from "@/hooks/use-member";
+import { useStaffAccess } from "@/hooks/use-staff-access";
 import { communityKinds, contentKinds, kindLabel, type ContentKind } from "@/lib/community";
 import { products } from "@/content/products";
 import { ContributionEditor } from "@/components/village/ContributionEditor";
@@ -33,6 +34,7 @@ export default function Contribute() {
   const category = params.get("category") ?? undefined;
   const editId = params.get("edit");
   const { user } = useMember();
+  const staff = useStaffAccess();
   const fetchWork = useServerFn(getMyWork);
   const work = useQuery({ queryKey: ["village", "my-work"], queryFn: () => fetchWork(), enabled: !!user && !!editId });
   const editing = work.data?.available ? work.data.items.find((i) => i.id === editId && (["draft", "submitted", "revision_requested", "checking", "restricted"].includes(i.status) || (i.status === "published" && communityKinds.includes(i.kind)))) : undefined;
@@ -54,7 +56,7 @@ export default function Contribute() {
           <p className="eyebrow">Contribute</p>
           <h1 className="mt-5 text-display-md">What would you like to share with the village?</h1>
           <ul className="mt-10 border-t border-ink">
-            {[...choices, ...(lexiconOpen.data ? [{ kind: "lexicon_suggestion" as ContentKind, label: "Suggest a Lexicon term", line: "A new term, a correction or a contextual variation, reviewed by an editor." }] : [])].map((c) => <li key={c.kind}><Link to={`/contribute?kind=${c.kind}`} className="group flex items-baseline justify-between gap-6 border-b border-hairline py-5"><span><span className="block font-display text-[1.5rem] group-hover:text-ember">{c.label}</span><span className="mt-1 block text-[0.9375rem] text-stone">{c.line}</span></span><span aria-hidden="true" className="text-ember">→</span></Link></li>)}
+            {[...(staff.editor ? [{ kind: "brief_issue" as ContentKind, label: "Village Brief issue", line: "Editors only. Write the next issue of the newsletter." }] : []), ...choices, ...(lexiconOpen.data ? [{ kind: "lexicon_suggestion" as ContentKind, label: "Suggest a Lexicon term", line: "A new term, a correction or a contextual variation, reviewed by an editor." }] : [])].map((c) => <li key={c.kind}><Link to={`/contribute?kind=${c.kind}`} className="group flex items-baseline justify-between gap-6 border-b border-hairline py-5"><span><span className="block font-display text-[1.5rem] group-hover:text-ember">{c.label}</span><span className="mt-1 block text-[0.9375rem] text-stone">{c.line}</span></span><span aria-hidden="true" className="text-ember">→</span></Link></li>)}
           </ul>
         </>
       ) : (

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "@/lib/router";
 import { BackLink } from "@/components/BackLink";
+import { useStaffAccess } from "@/hooks/use-staff-access";
 import { BriefSubscription, useBriefOpen } from "@/components/village/BriefSubscribe";
 import { NotYetLive, Prose } from "@/components/village/Primitives";
 import { briefDescription } from "@/lib/brief/brief";
@@ -19,6 +20,7 @@ export function NewsletterPage() {
   const issues = useQuery({ queryKey: ["village", "brief-issues"], queryFn: () => listLive({ kinds: ["brief_issue"], limit: 100 }), enabled: community.available, retry: false });
   return (
     <>
+      <StaffBar />
       <header className="border-b border-hairline bg-paper">
         <div className="wrap grid gap-10 pb-12 pt-12 lg:grid-cols-12 lg:items-start lg:gap-x-12 lg:gap-y-10 lg:pb-16 lg:pt-16">
           <div className="lg:col-span-7 lg:row-start-1">
@@ -93,5 +95,20 @@ export function NewsletterIssuePage() {
         </div>
       </div>
     </article>
+  );
+}
+
+// Shortcut for editors and the Secretariat. Visitors never see it; access is enforced in the database.
+function StaffBar() {
+  const staff = useStaffAccess();
+  if (!staff.editor && !staff.secretariat) return null;
+  return (
+    <div className="border-b border-hairline bg-ivory">
+      <div className="wrap flex flex-wrap items-center gap-x-6 gap-y-2 py-3 text-[0.9375rem]">
+        <span className="font-semibold">Editor tools</span>
+        {staff.editor && <Link to="/contribute?kind=brief_issue" className="text-ember underline-offset-4 hover:underline">Write an issue</Link>}
+        <Link to="/editorial" className="text-ember underline-offset-4 hover:underline">Review and send issues</Link>
+      </div>
+    </div>
   );
 }

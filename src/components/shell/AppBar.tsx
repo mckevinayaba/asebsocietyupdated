@@ -3,6 +3,7 @@ import { Link, useLocation } from "@/lib/router";
 import { asset } from "@/lib/asset";
 import { desktopNav, investPath } from "@/content/navigation";
 import { useMember } from "@/hooks/use-member";
+import { useStaffAccess } from "@/hooks/use-staff-access";
 import { CreateIcon, MenuIcon, SearchIcon } from "./Icons";
 import { NotificationsButton } from "./Notifications";
 import { SearchSheet } from "./SearchSheet";
@@ -12,6 +13,7 @@ import { MenuSheet } from "./MenuSheet";
 // opening it starts clear over the photograph and turns solid as soon as the visitor scrolls.
 export function AppBar({ immersive = false, tucked = false }: { immersive?: boolean; tucked?: boolean }) {
   const { user } = useMember();
+  const staff = useStaffAccess();
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
@@ -101,6 +103,9 @@ export function AppBar({ immersive = false, tucked = false }: { immersive?: bool
               </Link>
             )}
             {user && <Link to="/contribute" className="grid h-11 w-11 place-items-center rounded-full hover:bg-current/10 md:hidden" aria-label="Create a contribution"><CreateIcon /></Link>}
+            {(staff.editor || staff.secretariat) && (
+              <Link to={staff.editor ? "/editorial" : "/secretariat"} className="hidden h-11 items-center whitespace-nowrap rounded-full px-3 text-[0.875rem] font-semibold transition-colors hover:bg-current/10 md:inline-flex">Staff workspace</Link>
+            )}
             {user && <NotificationsButton clear={clear} />}
             <Link to={user ? "/you" : "/auth"} className={`hidden h-11 max-w-[8rem] items-center whitespace-nowrap px-2 text-[0.875rem] font-medium lg:inline-flex ${clear ? "text-ivory/90 hover:text-ivory" : "text-ink/75 hover:text-ink"}`}>
               <span className="truncate">{user ? (firstName || "You") : "Sign in"}</span>
