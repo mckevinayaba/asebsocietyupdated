@@ -498,6 +498,176 @@ export function DifferentStartingPoints() {
   );
 }
 
+
+// ---- Country Partners collection ----
+
+function Pot({ x, y, wilted = false, tall = 1 }: { x: number; y: number; wilted?: boolean; tall?: number }) {
+  return (
+    <g>
+      <path d={`M${x - 14} ${y} L${x + 14} ${y} L${x + 10} ${y + 22} L${x - 10} ${y + 22} Z`} fill={umber} fillOpacity="0.75" />
+      {wilted ? (
+        <g>
+          <path d={`M${x} ${y} C${x} ${y - 12} ${x + 2} ${y - 18} ${x + 10} ${y - 20}`} />
+          <path d={`M${x + 9} ${y - 20} C${x + 16} ${y - 18} ${x + 18} ${y - 12} ${x + 15} ${y - 8} C${x + 10} ${y - 10} ${x + 8} ${y - 15} ${x + 9} ${y - 20} Z`} fill={sand} fillOpacity="0.5" />
+        </g>
+      ) : (
+        <g>
+          <path d={`M${x} ${y} L${x} ${y - 46 * tall}`} />
+          <path d={`M${x} ${y - 18 * tall} C${x - 14} ${y - 22 * tall} ${x - 18} ${y - 32 * tall} ${x - 16} ${y - 38 * tall} C${x - 6} ${y - 34 * tall} ${x} ${y - 28 * tall} ${x} ${y - 18 * tall} Z`} fill={teal} fillOpacity="0.28" />
+          <path d={`M${x} ${y - 28 * tall} C${x + 14} ${y - 32 * tall} ${x + 18} ${y - 42 * tall} ${x + 16} ${y - 48 * tall} C${x + 6} ${y - 44 * tall} ${x} ${y - 38 * tall} ${x} ${y - 28 * tall} Z`} fill={teal} fillOpacity="0.28" />
+          <circle cx={x} cy={y - 50 * tall} r="5" fill={signal} stroke="none" />
+        </g>
+      )}
+    </g>
+  );
+}
+
+function WateringCan({ x, y, flip = false }: { x: number; y: number; flip?: boolean }) {
+  const d = flip ? -1 : 1;
+  return (
+    <g>
+      <rect x={x - 10} y={y - 8} width="20" height="16" rx="3" fill={sand} fillOpacity="0.8" />
+      <path d={`M${x + 10 * d} ${y - 2} L${x + 24 * d} ${y + 8}`} />
+      <path d={`M${x + 22 * d} ${y + 6} l${4 * d} 4`} strokeWidth={2.2} />
+      <path d={`M${x - 6} ${y - 8} Q${x} ${y - 18} ${x + 6} ${y - 8}`} />
+    </g>
+  );
+}
+
+export function WhoWatersTheGardener() {
+  return (
+    <svg viewBox="0 128 400 112" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* The gardener waters a row of thriving plants */}
+      <Person x={150} y={166} arms="forward" />
+      <WateringCan x={178} y={200} />
+      {[[206, 214], [212, 222], [204, 226]].map(([cx, cy]) => <path key={`${cx}-${cy}`} d={`M${cx} ${cy} q3 5 0 7 q-3 -2 0 -7`} stroke={teal} fill={teal} />)}
+      <Pot x={232} y={206} tall={1.1} />
+      <Pot x={288} y={206} tall={1.25} />
+      <Pot x={344} y={206} tall={1} />
+      {/* Behind the gardener, their own plant struggles */}
+      <Pot x={70} y={206} wilted />
+      <path d="M58 170 q4 -6 10 -4 M76 164 q4 -4 8 0" strokeWidth={1} opacity="0.5" />
+      <path d="M20 228 L380 228" />
+    </svg>
+  );
+}
+
+export function ABridgeBuiltFromBothSides() {
+  return (
+    <svg viewBox="0 76 400 152" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* Two banks and the river between them */}
+      <path d="M10 150 L120 150 L134 220 M390 150 L280 150 L266 220" />
+      <path d="M140 196 q15 -6 30 0 t30 0 t30 0 t30 0" stroke={teal} opacity="0.7" />
+      <path d="M150 212 q15 -6 30 0 t30 0 t30 0" stroke={teal} opacity="0.5" />
+      {/* Each side builds its half */}
+      <path d="M120 150 L194 150 M120 156 L194 156" />
+      <path d="M280 150 L206 150 M280 156 L206 156" />
+      {[130, 146, 162, 178].map((x) => <path key={x} d={`M${x} 150 L${x} 156`} strokeWidth={1.1} />)}
+      {[222, 238, 254, 270].map((x) => <path key={x} d={`M${x} 150 L${x} 156`} strokeWidth={1.1} />)}
+      {/* The last plank, carried from both sides */}
+      <rect x="186" y="138" width="28" height="6" rx="1.5" fill={signal} stroke="none" />
+      <Person x={176} y={92} arms="forward" fill={sand} />
+      <Person x={224} y={92} arms="forward" />
+      <Person x={70} y={92} s={0.9} arms="up" />
+      <Person x={334} y={92} s={0.9} arms="up" fill={sand} />
+    </svg>
+  );
+}
+
+export function DifferentThreadsOneFabric() {
+  const colours = [signal, teal, umber, sand, "currentColor", signal, teal];
+  const rows = [70, 92, 114, 136, 158, 180, 202];
+  const cols = [110, 132, 154, 176, 198, 220, 242, 264, 286];
+  return (
+    <svg viewBox="0 0 400 260" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* Threads arriving from every side */}
+      {rows.map((y, i) => <path key={`in-${y}`} d={`M${i % 2 ? 20 : 34} ${y + (i % 3) * 6 - 6} C60 ${y} 80 ${y} 100 ${y}`} stroke={colours[i]} strokeWidth={2.4} />)}
+      {/* The woven fabric */}
+      <rect x="100" y="58" width="196" height="156" fill="currentColor" stroke="none" opacity="0.04" />
+      {cols.map((x, j) => <path key={`warp-${x}`} d={`M${x} 58 L${x} 214`} stroke={j % 2 ? teal : umber} strokeWidth={2.4} />)}
+      {rows.map((y, i) => <path key={`row-${y}`} d={`M100 ${y} L296 ${y}`} stroke={colours[i]} strokeWidth={3.2} />)}
+      {cols.map((x, j) => (
+        <g key={`col-${x}`}>
+          {rows.map((y, i) => ((i + j) % 2 === 0 ? <rect key={`${x}-${y}`} x={x - 3.5} y={y - 6} width="7" height="12" fill={j % 2 ? teal : umber} stroke="none" /> : null))}
+        </g>
+      ))}
+      {/* Hands at the loom */}
+      <Person x={336} y={174} arms="forward" fill={sand} />
+      <Person x={368} y={186} s={0.8} arms="forward" />
+      <path d="M20 236 L380 236" />
+    </svg>
+  );
+}
+
+export function WeGrowTogether() {
+  return (
+    <svg viewBox="0 128 400 134" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* Three neighbours, each watering the next one's plant */}
+      <Person x={70} y={166} arms="forward" />
+      <WateringCan x={98} y={200} />
+      <Pot x={150} y={206} tall={1.1} />
+      <Person x={190} y={166} arms="forward" fill={sand} />
+      <WateringCan x={218} y={200} />
+      <Pot x={270} y={206} tall={1.2} />
+      <Person x={310} y={166} arms="forward" />
+      <WateringCan x={338} y={200} />
+      <Pot x={376} y={206} tall={0.9} />
+      {[[126, 216], [246, 216], [364, 214]].map(([cx, cy]) => <path key={cx} d={`M${cx} ${cy} q3 5 0 7 q-3 -2 0 -7`} stroke={teal} fill={teal} />)}
+      {/* And the circle closes */}
+      <path d="M372 238 C300 258 110 258 44 238" strokeDasharray="4 5" stroke={signal} />
+      <path d="M52 234 L43 238 L51 244" stroke={signal} />
+      <Pot x={34} y={206} tall={0.8} />
+      <path d="M10 228 L392 228" />
+    </svg>
+  );
+}
+
+export function ManyConversationsOneAmbition() {
+  const groups: [number, number][] = [[70, 60], [330, 58], [64, 196], [334, 196]];
+  return (
+    <svg viewBox="0 0 400 260" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* Many local conversations */}
+      {groups.map(([x, y], i) => (
+        <g key={`${x}-${y}`}>
+          <path d={`M${x} ${y + 26} L200 130`} strokeDasharray="3 5" opacity="0.5" />
+          <Person x={x - 16} y={y} s={0.5} arms="down" fill={i % 2 ? sand : "none"} />
+          <Person x={x} y={y - 4} s={0.5} arms="forward" />
+          <Person x={x + 16} y={y} s={0.5} arms="down" fill={i % 2 ? "none" : sand} />
+          <path d={`M${x + 10} ${y - 14} q0 -10 14 -10 h14 q10 0 10 9 q0 9 -10 9 h-14 l-6 5 l1 -5 q-9 -1 -9 -8 Z`} fill={[signal, teal, umber, sand][i]} fillOpacity="0.35" />
+        </g>
+      ))}
+      {/* One continental ambition */}
+      <circle cx="200" cy="130" r="42" fill={teal} fillOpacity="0.14" />
+      <circle cx="200" cy="130" r="26" fill={signal} fillOpacity="0.85" stroke="none" />
+      <path d="M186 130 L196 140 L216 120" stroke="var(--color-ivory)" strokeWidth={2.4} />
+    </svg>
+  );
+}
+
+export function LocalEcosystemWiderOpportunities() {
+  const House = ({ x, y, s = 1, fill = "none" }: { x: number; y: number; s?: number; fill?: string }) => (
+    <path d={`M${x - 10 * s} ${y} L${x - 10 * s} ${y - 14 * s} L${x} ${y - 24 * s} L${x + 10 * s} ${y - 14 * s} L${x + 10 * s} ${y} Z`} fill={fill} />
+  );
+  const towns: [number, number][] = [[340, 50], [360, 140], [330, 222], [60, 44], [40, 214]];
+  return (
+    <svg viewBox="0 0 400 260" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* Roads leaving the village */}
+      {towns.map(([x, y]) => {
+        const len = Math.hypot(x - 180, y - 140), sx = 180 + ((x - 180) / len) * 60, sy = 140 + ((y - 140) / len) * 60;
+        return <path key={`${x}-${y}`} d={`M${sx} ${sy} Q${(sx + x) / 2 + (y < 140 ? -14 : 14)} ${(sy + y) / 2} ${x} ${y}`} strokeDasharray="4 6" stroke={signal} opacity="0.8" />;
+      })}
+      {/* Other places, other opportunities */}
+      {towns.map(([x, y], i) => <g key={`t-${x}`}><House x={x - 8} y={y + 10} s={0.7} /><House x={x + 8} y={y + 10} s={0.6} fill={i % 2 ? sand : "none"} /></g>)}
+      {/* The home village */}
+      <circle cx="180" cy="140" r="58" fill={teal} fillOpacity="0.12" />
+      <House x={160} y={158} fill={sand} />
+      <House x={184} y={150} s={1.2} />
+      <House x={208} y={160} fill={umber} />
+      <Person x={136} y={120} s={0.55} arms="forward" />
+    </svg>
+  );
+}
+
 export const drawings: Record<string, ComponentType> = {
   "same-seeds-different-soil": SameSeedsDifferentSoil,
   "the-dusty-report": TheDustyReport,
@@ -510,4 +680,10 @@ export const drawings: Record<string, ComponentType> = {
   "the-empty-chair": TheEmptyChair,
   "room-to-grow": RoomToGrow,
   "same-ambition-different-starting-points": DifferentStartingPoints,
+  "who-waters-the-gardener": WhoWatersTheGardener,
+  "a-bridge-built-from-both-sides": ABridgeBuiltFromBothSides,
+  "different-threads-one-fabric": DifferentThreadsOneFabric,
+  "we-grow-together": WeGrowTogether,
+  "many-conversations-one-ambition": ManyConversationsOneAmbition,
+  "local-ecosystem-wider-opportunities": LocalEcosystemWiderOpportunities,
 };

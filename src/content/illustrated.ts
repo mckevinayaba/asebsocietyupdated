@@ -187,6 +187,87 @@ export const illustratedPieces: IllustratedPiece[] = [
       { label: "The ecosystem mapping template", to: "/registry" },
     ],
   },
+  {
+    slug: "who-waters-the-gardener",
+    number: "21",
+    title: "Who waters the gardener?",
+    caption: "Who waters the gardener?",
+    lesson: [
+      "Ecosystem builders spend their working lives helping other people grow: making introductions, opening doors, sharing what they know and building programmes that outlast a single founder. Many do it while their own work struggles to survive, funded project by project, often with their own time and money.",
+      "A field cannot stay healthy if the people who sustain it are always the last to be sustained. Strengthening ecosystem builders, their knowledge, relationships, livelihoods and institutions, is part of strengthening entrepreneurship itself. That is the work ASEB Society exists to do.",
+    ],
+    alt: "A gardener waters a row of three thriving potted plants with a watering can. Behind the gardener, unnoticed, their own small plant wilts in a pot of its own.",
+    links: [
+      { label: "Become a Country Partner", to: "/country-partners" },
+      { label: "Why ASEB Society exists", to: "/why-aseb" },
+    ],
+  },
+  {
+    slug: "a-bridge-built-from-both-sides",
+    number: "22",
+    title: "A bridge is built from both sides",
+    caption: "A relationship is not a partnership when only one side is doing the work.",
+    lesson: [
+      "Good partnerships work like a bridge built from both banks of a river. Each side builds its half, and the last plank only fits because both sides carried it.",
+      "For a professional institution, that means accountability that runs in both directions. Partners bring local knowledge, relationships and time. The institution owes them clarity about the mandate, transparent arrangements, credit for their contributions and the support it has agreed to provide. A partnership should be reviewed for what each side has given and what each side has received.",
+    ],
+    alt: "Two groups build a bridge across a river, each from its own bank. In the middle, one person from each side carries the last plank together.",
+    links: [{ label: "Become a Country Partner", to: "/country-partners" }],
+  },
+  {
+    slug: "different-threads-one-fabric",
+    number: "23",
+    title: "Different threads, one stronger fabric",
+    caption: "Different threads. One stronger fabric.",
+    lesson: [
+      "Africa's ecosystems differ in language, institutions, markets, history and the realities founders face, between countries and within them. Those differences are not a problem to be smoothed away. They are what makes a continental field strong, in the way that threads of different colours, crossing over and under each other, make a stronger cloth than any single thread.",
+      "A continental institution is useful only if it weaves local knowledge together without flattening it. Each country's experience should be able to strengthen the others.",
+    ],
+    alt: "Threads of different colours arrive from the left and cross over and under each other to form one woven cloth, while two people work at the edge of the loom.",
+    links: [
+      { label: "The continental network", to: "/countries" },
+      { label: "Become a Country Partner", to: "/country-partners" },
+    ],
+  },
+  {
+    slug: "we-grow-together",
+    number: "24",
+    title: "We grow by helping each other grow",
+    caption: "We grow by helping each other grow.",
+    lesson: [
+      "In a healthy village, nobody waters only their own plant. Each person tends a neighbour's, and the circle closes when someone tends theirs in turn.",
+      "A professional institution should work the same way. Its growth should strengthen the practitioners and organisations that build it with it, through visibility, knowledge, relationships and fair opportunities, so that value flows in every direction and not only towards the centre.",
+    ],
+    alt: "Three people stand in a row, each watering the potted plant of the next person along. A dashed arrow curves back to the first person's plant, closing the circle.",
+    links: [{ label: "Become a Country Partner", to: "/country-partners" }],
+  },
+  {
+    slug: "many-conversations-one-ambition",
+    number: "25",
+    title: "Many conversations, one ambition",
+    caption: "Many conversations. One continental ambition.",
+    lesson: [
+      "The most useful conversations about entrepreneurship happen close to the ground, among people who know the same streets, institutions and markets. A continental field needs those local conversations, and it needs them to travel.",
+      "When national and regional gatherings feed what they learn into a shared continental conversation, local insight shapes continental priorities instead of continental priorities being imposed on local realities.",
+    ],
+    alt: "Four small groups of people talk among themselves in each corner, with speech bubbles above them. Dotted lines lead from every group to one shared circle in the centre, marked with a tick.",
+    links: [{ label: "Become a Country Partner", to: "/country-partners" }],
+  },
+  {
+    slug: "local-ecosystem-wider-opportunities",
+    number: "26",
+    title: "Your ecosystem is local",
+    caption: "Your ecosystem is local. Your opportunities need not be.",
+    lesson: [
+      "Most ecosystem building is deeply local: the relationships, institutions and knowledge of one city, town or region. That is its strength. It can also become a limit, when the method, partner or market a builder needs already exists somewhere else and nobody knows it.",
+      "Continental connections let local work stay rooted while its opportunities reach further: a methodology from another country, a cross border partnership, a market beyond the border, or simply a peer who has already solved the same problem.",
+    ],
+    alt: "A small home village sits in a soft circle at the centre. Dashed roads lead from it to five other villages around the edges of the picture, while a person at the edge of the home village looks outward.",
+    links: [
+      { label: "The continental network", to: "/countries" },
+      { label: "Become a Country Partner", to: "/country-partners" },
+    ],
+  },
 ];
 
 export const illustratedBySlug = (slug: string) => illustratedPieces.find((p) => p.slug === slug);
