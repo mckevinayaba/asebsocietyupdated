@@ -1,14 +1,22 @@
 import { Link } from "@/lib/router";
 import { BackLink } from "@/components/BackLink";
-import { briefDescription } from "@/lib/brief/brief";
+import { briefChannels, briefDescription } from "@/lib/brief/brief";
 
 // The privacy notice for The Village Brief, approved by the Founder & Chief Executive Officer on
 // 1 December 2026 when subscriptions were authorised. It describes the newsletter only. Change the
 // version and date whenever the wording changes.
-export const BRIEF_PRIVACY_VERSION = "1.0";
-const updated = "1 December 2026";
+//
+// Version 1.1 adds the Society's own form, sent through Amazon SES. It is a draft awaiting the
+// Founder's approval and is shown only once briefChannels.nativeNoticeApproved is true. Set its
+// date on approval.
+const approved = { version: "1.0", updated: "1 December 2026" };
+const draft = { version: "1.1", updated: "Awaiting approval" };
+export const BRIEF_PRIVACY_VERSION = briefChannels.nativeNoticeApproved ? draft.version : approved.version;
+const updated = briefChannels.nativeNoticeApproved ? draft.updated : approved.updated;
 
-const sections: { title: string; body: string[] }[] = [
+type Section = { title: string; body: string[] };
+
+const approvedSections: Section[] = [
   { title: "Who sends the Brief", body: [`${briefDescription.title} is published by ASEB Society, Johannesburg, South Africa. ASEB Society decides why and how your information is used for the Brief.`] },
   { title: "What we collect", body: ["Your email address, and your consent to receive the Brief. beehiiv also records when and where you subscribed, when you confirmed, and how you interact with the emails, such as opens and clicks, to deliver and measure the newsletter."] },
   { title: "Why we use it", body: ["Only to send you The Village Brief every week, with stories, ideas, opportunities and clearly identified sponsored content, and to keep a record that you agreed to receive it. We do not sell your address, and sponsors never receive it."] },
@@ -18,6 +26,23 @@ const sections: { title: string; body: string[] }[] = [
   { title: "How long we keep it", body: ["For as long as you stay subscribed. When you unsubscribe, beehiiv keeps a record that you unsubscribed so that you are not emailed again."] },
   { title: "Your choices and rights", body: ["Every issue has an unsubscribe link that works immediately. You can also ask us to tell you what information we hold about you, to correct it, or to delete it, by writing to aseb@asebsociety.org. If you are not satisfied with our answer, you may complain to the Information Regulator of South Africa."] },
 ];
+
+// Version 1.1 (draft). The Brief may be sent either by beehiiv or by the Society itself.
+export const nativeNoticeSections: Section[] = [
+  approvedSections[0]!,
+  { title: "What we collect", body: ["Your email address, and your consent to receive the Brief, with when and where you subscribed and when you confirmed. When you subscribe through beehiiv's form, beehiiv also records how you interact with the emails, such as opens and clicks. When you subscribe through the Society's own form, we do not track opens or clicks. Our email service only tells us when a message could not be delivered or was reported as unwanted."] },
+  approvedSections[2]!,
+  approvedSections[3]!,
+  { title: "Who processes it, and where", body: [
+    "If you subscribe through the Society's own form, ASEB Society holds your address and consent on its own platform, and sends the Brief through Amazon Web Services' email service (Amazon SES) in its Africa (Cape Town) region in South Africa. Amazon handles your address only to deliver the email on our behalf.",
+    "If you subscribe through beehiiv's form, the Brief is sent by beehiiv, Inc., which stores your address and consent on our behalf in the United States. Using beehiiv means your information is transferred outside South Africa.",
+  ] },
+  approvedSections[5]!,
+  { title: "How long we keep it", body: ["For as long as you stay subscribed. If you do not confirm within seven days, the request lapses and nothing is sent. When you unsubscribe, or an address stops accepting email, we keep a record of that so that you are not emailed again."] },
+  { title: "Your choices and rights", body: ["Every issue has an unsubscribe link that works with one click, immediately. You can also ask us to tell you what information we hold about you, to correct it, or to delete it, by writing to aseb@asebsociety.org. If you are not satisfied with our answer, you may complain to the Information Regulator of South Africa."] },
+];
+
+const sections = briefChannels.nativeNoticeApproved ? nativeNoticeSections : approvedSections;
 
 export function NewsletterPrivacyPage() {
   return (

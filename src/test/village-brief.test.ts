@@ -105,9 +105,10 @@ describe("keeping secrets on the server", () => {
     expect(readers).toEqual(["src/lib/brief/beehiiv.server.ts"]);
   });
 
-  it("imports the beehiiv module only dynamically from server functions", () => {
+  it("no longer imports the beehiiv module, and never statically", () => {
+    // Since migration 0019 the Society's own form sends through Amazon SES, not beehiiv's API.
     const importers = source.filter((f) => /import\(?["']@\/lib\/brief\/beehiiv\.server/.test(code(f)) && !f.endsWith("beehiiv.server.ts")).map((f) => f.replace(/\\/g, "/"));
-    expect(importers).toEqual(["src/lib/brief.functions.ts"]);
+    expect(importers).toEqual([]);
     expect(read("src/lib/brief.functions.ts")).not.toMatch(/^import .*beehiiv\.server/m);
     expect(read("src/lib/brief.functions.ts")).not.toMatch(/^import .*client\.server/m);
   });

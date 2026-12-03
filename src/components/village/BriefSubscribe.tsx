@@ -136,7 +136,7 @@ export function BeehiivEmbed({ channel }: { channel: Extract<BriefChannel, { kin
   );
 }
 
-// The Society's own form, for native mode through beehiiv's API. No beehiiv embed, script or
+// The Society's own form, for native mode, sent through the Society's Amazon SES account. No beehiiv embed, script or
 // branding. Separate from account sign-up: signing in never subscribes anyone, and subscribing
 // never creates an account.
 export function BriefSubscribeForm({ compact = false }: { compact?: boolean }) {

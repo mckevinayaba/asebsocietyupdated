@@ -13,7 +13,7 @@ const source = walk("src").filter((f) => /\.(ts|tsx)$/.test(f) && !f.includes(jo
 const read = (f: string) => readFileSync(f, "utf8");
 const code = (f: string) => read(f).replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 const norm = (f: string) => f.replace(/\\/g, "/");
-const ready = { ...briefChannels, privacyNoticePath: "/privacy", hostedUrl: "https://example.beehiiv.com/subscribe" };
+const ready = { ...briefChannels, privacyNoticePath: "/privacy", hostedUrl: "https://example.beehiiv.com/subscribe", nativeNoticeApproved: true };
 
 describe("subscription modes", () => {
   it("reads anything unexpected as closed", () => {
@@ -49,8 +49,7 @@ describe("subscription modes", () => {
 
   it("keeps the native form available for later", () => {
     expect(briefChannel("native", ready)).toEqual({ kind: "native" });
-    expect(read("src/lib/brief/brief.ts")).toMatch(/double_opt_in_override: "on"/);
-    expect(read("src/lib/brief/beehiiv.server.ts")).toMatch(/beehiivSubscriptionBody/);
+    expect(briefChannel("native", { ...ready, nativeNoticeApproved: false })).toEqual({ kind: "closed" });
     expect(read("src/lib/brief.functions.ts")).toMatch(/export const subscribeToBrief/);
   });
 });

@@ -126,6 +126,16 @@ Rollback disables rather than deletes: close the gate and return issues to draft
 
 Additive. The gate now holds a mode: closed, embedded, hosted or native. Only the Founder can choose any mode but closed. In embedded and hosted modes beehiiv collects the address and the consent directly, beehiiv's script is loaded only on `/newsletter` and only while the mode is embedded, and the Society stores no subscriber data. `village_brief_record_consent()` now refuses unless the mode is native. beehiiv's advanced attribution script is off. Rollback: set the mode to closed.
 
+### The Village Brief sent by the Society (migration 0019, prepared, not applied)
+
+Additive. In native mode the Society keeps its own subscriber list on the platform and sends the confirmation email and every issue through its own Amazon SES account in the Africa (Cape Town) region. Only the recipient's address and the email itself go to Amazon, never account, profile or membership data. Nothing is tracked: no open pixels and no click redirects.
+
+Each consent record gains `confirmed_at`, `suppressed_at` and `suppressed_reason`. A reader confirms through a signed link that works for seven days. Unsubscribing withdraws every record for that address, works whether the gate is open or closed, and deletes nothing. Every issue carries a one-click unsubscribe link and the List-Unsubscribe headers. Amazon reports permanent bounces and complaints to `/api/brief/ses-events`, which suppresses the address, and a complaint also counts as unsubscribing. Confirming, unsubscribing, suppressing and delivering are server only.
+
+`village_brief_sends` records each issue sent, once ever, and `village_brief_deliveries` records each delivery so an interrupted send resumes where it stopped. Only Secretariat administrators start a send, only for a published issue, and see counts, never addresses. Deliveries are readable by the service role alone.
+
+The Society's own form stays closed until the Founder approves Privacy Notice version 1.1, which describes Amazon SES, and `briefChannels.nativeNoticeApproved` is set in a reviewed pull request. Issues cannot be sent until the Society's postal address is set in `briefSender`. Rollback: set the mode to closed. Setup steps are in `docs/operations/ASEB_VILLAGE_BRIEF_SES_SETUP.md`.
+
 ### The Lexicon (migration 0014, prepared, not applied)
 
 Additive only. It creates `lexicon_concepts`, `lexicon_terms`, `lexicon_term_versions` and `lexicon_term_chapters`, adds the `lexicon_suggestion` content kind, the `lexicon_suggestions` setting (closed) and the `lexicon_changed` audit action, and seeds 14 draft terms. Visitors and members have no direct access to the tables. Editors read them under row level security and change them only through `lexicon_*` functions that check `can_edit_content()`. The public reads published versions through `lexicon_public_terms()`, `lexicon_public_history()` and `lexicon_public_credits()`, which never return editor identifiers, editorial notes, private suggestion references or drafts.
