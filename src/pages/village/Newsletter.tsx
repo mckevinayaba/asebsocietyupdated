@@ -79,18 +79,22 @@ export function NewsletterIssuePage() {
   );
   return (
     <article className="pb-20">
-      <header className="border-b border-hairline bg-paper">
-        <div className="wrap max-w-[48rem] pb-10 pt-12 lg:pt-16">
-          <BackLink fallback="/newsletter" label="Back" className="mb-4" />
-          <Link to="/newsletter" className="block font-display text-[1.25rem] italic">{briefDescription.title}</Link>
-          <h1 className="mt-6 font-display text-[2.25rem] leading-[1.1] lg:text-[3.25rem]">{issue.title}</h1>
-          {issue.summary && <p className="mt-5 text-[1.1875rem] leading-relaxed text-stone">{issue.summary}</p>}
-          <p className="mt-6 text-[0.875rem] text-stone">Sent {fmt(issue.published_at)} · ASEB Society</p>
+      <header className="bg-forest-sky text-forest-label">
+        <div className="wrap max-w-[48rem] pb-12 pt-10 lg:pb-16 lg:pt-14">
+          <BackLink fallback="/newsletter" label="Back" className="mb-6 text-forest-label/80" />
+          <div className="flex items-end justify-between gap-4 border-b border-forest-glow/40 pb-4">
+            <Link to="/newsletter" className="font-display text-[1.5rem] italic text-forest-label lg:text-[1.875rem]">{briefDescription.title}</Link>
+            <span className="shrink-0 text-[0.75rem] uppercase tracking-[0.18em] text-forest-glow">ASEB Society</span>
+          </div>
+          <p className="mt-3 text-[0.8125rem] uppercase tracking-[0.16em] text-forest-label/70">{fmt(issue.published_at)} · It Takes a Village</p>
+          <h1 className="mt-10 font-display text-[2.25rem] leading-[1.08] text-ivory lg:text-[3.5rem]">{issue.title}</h1>
+          {issue.summary && <p className="mt-6 max-w-[38rem] border-l-2 border-forest-glow pl-5 font-display text-[1.25rem] italic leading-relaxed text-forest-label">{issue.summary}</p>}
         </div>
       </header>
       <div className="wrap max-w-[48rem]">
         <div className="mt-10 text-[1.0625rem] leading-[1.7]"><Prose text={issue.body} /></div>
-        <div className="mt-12 border-t border-hairline pt-6">
+        <p className="mt-12 font-display text-[1.25rem] italic text-umber">{briefDescription.signature}</p>
+        <div className="mt-8 border-t-2 border-forest-glow pt-6">
           <Link to={open.data ? "/newsletter#subscribe" : "/newsletter"} className="tlink">{open.data ? "Receive the next issue, free" : "Every past issue"} <span className="arr" aria-hidden="true">→</span></Link>
         </div>
       </div>

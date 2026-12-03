@@ -20,7 +20,7 @@ export const briefSender = {
 
 // Email clients cannot read the site's CSS variables, so the email uses the same brand colours
 // written out. Keep these in step with the tokens in src/styles.css.
-const palette = { ink: "#14110f", stone: "#6a645c", hairline: "#d9d3c7", signal: "#e87216", umber: "#94582b", paper: "#f6f5f2", ivory: "#fdfdfc" };
+const palette = { ink: "#14110f", stone: "#6a645c", hairline: "#d9d3c7", signal: "#e87216", umber: "#94582b", paper: "#f6f5f2", ivory: "#fdfdfc", forest: "#0c201d", gold: "#c99b51", label: "#e8d4b0" };
 
 const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -30,7 +30,7 @@ export function bodyToHtml(body: string): string {
   const blocks = body.replace(/\r/g, "").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
   const p = `margin:0 0 18px;font-size:17px;line-height:1.65;color:${palette.ink}`;
   return blocks.map((block) => {
-    if (block.startsWith("## ")) return `<h2 style="margin:28px 0 12px;font-family:Georgia,serif;font-size:23px;line-height:1.3;font-weight:normal;color:${palette.ink}">${escapeHtml(block.slice(3))}</h2>`;
+    if (block.startsWith("## ")) return `<h2 style="margin:32px 0 14px;padding-top:14px;border-top:2px solid ${palette.gold};font-family:Georgia,serif;font-size:23px;line-height:1.3;font-weight:normal;color:${palette.forest}">${escapeHtml(block.slice(3))}</h2>`;
     if (block.startsWith("> ")) return `<blockquote style="margin:0 0 18px;padding-left:16px;border-left:2px solid ${palette.signal};font-family:Georgia,serif;font-style:italic;font-size:19px;line-height:1.5;color:${palette.ink}">${escapeHtml(block.replace(/^> ?/gm, ""))}</blockquote>`;
     if (block.split("\n").every((line) => line.startsWith("- "))) return `<ul style="margin:0 0 18px;padding-left:20px">${block.split("\n").map((line) => `<li style="margin:0 0 8px;font-size:17px;line-height:1.6;color:${palette.ink}">${escapeHtml(line.slice(2))}</li>`).join("")}</ul>`;
     return `<p style="${p}">${escapeHtml(block).replace(/\n/g, "<br>")}</p>`;
@@ -49,10 +49,10 @@ function frame(inner: string, footer: string, preheader: string) {
 <body style="margin:0;padding:0;background:${palette.paper}">
 <div style="display:none;max-height:0;overflow:hidden">${escapeHtml(preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${palette.paper}"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:${palette.ivory};border-top:3px solid ${palette.signal}">
-<tr><td style="padding:32px 28px 8px;font-family:Arial,Helvetica,sans-serif">
-<p style="margin:0;font-family:Georgia,serif;font-style:italic;font-size:20px;color:${palette.ink}">${escapeHtml(briefDescription.title)}</p>
-<p style="margin:4px 0 0;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:${palette.umber}">ASEB Society</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:${palette.ivory}">
+<tr><td bgcolor="${palette.forest}" style="padding:30px 28px 22px;background:${palette.forest};font-family:Arial,Helvetica,sans-serif;border-bottom:3px solid ${palette.gold}">
+<p style="margin:0;font-family:Georgia,serif;font-style:italic;font-size:26px;color:${palette.label}">${escapeHtml(briefDescription.title)}</p>
+<p style="margin:6px 0 0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${palette.gold}">ASEB Society · It Takes a Village</p>
 </td></tr>
 <tr><td style="padding:20px 28px 8px;font-family:Arial,Helvetica,sans-serif">${inner}</td></tr>
 <tr><td style="padding:20px 28px 32px;font-family:Arial,Helvetica,sans-serif;border-top:1px solid ${palette.hairline}">${footer}</td></tr>
@@ -61,7 +61,7 @@ function frame(inner: string, footer: string, preheader: string) {
 
 const small = `margin:0 0 10px;font-size:13px;line-height:1.55;color:${palette.stone}`;
 const button = (href: string, label: string) =>
-  `<p style="margin:24px 0"><a href="${escapeHtml(href)}" style="display:inline-block;padding:14px 22px;background:${palette.ink};color:${palette.ivory};text-decoration:none;font-size:16px;font-weight:bold">${escapeHtml(label)}</a></p>`;
+  `<p style="margin:24px 0"><a href="${escapeHtml(href)}" style="display:inline-block;padding:14px 22px;background:${palette.forest};color:${palette.label};border-bottom:2px solid ${palette.gold};text-decoration:none;font-size:16px;font-weight:bold">${escapeHtml(label)}</a></p>`;
 
 export type RenderedEmail = { subject: string; html: string; text: string };
 
@@ -95,8 +95,8 @@ export function issueEmail(issue: IssueContent, links: { read: string; unsubscri
   if (!sender.postalAddress) throw new Error("Set the postal address in briefSender before sending an issue.");
   const subject = issue.title;
   const inner = `
-<h1 style="margin:0 0 14px;font-family:Georgia,serif;font-size:30px;line-height:1.2;font-weight:normal;color:${palette.ink}">${escapeHtml(issue.title)}</h1>
-${issue.summary ? `<p style="margin:0 0 22px;font-size:18px;line-height:1.55;color:${palette.stone}">${escapeHtml(issue.summary)}</p>` : ""}
+<h1 style="margin:8px 0 16px;font-family:Georgia,serif;font-size:32px;line-height:1.15;font-weight:normal;color:${palette.forest}">${escapeHtml(issue.title)}</h1>
+${issue.summary ? `<p style="margin:0 0 26px;padding-left:14px;border-left:2px solid ${palette.gold};font-family:Georgia,serif;font-style:italic;font-size:19px;line-height:1.55;color:${palette.stone}">${escapeHtml(issue.summary)}</p>` : ""}
 ${bodyToHtml(issue.body)}
 ${button(links.read, "Read it on asebsociety.org")}
 <p style="margin:0;font-family:Georgia,serif;font-style:italic;font-size:20px;color:${palette.umber}">${escapeHtml(briefDescription.signature)}</p>`;
