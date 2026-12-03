@@ -13,7 +13,7 @@ export const briefSender = {
   fromAddress: "brief@asebsociety.org",
   fromName: "The Village Brief from ASEB Society",
   replyTo: "aseb@asebsociety.org" as string | null,
-  postalAddress: null as string | null,
+  postalAddress: "18 Southway Street, Kelvin, Sandton, 2090" as string | null,
   region: "af-south-1",
   configurationSet: "village-brief",
 };

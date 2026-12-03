@@ -6,13 +6,12 @@ import { briefChannels, briefDescription } from "@/lib/brief/brief";
 // 1 December 2026 when subscriptions were authorised. It describes the newsletter only. Change the
 // version and date whenever the wording changes.
 //
-// Version 1.1 adds the Society's own form, sent through Amazon SES. It is a draft awaiting the
-// Founder's approval and is shown only once briefChannels.nativeNoticeApproved is true. Set its
-// date on approval.
+// Version 1.1 adds the Society's own form, sent through Amazon SES. The Founder approved it on
+// 3 December 2026. It is shown only once briefChannels.nativeNoticeApproved is true.
 const approved = { version: "1.0", updated: "1 December 2026" };
-const draft = { version: "1.1", updated: "Awaiting approval" };
-export const BRIEF_PRIVACY_VERSION = briefChannels.nativeNoticeApproved ? draft.version : approved.version;
-const updated = briefChannels.nativeNoticeApproved ? draft.updated : approved.updated;
+const native = { version: "1.1", updated: "3 December 2026" };
+export const BRIEF_PRIVACY_VERSION = briefChannels.nativeNoticeApproved ? native.version : approved.version;
+const updated = briefChannels.nativeNoticeApproved ? native.updated : approved.updated;
 
 type Section = { title: string; body: string[] };
 
@@ -27,7 +26,7 @@ const approvedSections: Section[] = [
   { title: "Your choices and rights", body: ["Every issue has an unsubscribe link that works immediately. You can also ask us to tell you what information we hold about you, to correct it, or to delete it, by writing to aseb@asebsociety.org. If you are not satisfied with our answer, you may complain to the Information Regulator of South Africa."] },
 ];
 
-// Version 1.1 (draft). The Brief may be sent either by beehiiv or by the Society itself.
+// Version 1.1. The Brief may be sent either by beehiiv or by the Society itself.
 export const nativeNoticeSections: Section[] = [
   approvedSections[0]!,
   { title: "What we collect", body: ["Your email address, and your consent to receive the Brief, with when and where you subscribed and when you confirmed. When you subscribe through beehiiv's form, beehiiv also records how you interact with the emails, such as opens and clicks. When you subscribe through the Society's own form, we do not track opens or clicks. Our email service only tells us when a message could not be delivered or was reported as unwanted."] },

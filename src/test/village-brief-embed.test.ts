@@ -119,7 +119,9 @@ describe("finding The Village Brief in The Village", () => {
 });
 
 describe("the Village Brief privacy notice", () => {
-  it("is published at the address the form links to", () => {
+  it("publishes approved version 1.1 at the address the form links to", async () => {
+    const { BRIEF_PRIVACY_VERSION } = await import("@/pages/village/NewsletterPrivacy");
+    expect(BRIEF_PRIVACY_VERSION).toBe("1.1");
     const route = read("src/routes/_site.newsletter.privacy.tsx");
     expect(route).toMatch(/createFileRoute\("\/_site\/newsletter\/privacy"\)/);
     const page = read("src/pages/village/NewsletterPrivacy.tsx");

@@ -32,6 +32,7 @@ const input = (extra: Record<string, unknown> = {}) => subscribeSchema.parse({ e
 
 describe("subscribing to The Village Brief", () => {
   it("requires an explicit consent and a valid address", () => {
+    expect(BRIEF_CONSENT_VERSION).toBe("1.1");
     expect(() => subscribeSchema.parse({ email: "reader@example.org", consent: false, source: "/newsletter" })).toThrow();
     expect(() => subscribeSchema.parse({ email: "reader@example.org", source: "/newsletter" })).toThrow();
     expect(() => subscribeSchema.parse({ email: "not an email", consent: true, source: "/newsletter" })).toThrow();
@@ -161,10 +162,11 @@ describe("the invitation and the archive", () => {
     expect(permalink("brief_issue", "issue-one")).toBe("/newsletter/issue-one");
   });
 
-  it("reports the Brief as in development on the Progress register", () => {
+  it("reports native subscriptions as operational on the Progress register", () => {
     const row = progressRegister.find((r) => r.name === "The Village Brief");
-    expect(row?.status).toBe("In development");
-    expect(row?.detail).toMatch(/Subscriptions open when the Founder switches them on/);
+    expect(row?.status).toBe("Operational");
+    expect(row?.detail).toMatch(/Readers can subscribe through the Society's own form/);
+    expect(row?.detail).toMatch(/must confirm by email/);
   });
 
   it("lists the newsletter page in the sitemap", () => {

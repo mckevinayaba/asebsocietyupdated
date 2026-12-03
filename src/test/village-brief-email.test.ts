@@ -72,9 +72,10 @@ describe("the emails", () => {
     expect(email.text).toMatch(/ignore this email/);
   });
 
-  it("refuses to render an issue without a postal address", () => {
-    expect(briefSender.postalAddress).toBeNull();
-    expect(() => issueEmail(issue, links)).toThrow(/postal address/);
+  it("uses the approved postal address and still refuses to render an issue without one", () => {
+    expect(briefSender.postalAddress).toBe("18 Southway Street, Kelvin, Sandton, 2090");
+    expect(issueEmail(issue, links).text).toContain("18 Southway Street, Kelvin, Sandton, 2090");
+    expect(() => issueEmail(issue, links, { ...briefSender, postalAddress: null })).toThrow(/postal address/);
   });
 
   it("carries the reason, a one-click unsubscribe link, the notice and the address", () => {
@@ -129,11 +130,11 @@ describe("bounce and complaint notices from Amazon SNS", () => {
   });
 });
 
-describe("the Society's own form waits for the updated Privacy Notice", () => {
-  it("reads as closed in native mode until version 1.1 is approved", () => {
-    expect(briefChannels.nativeNoticeApproved).toBe(false);
-    expect(briefChannel("native")).toEqual({ kind: "closed" });
-    expect(briefChannel("native", { ...briefChannels, nativeNoticeApproved: true })).toEqual({ kind: "native" });
+describe("the Society's own form uses the approved Privacy Notice", () => {
+  it("opens the native channel with version 1.1 approved and closes without that approval", () => {
+    expect(briefChannels.nativeNoticeApproved).toBe(true);
+    expect(briefChannel("native")).toEqual({ kind: "native" });
+    expect(briefChannel("native", { ...briefChannels, nativeNoticeApproved: false })).toEqual({ kind: "closed" });
   });
 
   it("refuses subscriptions on the server until then", () => {

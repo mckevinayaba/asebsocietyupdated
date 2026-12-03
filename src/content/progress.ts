@@ -78,7 +78,7 @@ export const progressRegister: ProgressItem[] = [
   { area: "Knowledge", name: "Saved content", status: "Operational", detail: "Members save contributions to their account. Visitors can save on their device." },
   { area: "Communications", name: "In-app notifications", status: "Operational", detail: "Activity on your contributions appears inside the platform." },
   { area: "Communications", name: "Account emails", status: "Operational", detail: "Sign-up confirmation and password reset emails are sent as ASEB Society." },
-  { area: "Communications", name: "The Village Brief", status: "In development", detail: "The newsletter page, archive, privacy notice and beehiiv subscription form are built. Subscriptions open when the Founder switches them on, and no issue has been sent yet.", to: "/newsletter" },
+  { area: "Communications", name: "The Village Brief", status: "Operational", detail: "Readers can subscribe through the Society's own form and must confirm by email before receiving an issue. The newsletter page, archive and Privacy Notice are live. No issue has been sent yet.", to: "/newsletter" },
   { area: "Communications", name: "Email acknowledgement of enquiries and submissions", status: "Planned", detail: "Form submissions are stored and acknowledged on screen. Email receipts are not sent yet." },
   { area: "Digital", name: "Installable application", status: "Operational", detail: "The platform can be added to a phone's home screen where the browser supports it." },
   { area: "Digital", name: "French language edition", status: "Planned", detail: "Follows professional translation. No automated translations are published." },

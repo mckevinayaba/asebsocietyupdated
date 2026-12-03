@@ -3,9 +3,9 @@
 // src/lib/brief.functions.ts and src/lib/brief/ses.server.ts.
 import { z } from "zod";
 
-// PROPOSED wording, awaiting approval with the Privacy Notice. Changing the wording means a new
-// version, so every consent record shows exactly what the person agreed to.
-export const BRIEF_CONSENT_VERSION = "draft-2026-12.3";
+// Approved with Privacy Notice 1.1 on 3 December 2026. Changing the wording means a new version,
+// so every consent record shows exactly what the person agreed to.
+export const BRIEF_CONSENT_VERSION = "1.1";
 export const briefConsentText =
   "Every village grows stronger when knowledge travels. By subscribing, I agree to receive The Village Brief and accept the Privacy Notice.";
 
@@ -54,10 +54,10 @@ export const briefChannels = {
   hostedUrl: null as string | null,
   // The approved Privacy Notice. No subscription form is shown until this is set.
   privacyNoticePath: "/newsletter/privacy" as string | null,
-  // The approved notice (version 1.0) describes beehiiv only. The Society's own form, which sends
-  // through Amazon SES, stays closed until the Founder approves version 1.1 and this is set to true
-  // in a reviewed pull request, never as a setting.
-  nativeNoticeApproved: false,
+  // Privacy Notice 1.1, approved by the Founder on 3 December 2026, describes both beehiiv and
+  // the Society's own sending through Amazon SES. Changing this approval remains a reviewed code
+  // change, never a database setting.
+  nativeNoticeApproved: true,
 };
 
 // The consent wording customised in beehiiv for the embedded form. beehiiv shows it and keeps the
