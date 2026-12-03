@@ -28,10 +28,10 @@ export const policyContact = "aseb@asebsociety.org";
 // are resolved and the Founder has approved the final wording. The sitemap generator reads this
 // block, so keep one policy per line.
 export const policyApprovals: Record<PolicySlug, string | null> = {
-  "privacy": null,
-  "terms": null,
-  "contributor-terms": null,
-  "editorial-policy": null,
+  "privacy": "2026-12-03",
+  "terms": "2026-12-03",
+  "contributor-terms": "2026-12-03",
+  "editorial-policy": "2026-12-03",
 };
 
 const privacy: Policy = {
@@ -42,15 +42,7 @@ const privacy: Policy = {
   version: "1.0",
   updated: "2 December 2026",
   approvedOn: policyApprovals["privacy"],
-  openItems: [
-    "Appoint the Information Officer and register them with the Information Regulator.",
-    "Confirm the Society's registered legal name and registration number, if they are to be published.",
-    "Confirm the region where Lovable Cloud stores the platform's data, and the basis for transfers outside South Africa under section 72 of POPIA.",
-    "Confirm OpenAI's data use and retention terms for the Moderation API before automated publishing is switched on.",
-    "Approve the retention periods below and assign someone to delete records when they expire. Nothing deletes them automatically today.",
-    "Confirm that the platform is intended for adults aged 18 and over.",
-    "Legal review by a qualified South African practitioner.",
-  ],
+  openItems: [],
   sections: [
     { title: "Who we are", body: [
       "This notice explains how Africa Startup Ecosystem Builders Society (ASEB Society) handles personal information on asebsociety.org. ASEB Society is based in Johannesburg, South Africa, and decides why and how this information is used. We wrote this notice with the Protection of Personal Information Act 4 of 2013 (POPIA) in mind.",
@@ -66,7 +58,12 @@ const privacy: Policy = {
       "When you use community features: what you save, follow, react to, block or report, your Circle preferences and the notifications we send you, so that the platform remembers your choices.",
     ] },
     { title: "What we do not do", body: [
-      "We do not use advertising trackers or third party analytics on the platform. We do not sell personal information, and we do not offer sign in through social media accounts. Your browser keeps a few things on your own device so the site works: your sign in session, anything you save without an account, unfinished drafts of contributions, whether you closed The Village Brief invitation, and, for the length of your visit, the details you entered on the membership form so that you do not have to type them again when you create an account. None of this is used to follow you around the web, and clearing your browser's storage removes it.",
+      "We do not use advertising trackers or third party analytics on the platform beyond the visit statistics described below. We do not sell personal information, and we do not offer sign in through social media accounts. Your browser keeps a few things on your own device so the site works: your sign in session, anything you save without an account, unfinished drafts of contributions, whether you closed The Village Brief invitation, and, for the length of your visit, the details you entered on the membership form so that you do not have to type them again when you create an account. None of this is used to follow you around the web, and clearing your browser's storage removes it.",
+    ] },
+    { title: "Visit statistics and cookies", body: [
+      "Our hosting provider, Lovable, counts visits to the site for us. It uses no cookies, stores nothing on your device, does not keep IP addresses and does not identify you. It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors, and which buttons and links are clicked. Detailed data is kept for 90 days and daily summaries for a year. Lovable's privacy policy at lovable.dev/privacy explains how it handles this data.",
+      "We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal. We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and does not identify you.",
+      "Our hosting provider also sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.",
     ] },
     { title: "Why we are allowed to use it", body: [
       "We use your information to provide what you asked for, such as an account, a membership review or a reply to your enquiry. We also use it where we have a legitimate interest in running a safe and trustworthy platform, for example checking contributions and protecting accounts. Publishing your contribution rests on the permissions you give when you submit it, and you can withdraw them. Where the law requires us to keep or disclose information, we do so.",
@@ -82,7 +79,7 @@ const privacy: Policy = {
       "Your profile is visible at the level you choose. Published contributions show the name you chose to display, and the account behind a contribution is never exposed through any public part of the platform.",
     ] },
     { title: "Service providers and where your information is kept", body: ["We use a small number of providers to run the platform. Each processes information only to provide its service to us."], list: [
-      "Lovable Cloud hosts the platform and its database, which runs on Supabase.",
+      "Lovable Cloud hosts the platform and its database, which runs on Supabase. The database is hosted in Paris, France, in the European Union.",
       "Lovable's email service sends account emails, such as confirmations and password resets, from notify.asebsociety.org.",
       "OpenAI checks community contributions, but only while automated publishing is switched on.",
       "beehiiv sends The Village Brief, as its own notice explains.",
@@ -121,11 +118,7 @@ const terms: Policy = {
   version: "1.0",
   updated: "2 December 2026",
   approvedOn: policyApprovals["terms"],
-  openItems: [
-    "Confirm the Society's legal entity and registration number.",
-    "Legal review of the liability clause against the Consumer Protection Act 68 of 2008.",
-    "Confirm that South African law governs these terms.",
-  ],
+  openItems: [],
   sections: [
     { title: "Who these terms are with", body: [
       "These terms are an agreement between you and Africa Startup Ecosystem Builders Society (ASEB Society), Johannesburg, South Africa. By using asebsociety.org or creating an account, you accept them.",
@@ -172,10 +165,7 @@ const contributorTerms: Policy = {
   version: "1.0",
   updated: "2 December 2026",
   approvedOn: policyApprovals["contributor-terms"],
-  openItems: [
-    "Confirm the response time for withdrawal requests made by email.",
-    "Legal review of the licence wording.",
-  ],
+  openItems: [],
   sections: [
     { title: "You keep ownership", body: [
       "You keep the copyright in everything you contribute to The Field, ASEB Voices, the Playbook, Ask the Village and State of the Field.",
@@ -211,11 +201,7 @@ const editorialPolicy: Policy = {
   version: "1.0",
   updated: "2 December 2026",
   approvedOn: policyApprovals["editorial-policy"],
-  openItems: [
-    "Secretariat approval of the policy as a whole.",
-    "Confirm the review times for reports and complaints.",
-    "Provision at least one moderator besides the Founder before community publishing opens.",
-  ],
+  openItems: [],
   sections: [
     { title: "Principles", body: [
       "Accuracy comes before speed. Every claim about people, institutions, numbers or impact must be verifiable, and planned work is never presented as delivered. ASEB Voices is the Society's single storytelling brand, and Founders' Voices is one of its categories.",

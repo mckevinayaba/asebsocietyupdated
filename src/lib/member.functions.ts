@@ -42,7 +42,7 @@ export const saveMemberProfile = createServerFn({ method: "POST" }).middleware([
   const { field_roles, ...rest } = data;
   const roles = normaliseFieldRoles(field_roles);
   const row = { id: context.userId, ...rest, primary_role: roles[0] ?? "" };
-  let { error } = await context.supabase.from("profiles").upsert({ ...row, field_roles: roles });
+  let { error } = await context.supabase.from("profiles").upsert({ ...row, field_roles: roles } as typeof row);
   let onlyMainRole = false;
   if (fieldRolesMissing(error)) {
     ({ error } = await context.supabase.from("profiles").upsert(row));
