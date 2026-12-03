@@ -268,6 +268,81 @@ export const illustratedPieces: IllustratedPiece[] = [
       { label: "Become a Country Partner", to: "/country-partners" },
     ],
   },
+  {
+    slug: "knowledge-should-travel",
+    number: "27",
+    title: "Knowledge should travel",
+    caption: "Knowledge should not die where it was discovered.",
+    lesson: [
+      "Somewhere, a practitioner is struggling with a problem that someone else solved years ago in another city or country. The lesson exists. It simply never travelled, because it stayed inside one organisation, one programme or one person's memory.",
+      "When experienced builders pass on what they have learned, the field stops paying twice for the same mistakes. Knowledge kept in one place protects nobody. Knowledge that moves strengthens everyone who receives it.",
+    ],
+    alt: "Two practitioners stand between two small villages and pass a lit lantern from one pair of hands to the other. A dashed arc above them traces the path the light has already travelled from one village to the other.",
+    links: [
+      { label: "Become an Ambassador", to: "/ambassadors" },
+      { label: "The Playbook", to: "/playbook" },
+    ],
+  },
+  {
+    slug: "the-missing-relationship",
+    number: "28",
+    title: "The missing relationship",
+    caption: "Sometimes the missing infrastructure is a relationship.",
+    lesson: [
+      "Ecosystems often have the pieces they need without knowing it. One group has an idea, a method or a community. Another has capital, markets or institutional reach. They work a few streets or a few countries apart and never meet.",
+      "A trusted introduction can be worth more than a new programme. The people who know both sides, and are willing to connect them with care, quietly build some of the most valuable infrastructure an ecosystem has.",
+    ],
+    alt: "On the left, a group of three people stands beneath a light bulb. On the right, another group stands beneath a stack of coins. In the middle, one person raises both arms, and dashed lines run from their hands to each group, connecting them.",
+    links: [
+      { label: "Become an Ambassador", to: "/ambassadors" },
+      { label: "The Field", to: "/the-field" },
+    ],
+  },
+  {
+    slug: "nobody-carries-the-whole-solution",
+    number: "29",
+    title: "Nobody carries the whole solution",
+    caption: "Nobody carries the whole solution.",
+    lesson: [
+      "An entrepreneur's progress can depend on an investor who understands risk, a researcher who understands evidence, an official who understands policy and a community builder who understands people. Each holds one piece. None holds the whole.",
+      "Ecosystems become stronger when those pieces are brought together on purpose, by people who respect what the others know. The work is not to find one person with every answer. It is to build the conditions in which different kinds of knowledge can fit.",
+    ],
+    alt: "A square puzzle made of four pieces sits in the centre. Three pieces are in place, with dashed lines leading to the three people who brought them. The fourth space is empty, and a fourth person approaches holding the last piece above their head.",
+    links: [
+      { label: "Become an Ambassador", to: "/ambassadors" },
+      { label: "Roles in the field", to: "/field" },
+    ],
+  },
+  {
+    slug: "a-candle-loses-nothing",
+    number: "30",
+    title: "A candle loses nothing",
+    caption: "A candle loses nothing by lighting another.",
+    lesson: [
+      "Many professionals guard what they know, as if sharing it would make them less valuable. In practice, the opposite is usually true. A method shared with care becomes more widely used, and its originator becomes better known for it.",
+      "Peer learning works because knowledge is not used up when it is passed on. The person who teaches keeps everything they knew, and often understands it better for having explained it.",
+    ],
+    alt: "A row of five candles stands on a ledge. The first four burn with flames of equal size. A person at the end of the row holds a lit taper to the fifth candle to light it.",
+    links: [
+      { label: "Become an Ambassador", to: "/ambassadors" },
+      { label: "ASEB Circles", to: "/communities" },
+    ],
+  },
+  {
+    slug: "experience-has-roots",
+    number: "31",
+    title: "Your experience has roots",
+    caption: "Your experience has roots. Give it a wider reach.",
+    lesson: [
+      "Years of practice grow deep roots: relationships, judgement and an understanding of how things actually work in one place. Those roots are what make experience valuable. They can also keep it from being seen anywhere else.",
+      "Professional infrastructure lets experience stay rooted while it reaches further: into publications, collaborations, teaching and opportunities in places the practitioner may never have worked. The roots stay. The reach grows.",
+    ],
+    alt: "A single tree stands on a ground line with deep roots spreading beneath it. Dashed lines reach out from its canopy to distant points and small houses at the edges of the picture. A person stands beside the trunk.",
+    links: [
+      { label: "Become an Ambassador", to: "/ambassadors" },
+      { label: "Professional profiles", to: "/members" },
+    ],
+  },
 ];
 
 export const illustratedBySlug = (slug: string) => illustratedPieces.find((p) => p.slug === slug);

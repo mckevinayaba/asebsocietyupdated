@@ -1,16 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Ambassadors from "@/pages/institution/Ambassadors";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/_site/ambassadors")({
-  head: () => ({
-    meta: [
-      { title: "Ambassadors | ASEB Society" },
-      { name: "description", content: "Practitioners who represent ASEB Society where they work." },
-      { property: "og:title", content: "Ambassadors | ASEB Society" },
-      { property: "og:description", content: "Practitioners who represent ASEB Society where they work." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => seo({ title: "Ambassadors", description: "What if everything you have learned could help build something beyond your own ecosystem? Become an ASEB Society Ambassador.", path: "/ambassadors", image: "/og/illustrated/knowledge-should-travel.png" }),
   component: Ambassadors,
 });
