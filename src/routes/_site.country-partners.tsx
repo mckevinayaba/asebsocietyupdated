@@ -1,16 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import CountryPartners from "@/pages/institution/CountryPartners";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/_site/country-partners")({
-  head: () => ({
-    meta: [
-      { title: "Country Partners | ASEB Society" },
-      { name: "description", content: "Institutions that carry the field of ecosystem building in their country." },
-      { property: "og:title", content: "Country Partners | ASEB Society" },
-      { property: "og:description", content: "Institutions that carry the field of ecosystem building in their country." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
+  head: () => seo({
+    title: "Country Partners",
+    description: "Who strengthens the people who spend their lives strengthening others? Build ASEB Society with us in your country: local leadership, continental purpose, shared prosperity.",
+    path: "/country-partners",
+    image: "/og/illustrated/who-waters-the-gardener.png",
   }),
   component: CountryPartners,
 });
