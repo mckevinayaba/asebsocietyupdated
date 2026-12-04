@@ -4,6 +4,7 @@ import { BackLink } from "@/components/BackLink";
 import { useStaffAccess } from "@/hooks/use-staff-access";
 import { BriefSubscription, useBriefOpen } from "@/components/village/BriefSubscribe";
 import { NotYetLive, Prose } from "@/components/village/Primitives";
+import { IssueShare } from "@/components/village/IssueShare";
 import { briefDescription } from "@/lib/brief/brief";
 import { getBySlug, listLive } from "@/lib/community-data";
 import { excerpt } from "@/lib/community";
@@ -97,6 +98,7 @@ export function NewsletterIssuePage() {
       <div className="wrap max-w-[48rem]">
         <div className="mt-10 text-[1.0625rem] leading-[1.7]"><Prose text={issue.body} /></div>
         <p className="mt-12 font-display text-[1.25rem] italic text-umber">{briefDescription.signature}</p>
+        {issue.status === "published" && <IssueShare title={issue.title} slug={issue.slug} />}
         <aside className="mt-12 bg-forest-sky p-6 text-forest-label sm:p-8" aria-labelledby="field-invite-title">
           <p className="text-[0.75rem] uppercase tracking-[0.18em] text-forest-glow">The Field</p>
           <h2 id="field-invite-title" className="mt-3 font-display text-[1.5rem] leading-snug text-ivory">Take this issue into The Field.</h2>

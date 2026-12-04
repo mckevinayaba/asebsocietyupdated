@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@/lib/router";
 import { continueBriefSend, getBriefWorkspace, recordBriefWithdrawals, sendBriefTest, setBriefMode, startBriefSend } from "@/lib/brief.functions";
+import { decideContent } from "@/lib/community.functions";
 import { briefChannels, briefOpenModes, type BriefMode } from "@/lib/brief/brief";
 
 const modeLabel: Record<BriefMode, string> = { closed: "Closed", embedded: "beehiiv embedded form", hosted: "beehiiv hosted page", native: "Society form, sent through Amazon SES" };
@@ -16,6 +17,7 @@ export function BriefWorkspace() {
   const setMode = useServerFn(setBriefMode);
   const recordWithdrawals = useServerFn(recordBriefWithdrawals);
   const testSend = useServerFn(sendBriefTest);
+  const decide = useServerFn(decideContent);
   const startSend = useServerFn(startBriefSend);
   const continueSend = useServerFn(continueBriefSend);
   const [progress, setProgress] = useState("");
@@ -77,6 +79,16 @@ export function BriefWorkspace() {
     setBusy(true); setMessage("");
     try { const r = await testSend({ data: { issueId, to } }); setMessage(`A test copy was sent to ${r.to}. Check it before sending to subscribers.`); }
     catch (e) { setMessage(e instanceof Error ? e.message : "The test could not be sent."); } finally { setBusy(false); }
+  };
+  const publish = async (issueId: string, title: string) => {
+    if (!window.confirm(`Publish "${title}"? Anyone with the link will be able to read and share the complete issue. This does not send an email campaign.`)) return;
+    setBusy(true); setMessage("");
+    try {
+      await decide({ data: { contentId: issueId, decision: "published", messageToAuthor: "", privateNote: "Published from the Village Brief workspace." } });
+      setMessage("The issue is now public. Its permanent link can be shared, and no campaign has been sent.");
+      await refresh();
+    } catch (e) { setMessage(e instanceof Error ? e.message : "The issue could not be published."); }
+    finally { setBusy(false); }
   };
   const send = async (issueId: string, title: string) => {
     const active = data.counts?.active ?? 0;
@@ -146,6 +158,7 @@ export function BriefWorkspace() {
                   <p className="text-[0.8125rem] text-stone">{issue.send ? (issue.send.completedAt ? `Sent to ${issue.send.recipients} on ${fmt(issue.send.completedAt)}` : `Sending started ${fmt(issue.send.startedAt)}, not finished`) : issue.draft ? "Draft, not published. Tests only." : issue.publishedAt ? `Published ${fmt(issue.publishedAt)}, not sent` : "Not sent"}</p>
                 </div>
                 <div className="flex shrink-0 flex-wrap gap-2">
+                  {issue.draft && <button type="button" disabled={busy} onClick={() => void publish(issue.id, issue.title)} className="btn btn-primary min-h-[40px] text-[0.875rem]">Publish issue</button>}
                   {!issue.send && <button type="button" disabled={busy} onClick={() => void test(issue.id)} className="btn btn-line min-h-[40px] text-[0.875rem]">Send a test to me</button>}
                   {!issue.send && <button type="button" disabled={busy} onClick={() => void test(issue.id, true)} className="btn btn-line min-h-[40px] text-[0.875rem]">Test to another address</button>}
                   {!issue.send && !issue.draft && <button type="button" disabled={busy || !data.providerConfigured || !data.postalAddressSet} onClick={() => void send(issue.id, issue.title)} className="btn btn-primary min-h-[40px] text-[0.875rem]">Send to subscribers</button>}

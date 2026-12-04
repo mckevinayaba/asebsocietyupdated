@@ -32,6 +32,7 @@ export function itemSeo(meta: { title: string; description: string; author: stri
       ...base.meta.map((m) => ("property" in m && m.property === "og:type" && options.article ? { property: "og:type", content: "article" } : m)),
       ...(meta.author ? [{ name: "author", content: meta.author }] : []),
       ...(meta.publishedAt && options.article ? [{ property: "article:published_time", content: meta.publishedAt }] : []),
+      { name: "twitter:image", content: `${siteOrigin}${options.image}` },
     ],
   };
 }
