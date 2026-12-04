@@ -16,6 +16,7 @@
 
 ## Village Brief native activation
 - [x] Add the approved postal address, approve Privacy Notice 1.1 for native sending, open native subscriptions and verify the reader journey.
+- [x] Keep public subscriptions permanently open in native Amazon SES mode and prevent accidental closure in the editorial controls, server function and database.
 
 ## Limitations
 - [x] Replace external sign-in buttons with ASEB email access and connect application confirmation to account creation.

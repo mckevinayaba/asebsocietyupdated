@@ -7,7 +7,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { isMissingBackend } from "@/lib/community";
-import { briefChannels, briefModes, parseAddressList, runSubscription, subscribeSchema, toBriefMode, type BriefMode, type SubscribeOutcome } from "@/lib/brief/brief";
+import { briefChannels, briefModeSelectionSchema, parseAddressList, runSubscription, subscribeSchema, toBriefMode, type BriefMode, type SubscribeOutcome } from "@/lib/brief/brief";
 import { briefSender, confirmationEmail, issueEmail, unsubscribeHeaders, type IssueContent, type IssueEmailEdition } from "@/lib/brief/email";
 import { linkToken, verifyLinkToken } from "@/lib/brief/sigv4";
 import { siteOrigin } from "@/lib/seo";
@@ -120,15 +120,6 @@ export const getBriefWorkspace = createServerFn({ method: "GET" }).middleware([r
     };
   });
 
-// Opening is refused by the database for anyone but the designated gate owner.
-export const setBriefGate = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator((input) => z.object({ open: z.boolean() }).parse(input))
-  .handler(async ({ data, context }) => {
-    const r = await untyped(context.supabase).rpc("village_brief_set_gate", { p_open: data.open });
-    if (r.error) throw new Error(permissionMessage(r.error, "Only Secretariat administrators can change this setting."));
-    return { value: r.data as string };
-  });
-
 // The monthly withdrawal check: addresses pasted from beehiiv's list of unsubscribes.
 export const recordBriefWithdrawals = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
   .inputValidator((input) => z.object({ list: z.string().max(2_000_000) }).parse(input))
@@ -139,10 +130,10 @@ export const recordBriefWithdrawals = createServerFn({ method: "POST" }).middlew
     return { compared: addresses.length, recorded: r.data as number };
   });
 
-// Choosing how readers subscribe. Any mode but closed is refused by the database for anyone but
-// the designated gate owner. Needs migration 0016.
+// Choosing how readers subscribe. Closure is not accepted by this application endpoint, and the
+// database independently refuses it. Only the designated gate owner can choose an open mode.
 export const setBriefMode = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator((input) => z.object({ mode: z.enum(briefModes) }).parse(input))
+  .inputValidator((input) => briefModeSelectionSchema.parse(input))
   .handler(async ({ data, context }) => {
     const r = await untyped(context.supabase).rpc("village_brief_set_mode", { p_mode: data.mode });
     if (r.error) throw new Error(isMissingBackend(r.error) ? "Choosing a mode needs migration 0016 to be applied." : permissionMessage(r.error, "Only Secretariat administrators can change this setting."));

@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@/lib/router";
 import { continueBriefSend, getBriefWorkspace, recordBriefWithdrawals, sendBriefTest, setBriefMode, startBriefSend } from "@/lib/brief.functions";
-import { briefChannels, type BriefMode } from "@/lib/brief/brief";
+import { briefChannels, briefOpenModes, type BriefMode } from "@/lib/brief/brief";
 
 const modeLabel: Record<BriefMode, string> = { closed: "Closed", embedded: "beehiiv embedded form", hosted: "beehiiv hosted page", native: "Society form, sent through Amazon SES" };
 
@@ -34,7 +34,7 @@ export function BriefWorkspace() {
   const daysSince = lastCheck ? Math.floor((Date.now() - new Date(lastCheck.checked_at).getTime()) / 86_400_000) : null;
 
   const choose = async (mode: BriefMode) => {
-    if (mode !== "closed" && !window.confirm(`Open Village Brief subscriptions using the ${modeLabel[mode]}? Readers will be able to subscribe straight away.`)) return;
+    if (!window.confirm(`Use the ${modeLabel[mode]} for Village Brief subscriptions? Readers will continue to be able to subscribe straight away.`)) return;
     setBusy(true); setMessage("");
     try { await setMode({ data: { mode } }); await refresh(); } catch (e) { setMessage(e instanceof Error ? e.message : "Not allowed."); } finally { setBusy(false); }
   };
@@ -95,18 +95,18 @@ export function BriefWorkspace() {
     <div className="mt-6 space-y-8">
       <section className="border border-hairline bg-ivory p-5" aria-labelledby="brief-gate-title">
         <h2 id="brief-gate-title" className="font-semibold">Subscriptions: {modeLabel[data.mode]}</h2>
-        <p className="mt-1 text-[0.875rem] text-stone">Opening collects email addresses under the Privacy Notice at /newsletter/privacy. In the beehiiv modes, beehiiv holds the list and sends the Brief. With the Society form, the Society holds the list itself and sends through its own Amazon SES account, and nobody receives an issue until they confirm by email. While closed, no form is shown and no address is collected. Only the Founder can open subscriptions, in any mode. Any Secretariat administrator can close them. Every change is audited.</p>
+        <p className="mt-1 text-[0.875rem] text-stone">Subscriptions remain open permanently. They collect email addresses under the Privacy Notice at /newsletter/privacy. In the beehiiv modes, beehiiv holds the list and sends the Brief. With the Society form, the Society holds the list itself and sends through its own Amazon SES account, and nobody receives an issue until they confirm by email. Only the Founder can choose between the available subscription services. There is no close control, and the database refuses closure requests from application users. Every change is audited.</p>
         {missing[data.mode].length > 0 && <p className="mt-2 border-l-2 border-ember pl-3 text-[0.875rem]" role="alert">Readers see "not open yet" until {missing[data.mode].join(" and ")} {missing[data.mode].length > 1 ? "are" : "is"} added.</p>}
         <fieldset className="mt-4" disabled={busy}>
           <legend className="field-label">How readers subscribe</legend>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
-            {(["closed", "embedded", "hosted", "native"] as BriefMode[]).filter((m) => m === "closed" || data.isGateOwner).map((m) => (
-              <button key={m} type="button" aria-pressed={data.mode === m} onClick={() => void choose(m)} className={`btn min-h-[44px] justify-start px-3 text-left text-[0.875rem] ${data.mode === m ? "btn-primary" : "btn-line"}`}>
-                {modeLabel[m]}{missing[m].length > 0 && m !== "closed" ? " (not ready)" : ""}
+            {briefOpenModes.filter((m) => data.isGateOwner || m === data.mode).map((m) => (
+              <button key={m} type="button" aria-pressed={data.mode === m} disabled={!data.isGateOwner} onClick={() => void choose(m)} className={`btn min-h-[44px] justify-start px-3 text-left text-[0.875rem] ${data.mode === m ? "btn-primary" : "btn-line"}`}>
+                {modeLabel[m]}{missing[m].length > 0 ? " (not ready)" : ""}
               </button>
             ))}
           </div>
-          {!data.isGateOwner && <p className="mt-2 text-[0.8125rem] text-stone">Only the Founder's account sees the options that open subscriptions.</p>}
+          {!data.isGateOwner && <p className="mt-2 text-[0.8125rem] text-stone">Only the Founder can change the subscription service. Subscriptions cannot be closed.</p>}
         </fieldset>
         {data.mode === "native" && (data.pending > 0 || data.failed > 0) && <p className="mt-3 text-[0.875rem]">{data.pending} confirmation emails waiting · {data.failed} could not be sent</p>}
       </section>

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { beehiivSubscriptionBody, BRIEF_CONSENT_VERSION, parseAddressList, runSubscription, subscribeSchema, type SubscribeDeps } from "@/lib/brief/brief";
+import { beehiivSubscriptionBody, BRIEF_CONSENT_VERSION, briefModeSelectionSchema, parseAddressList, runSubscription, subscribeSchema, type SubscribeDeps } from "@/lib/brief/brief";
 import { progressRegister } from "@/content/progress";
 import { communityKinds, kindProduct, permalink } from "@/lib/community";
 
@@ -31,6 +31,12 @@ function deps(overrides: Partial<SubscribeDeps> = {}) {
 const input = (extra: Record<string, unknown> = {}) => subscribeSchema.parse({ email: "Reader@Example.org", consent: true, source: "/newsletter", ...extra });
 
 describe("subscribing to The Village Brief", () => {
+  it("accepts open subscription modes but never accepts a closure request", () => {
+    expect(briefModeSelectionSchema.parse({ mode: "native" })).toEqual({ mode: "native" });
+    expect(briefModeSelectionSchema.parse({ mode: "embedded" })).toEqual({ mode: "embedded" });
+    expect(() => briefModeSelectionSchema.parse({ mode: "closed" })).toThrow();
+  });
+
   it("requires an explicit consent and a valid address", () => {
     expect(BRIEF_CONSENT_VERSION).toBe("1.1");
     expect(() => subscribeSchema.parse({ email: "reader@example.org", consent: false, source: "/newsletter" })).toThrow();

@@ -36,6 +36,8 @@ export const briefCard = {
 //   native            the Society's own form and list. Since migration 0019 the Society sends the
 //                     confirmation email and every issue itself, through its Amazon SES account.
 export const briefModes = ["closed", "embedded", "hosted", "native"] as const;
+export const briefOpenModes = ["embedded", "hosted", "native"] as const;
+export const briefModeSelectionSchema = z.object({ mode: z.enum(briefOpenModes) });
 export type BriefMode = (typeof briefModes)[number];
 export const toBriefMode = (value: unknown): BriefMode => (briefModes as readonly unknown[]).includes(value) ? (value as BriefMode) : "closed";
 

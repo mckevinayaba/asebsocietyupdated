@@ -74,9 +74,9 @@ Done by the Secretariat once a month. Every check is dated, so a missed month sh
 
 Sally handles them in both places: the Society's consent record (`newsletter_consents`) and beehiiv. A request to delete is completed in beehiiv and recorded in the consent record as a withdrawal. Removing a consent record itself needs the retention period approved first.
 
-## Closing subscriptions
+## Keeping subscriptions open
 
-Any Secretariat administrator can close the gate from `/editorial` → Village Brief. Only the Founder can reopen it.
+Public subscriptions remain open permanently in native mode through the Society's own Amazon SES account. The editorial workspace has no close control, and the server and database refuse closure requests from application users. Only the Founder can choose between the available subscription services. A genuine security or privacy emergency requires an explicit owner decision and a database owner intervention.
 
 ## Matching beehiiv's form to the site
 

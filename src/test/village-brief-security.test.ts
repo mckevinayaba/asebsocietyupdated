@@ -21,7 +21,9 @@ const consent = (email: string, source = "/newsletter") => service(`SELECT publi
 const consentCount = async () => (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM public.newsletter_consents`)).rows[0]!.n;
 
 beforeAll(async () => {
-  db = await createDatabase();
+  // Migration 0021 makes public subscriptions permanent. These tests exercise the original gate
+  // behaviour up to migration 0020; the permanent rule has its own latest-schema test.
+  db = await createDatabase({ stopBefore: "0021" });
   await db.exec(`
     INSERT INTO auth.users (id, email, email_confirmed_at, raw_user_meta_data) VALUES
       ('${FOUNDER}', 'founder@example.org', now(), '{"name":"Founder Person"}'),
