@@ -293,13 +293,13 @@ export const getEditorialQueue = createServerFn({ method: "GET" }).middleware([r
 
 const decisionStatus: Record<string, (typeof statuses)[number] | null> = {
   note: null, assigned: null, revision_requested: "revision_requested", accepted: "accepted", scheduled: "scheduled",
-  published: "published", declined: "declined", archived: "archived", hidden: null, restored: null, featured: null, unfeatured: null, restricted: "restricted",
+  published: "published", declined: "declined", archived: "archived", hidden: null, restored: null, featured: null, unfeatured: null, restricted: "restricted", unpublished: "draft",
 };
 
 export const decideContent = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
   .inputValidator((input) => z.object({
     contentId: z.string().uuid(),
-    decision: z.enum(["note", "revision_requested", "accepted", "scheduled", "published", "declined", "archived", "hidden", "restored", "featured", "unfeatured", "restricted"]),
+    decision: z.enum(["note", "revision_requested", "accepted", "scheduled", "published", "declined", "archived", "hidden", "restored", "featured", "unfeatured", "restricted", "unpublished"]),
     messageToAuthor: z.string().trim().max(2000).default(""),
     privateNote: z.string().trim().max(4000).default(""),
     scheduledFor: z.string().datetime().optional(),
@@ -321,7 +321,7 @@ export const decideContent = createServerFn({ method: "POST" }).middleware([requ
       const result = await client.from("content_items").update(update).eq("id", data.contentId).select("id");
       if (result.error || !result.data?.length) fail(result.error, "That decision could not be saved.");
     }
-    const review = await client.from("editorial_reviews").insert({ content_id: data.contentId, reviewer_id: context.userId, decision: data.decision, message_to_author: data.messageToAuthor, private_note: data.privateNote });
+    const review = await client.from("editorial_reviews").insert({ content_id: data.contentId, reviewer_id: context.userId, decision: data.decision === "unpublished" ? "note" : data.decision, message_to_author: data.messageToAuthor, private_note: data.privateNote });
     if (review.error) fail(review.error, "The decision was applied, but the review record could not be saved.");
     return { success: true };
   });

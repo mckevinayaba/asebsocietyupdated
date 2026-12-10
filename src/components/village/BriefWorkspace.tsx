@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@/lib/router";
 import { continueBriefSend, getBriefWorkspace, recordBriefWithdrawals, sendBriefTest, setBriefMode, startBriefSend } from "@/lib/brief.functions";
-import { decideContent } from "@/lib/community.functions";
+import { decideContent, deleteDraft } from "@/lib/community.functions";
 import { briefChannels, briefOpenModes, type BriefMode } from "@/lib/brief/brief";
 
 const modeLabel: Record<BriefMode, string> = { closed: "Closed", embedded: "beehiiv embedded form", hosted: "beehiiv hosted page", native: "Society form, sent through Amazon SES" };
@@ -18,6 +18,7 @@ export function BriefWorkspace() {
   const recordWithdrawals = useServerFn(recordBriefWithdrawals);
   const testSend = useServerFn(sendBriefTest);
   const decide = useServerFn(decideContent);
+  const removeDraft = useServerFn(deleteDraft);
   const startSend = useServerFn(startBriefSend);
   const continueSend = useServerFn(continueBriefSend);
   const [progress, setProgress] = useState("");
@@ -90,6 +91,18 @@ export function BriefWorkspace() {
     } catch (e) { setMessage(e instanceof Error ? e.message : "The issue could not be published."); }
     finally { setBusy(false); }
   };
+  const unpublish = async (issueId: string, title: string) => {
+    if (!window.confirm(`Unpublish "${title}"? It leaves the public site and returns to a private draft.`)) return;
+    setBusy(true); setMessage("");
+    try { await decide({ data: { contentId: issueId, decision: "unpublished", messageToAuthor: "", privateNote: "Unpublished from the Village Brief workspace." } }); setMessage("The issue is a private draft again."); await refresh(); }
+    catch (e) { setMessage(e instanceof Error ? e.message : "The issue could not be unpublished."); } finally { setBusy(false); }
+  };
+  const remove = async (issueId: string, title: string) => {
+    if (!window.confirm(`Delete the draft "${title}"? This cannot be undone.`)) return;
+    setBusy(true); setMessage("");
+    try { await removeDraft({ data: { id: issueId } }); setMessage("The draft was deleted."); await refresh(); }
+    catch (e) { setMessage(e instanceof Error ? e.message : "The draft could not be deleted."); } finally { setBusy(false); }
+  };
   const send = async (issueId: string, title: string) => {
     const active = data.counts?.active ?? 0;
     if (!window.confirm(`Send "${title}" to ${active} confirmed subscriber${active === 1 ? "" : "s"}? An issue can only be sent once.`)) return;
@@ -159,6 +172,8 @@ export function BriefWorkspace() {
                 </div>
                 <div className="flex shrink-0 flex-wrap gap-2">
                   {issue.draft && <button type="button" disabled={busy} onClick={() => void publish(issue.id, issue.title)} className="btn btn-primary min-h-[40px] text-[0.875rem]">Publish issue</button>}
+                  {issue.draft && !issue.send && <button type="button" disabled={busy} onClick={() => void remove(issue.id, issue.title)} className="btn btn-line min-h-[40px] text-[0.875rem]">Delete draft</button>}
+                  {!issue.draft && !issue.send && <button type="button" disabled={busy} onClick={() => void unpublish(issue.id, issue.title)} className="btn btn-line min-h-[40px] text-[0.875rem]">Unpublish</button>}
                   {!issue.send && <button type="button" disabled={busy} onClick={() => void test(issue.id)} className="btn btn-line min-h-[40px] text-[0.875rem]">Send a test to me</button>}
                   {!issue.send && <button type="button" disabled={busy} onClick={() => void test(issue.id, true)} className="btn btn-line min-h-[40px] text-[0.875rem]">Test to another address</button>}
                   {!issue.send && !issue.draft && <button type="button" disabled={busy || !data.providerConfigured || !data.postalAddressSet} onClick={() => void send(issue.id, issue.title)} className="btn btn-primary min-h-[40px] text-[0.875rem]">Send to subscribers</button>}
