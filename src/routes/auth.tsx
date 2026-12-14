@@ -7,6 +7,7 @@ import { BackLink } from "@/components/BackLink";
 import { useMember } from "@/hooks/use-member";
 import { safeRedirect } from "@/content/navigation";
 import { PrivacyNotice } from "@/components/PolicyNotice";
+import { authErrorMessage } from "@/lib/auth-errors";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (search: Record<string, unknown>): { mode?: "signup"; redirect?: string } => ({
@@ -48,15 +49,15 @@ function AuthPage() {
       try {
         if (mode === "signup") {
           const { error: authError } = await supabase.auth.signUp({ email: email.trim(), password, options: { data: { name: name.trim() }, emailRedirectTo: `${window.location.origin}/auth` } });
-          if (authError) setError(authError.message); else if (authError === null) setNotice("Check your email to confirm your account. Then sign in to see your application and manage your Circle preferences.");
+          if (authError) setError(authErrorMessage(authError)); else if (authError === null) setNotice("Check your email to confirm your account. Then sign in to see your application and manage your Circle preferences.");
         } else if (mode === "forgot") {
           const { error: authError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password` });
-          if (authError) setError(authError.message); else setNotice("If an account exists for that email, a password-reset link has been sent.");
+          if (authError) setError(authErrorMessage(authError)); else setNotice("If an account exists for that email, a password-reset link has been sent.");
         } else {
           const { error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-          if (authError) setError(authError.message); else await navigate({ href: destination, replace: true });
+          if (authError) setError(authErrorMessage(authError)); else await navigate({ href: destination, replace: true });
         }
-      } catch { setError("Please check your connection and try again."); }
+      } catch (authError) { setError(authErrorMessage(authError)); }
       finally { setBusy(false); }
     }}>
       {mode === "signup" && <label className="block"><span className="field-label">Full name</span><input required minLength={2} maxLength={200} autoComplete="name" className="field-input" value={name} onChange={(event) => setName(event.target.value)} /></label>}
