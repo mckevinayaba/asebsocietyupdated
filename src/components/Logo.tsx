@@ -2,13 +2,14 @@ import { Link } from "@/lib/router";
 import { asset } from "@/lib/asset";
 
 export const logoSrc = "images/brand/aseb-society-logo.png";
+export const logoOnDarkSrc = "images/brand/aseb-society-logo-on-dark.png";
 
 // The official ASEB Society logo, always shown on its own with clear space around it.
-// On ink backgrounds it sits on a light plate so every part of the artwork stays legible.
+// On ink backgrounds the reverse artwork sets the wordmark and tagline in ivory so they stay legible.
 export function Logo({ tone = "light", className = "h-24 lg:h-28" }: { tone?: "light" | "dark"; className?: string }) {
   return (
-    <Link to="/" className={`inline-flex ${tone === "dark" ? "rounded-md bg-ivory p-3" : ""}`} aria-label="ASEB Society, home">
-      <img src={asset(logoSrc)} alt="ASEB Society. It Takes a Village." width={409} height={360} className={`${className} w-auto`} />
+    <Link to="/" className="inline-flex" aria-label="ASEB Society, home">
+      <img src={asset(tone === "dark" ? logoOnDarkSrc : logoSrc)} alt="ASEB Society. It Takes a Village." width={409} height={360} className={`${className} w-auto`} />
     </Link>
   );
 }
