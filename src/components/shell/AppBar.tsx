@@ -43,6 +43,8 @@ export function AppBar({ immersive = false, tucked = false }: { immersive?: bool
 
   const clear = immersive && !scrolled && !menu;
   const surface = clear ? "clear" : "solid";
+  // Staff accounts carry extra actions in the bar, so their full menu waits until there is room for both.
+  const staffNav = staff.editor || staff.secretariat;
   const groupActive = (to: string, items: { to: string }[]) => [to, ...items.map((i) => i.to.split("?")[0] ?? i.to)].some((path) => path !== "/" && (pathname === path || pathname.startsWith(path + "/")));
   const firstName = user && typeof user.user_metadata["name"] === "string" ? String(user.user_metadata["name"]).split(" ")[0] : "";
 
@@ -54,18 +56,17 @@ export function AppBar({ immersive = false, tucked = false }: { immersive?: bool
             <img src={asset(clear ? "images/brand/aseb-society-logo-on-dark.png" : "images/brand/aseb-society-logo.png")} alt="" width={409} height={360} className="h-12 w-auto lg:h-16" />
           </Link>
 
-          <nav ref={navRef} aria-label="Main" className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex xl:gap-1">
-            <Link to="/" className={`relative flex h-11 items-center whitespace-nowrap px-2 xl:px-3 text-[0.875rem] font-medium transition-colors ${clear ? "text-ivory/90 hover:text-ivory" : pathname === "/" ? "text-ink" : "text-ink/70 hover:text-ink"}`}>Home</Link>
+          <nav ref={navRef} aria-label="Main" className={`hidden min-w-0 flex-1 items-center justify-center gap-0.5 ${staffNav ? "xl:flex" : "lg:flex"} 2xl:gap-2`}>
             {desktopNav.map((group) => {
               const open = menu === group.label;
               const active = groupActive(group.to, group.items);
               return (
                 <div key={group.label} className="relative" onMouseEnter={() => setMenu(group.label)} onMouseLeave={() => setMenu(null)}>
                   <button type="button" aria-expanded={open} aria-haspopup="true" onClick={() => setMenu(open ? null : group.label)}
-                    className={`relative flex h-11 items-center gap-1.5 whitespace-nowrap px-2 xl:px-3 text-[0.875rem] font-medium transition-colors ${clear ? "text-ivory/90 hover:text-ivory" : active ? "text-ink" : "text-ink/70 hover:text-ink"}`}>
+                    className={`relative flex h-11 items-center gap-1.5 whitespace-nowrap px-2.5 2xl:px-4 text-[0.875rem] font-medium transition-colors ${clear ? "text-ivory/90 hover:text-ivory" : active ? "text-ink" : "text-ink/70 hover:text-ink"}`}>
                     {group.label}
                     <span aria-hidden="true" className={`text-[0.7rem] opacity-60 transition-transform ${open ? "rotate-180" : ""}`}>⌄</span>
-                    {active && !clear && <span aria-hidden="true" className="absolute inset-x-3 bottom-1 h-[2px] bg-signal" />}
+                    {active && !clear && <span aria-hidden="true" className="absolute inset-x-2.5 bottom-1 h-[2px] bg-signal 2xl:inset-x-4" />}
                   </button>
                   {open && (
                     <div className="absolute left-1/2 top-full z-50 w-[560px] -translate-x-1/2 pt-3">
@@ -92,13 +93,13 @@ export function AppBar({ immersive = false, tucked = false }: { immersive?: bool
             })}
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-0 lg:gap-2 xl:gap-3">
+          <div className="ml-auto flex shrink-0 items-center gap-1 xl:ml-0 xl:gap-2">
             <button type="button" onClick={() => setSearchOpen(true)} className="grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-current/10" aria-label="Search ASEB Society" title="Search (press /)">
               <SearchIcon />
             </button>
             {user && (
               <Link to="/contribute" className={`hidden h-11 items-center gap-1.5 rounded-full px-3 text-[0.875rem] font-semibold transition-colors hover:bg-current/10 md:inline-flex`} aria-label="Create a contribution">
-                <CreateIcon width={20} height={20} /><span className="hidden xl:inline">Create</span>
+                <CreateIcon width={20} height={20} /><span className="hidden 2xl:inline">Create</span>
               </Link>
             )}
             {user && <Link to="/contribute" className="grid h-11 w-11 place-items-center rounded-full hover:bg-current/10 md:hidden" aria-label="Create a contribution"><CreateIcon /></Link>}
