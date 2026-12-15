@@ -283,14 +283,14 @@
 }
 
 :root {
-  --app-bar-h: 56px;
+  --app-bar-h: 64px;
   --context-tabs-h: 44px;
   --bottom-nav-h: 64px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 @media (min-width: 1024px) {
-  :root { --app-bar-h: 76px; --bottom-nav-h: 0px; }
+  :root { --app-bar-h: 88px; --bottom-nav-h: 0px; }
 }
 
 /* The application frame. Content never sits under the bottom navigation. */

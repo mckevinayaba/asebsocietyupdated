@@ -53,7 +53,10 @@ export function AppBar({ immersive = false, tucked = false }: { immersive?: bool
       <header data-surface={surface} data-tucked={tucked && !menuOpen && !searchOpen} className={`app-bar fixed inset-x-0 top-0 z-40 ${clear ? "text-ivory" : "text-ink"}`}>
         <div className="wrap flex h-[var(--app-bar-h)] items-center gap-4 lg:gap-5 xl:gap-6 2xl:max-w-[1440px] 2xl:gap-8">
           <Link to="/" className="flex shrink-0 items-center" aria-label="ASEB Society, home">
-            <img src={asset(clear ? "images/brand/aseb-society-logo-on-dark.png" : "images/brand/aseb-society-logo.png")} alt="" width={409} height={360} className="h-12 w-auto lg:h-16" />
+            <img src={asset(clear ? "images/brand/aseb-society-logo-primary-on-dark.png" : "images/brand/aseb-society-logo-primary.png")} alt="" width={480} height={385} className="h-14 w-auto lg:h-[4.75rem]" />
+            {/* The tagline from the official artwork sits beside the logo wherever the bar has room, so it is always set at a readable size. */}
+            <span aria-hidden="true" className={`ml-3 h-8 w-px bg-current opacity-25 sm:ml-4 ${staffNav ? "xl:hidden" : "lg:hidden"} min-[1760px]:block`} />
+            <img src={asset(clear ? "images/brand/aseb-society-tagline-on-dark.png" : "images/brand/aseb-society-tagline.png")} alt="" width={480} height={59} className={`ml-3 h-[15px] w-auto sm:ml-4 sm:h-[18px] ${staffNav ? "xl:hidden" : "lg:hidden"} min-[1760px]:block`} />
           </Link>
 
           <nav ref={navRef} aria-label="Main" className={`hidden min-w-0 flex-1 items-center justify-center gap-0.5 ${staffNav ? "xl:flex" : "lg:flex"} 2xl:gap-2`}>

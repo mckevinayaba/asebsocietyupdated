@@ -21,7 +21,7 @@ function Frame({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-paper">
       <header className="sticky top-0 z-30 border-b border-hairline bg-ivory/95 backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between gap-4 px-5 lg:h-16 lg:px-8">
-          <Link to="/" className="flex items-center gap-2.5" aria-label="ASEB Society website"><img src={asset("images/brand/aseb-society-logo.png")} alt="" width={409} height={360} className="h-11 w-auto lg:h-[3.25rem]" /><span className="ml-2 hidden border-l border-hairline pl-3 text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-ember sm:inline">Editorial</span></Link>
+          <Link to="/" className="flex items-center gap-2.5" aria-label="ASEB Society website"><img src={asset("images/brand/aseb-society-logo-primary.png")} alt="" width={480} height={385} className="h-11 w-auto lg:h-[3.25rem]" /><span className="ml-2 hidden border-l border-hairline pl-3 text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-ember sm:inline">Editorial</span></Link>
           <nav className="flex gap-5 text-[0.875rem] font-semibold"><Link to="/secretariat" className="text-stone hover:text-ink">Secretariat</Link><Link to="/the-field" className="text-stone hover:text-ink">The Field</Link></nav>
         </div>
       </header>

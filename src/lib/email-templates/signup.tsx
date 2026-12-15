@@ -33,7 +33,7 @@ export const SignupEmail = ({ siteName, siteUrl, recipient, confirmationUrl }: S
     <Body style={main}>
       <Container style={container}>
         <Section style={band}>
-          <Img src={LOGO_URL} alt={siteName} height="88" style={{ display: 'block' }} />
+          <Img src={LOGO_URL} alt={siteName} height="132" style={{ display: 'block' }} />
         </Section>
         <Section style={card}>
           <Heading style={h1}>Welcome to the Village.</Heading>
