@@ -5,10 +5,10 @@
      request carrying credentials. Private data never enters a cache.
    - Images, fonts and build assets: cache first (build assets are content hashed).
    - Public pages: network first, falling back to the last copy, then to the offline page. */
-const VERSION = "aseb-v1";
+const VERSION = "aseb-v2";
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
-const PRECACHE = ["/offline.html", "/images/brand/aseb-society-mark-on-light.png", "/icons/icon-192.png"];
+const PRECACHE = ["/offline.html", "/images/brand/aseb-society-logo.png", "/icons/icon-192.png"];
 const PRIVATE = [/^\/app(\/|$)/, /^\/secretariat(\/|$)/, /^\/auth(\/|$)/, /^\/reset-password(\/|$)/, /^\/you(\/|$)/, /^\/_serverFn\//, /^\/api\//];
 const PAGE_LIMIT = 40;
 

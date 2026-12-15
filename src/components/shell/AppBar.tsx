@@ -50,9 +50,8 @@ export function AppBar({ immersive = false, tucked = false }: { immersive?: bool
     <>
       <header data-surface={surface} data-tucked={tucked && !menuOpen && !searchOpen} className={`app-bar fixed inset-x-0 top-0 z-40 ${clear ? "text-ivory" : "text-ink"}`}>
         <div className="wrap flex h-[var(--app-bar-h)] items-center gap-4 lg:gap-5 xl:gap-6 2xl:max-w-[1440px] 2xl:gap-8">
-          <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="ASEB Society, home">
-            <img src={asset(clear ? "images/brand/aseb-society-mark-on-dark.png" : "images/brand/aseb-society-mark-on-light.png")} alt="" width={40} height={36} className="h-11 w-auto lg:h-12" />
-            <span className="hidden flex-col font-display text-[1.05rem] leading-[1.15] tracking-[-0.01em] 2xl:flex"><span>Africa Startup Ecosystem</span><span>Builders Society</span></span>
+          <Link to="/" className={`flex shrink-0 items-center rounded-md px-1.5 py-1 transition-colors ${clear ? "bg-ivory" : ""}`} aria-label="ASEB Society, home">
+            <img src={asset("images/brand/aseb-society-logo.png")} alt="" width={409} height={360} className="h-11 w-auto lg:h-14" />
           </Link>
 
           <nav ref={navRef} aria-label="Main" className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex xl:gap-1">

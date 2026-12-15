@@ -22,7 +22,7 @@ interface SignupEmailProps {
   confirmationUrl: string
 }
 
-const LOGO_URL = 'https://www.asebsociety.org/images/brand/aseb-society-mark-on-light.png'
+const LOGO_URL = 'https://www.asebsociety.org/images/brand/aseb-society-logo.png'
 
 export const SignupEmail = ({ siteName, siteUrl, recipient, confirmationUrl }: SignupEmailProps) => (
   <Html lang="en" dir="ltr">
@@ -33,7 +33,7 @@ export const SignupEmail = ({ siteName, siteUrl, recipient, confirmationUrl }: S
     <Body style={main}>
       <Container style={container}>
         <Section style={band}>
-          <Img src={LOGO_URL} alt={siteName} height="44" style={{ display: 'block' }} />
+          <Img src={LOGO_URL} alt={siteName} height="88" style={{ display: 'block' }} />
         </Section>
         <Section style={card}>
           <Heading style={h1}>Welcome to the Village.</Heading>

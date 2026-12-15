@@ -253,8 +253,7 @@ export default function AppShell() {
       <header className="sticky top-0 z-30 border-b border-hairline bg-ivory/95 backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-[1240px] items-center justify-between px-5 lg:h-16 lg:px-8">
           <Link to="/" className="flex items-center gap-2.5" aria-label="ASEB Society website">
-            <img src={asset("images/brand/aseb-society-mark-on-light.png")} alt="" className="h-8 w-auto" />
-            <span className="font-display text-[1.125rem]">ASEB Society</span>
+            <img src={asset("images/brand/aseb-society-logo.png")} alt="" width={409} height={360} className="h-11 w-auto lg:h-[3.25rem]" />
           </Link>
           <div className="flex items-center gap-3 text-[0.875rem] font-semibold sm:gap-5">
             <Link to="/" className="inline-flex min-h-[44px] items-center text-stone hover:text-ink lg:hidden">Website</Link>
